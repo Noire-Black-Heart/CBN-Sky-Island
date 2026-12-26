@@ -130,15 +130,31 @@ function island_env.sync_weather_shield(player, storage)
   end
 
   if not should_wear then
-    -- Strip worn weather shield auras when leaving the island
-    if type(player.remove_items_if) == "function" then
-      player:remove_items_if({
-        function(item) return island_env.is_env_aura_item(item) end
-      })
-    elseif type(player.get_worn_items) == "function" and type(player.takeoff) == "function" then
+    -- Strip worn weather shield auras when leaving the island (or while Weather Shield is locked)
+    if type(player.get_worn_items) == "function" then
+      local to_remove = {}
       for _, worn in ipairs(player:get_worn_items()) do
         if island_env.is_env_aura_item(worn) then
-          player:takeoff(worn)
+          table.insert(to_remove, worn)
+        end
+      end
+      if #to_remove > 0 then
+        if type(player.remove_worn) == "function" then
+          for _, worn in ipairs(to_remove) do
+            player:remove_worn(worn)
+          end
+        elseif type(player.remove_items_if) == "function" then
+          player:remove_items_if({
+            type = {
+              ItypeId.new("skyisland_sunblock"),
+              ItypeId.new("skyisland_windblock"),
+            },
+            worn = true,
+          })
+        elseif type(player.takeoff) == "function" then
+          for _, worn in ipairs(to_remove) do
+            player:takeoff(worn)
+          end
         end
       end
     end
