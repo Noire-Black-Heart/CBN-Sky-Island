@@ -3257,9 +3257,10 @@ msgstr ""
 "!!! 扭曲解体 !!!\n"
 "\n"
 
-#: heart.lua
+#: heart.lua items.json
 msgid "Alpha Secure Container"
-msgstr "Alpha 安全箱"
+msgid_plural "Alpha Secure Containers"
+msgstr[0] "Alpha 安全箱"
 
 #: heart.lua
 msgid "500 ml death-persistent storage"
@@ -3270,9 +3271,10 @@ msgid "Alpha Secure Container Core"
 msgid_plural "Alpha Secure Container Cores"
 msgstr[0] "Alpha 安全箱核心"
 
-#: heart.lua
+#: heart.lua items.json
 msgid "Beta Secure Container"
-msgstr "Beta 安全箱"
+msgid_plural "Beta Secure Containers"
+msgstr[0] "Beta 安全箱"
 
 #: heart.lua
 msgid "750 ml death-persistent storage"
@@ -3283,9 +3285,10 @@ msgid "Beta Secure Container Core"
 msgid_plural "Beta Secure Container Cores"
 msgstr[0] "Beta 安全箱核心"
 
-#: heart.lua
+#: heart.lua items.json
 msgid "Gamma Secure Container"
-msgstr "Gamma 安全箱"
+msgid_plural "Gamma Secure Containers"
+msgstr[0] "Gamma 安全箱"
 
 #: heart.lua
 msgid "1000 ml death-persistent storage"
@@ -3296,9 +3299,10 @@ msgid "Gamma Secure Container Core"
 msgid_plural "Gamma Secure Container Cores"
 msgstr[0] "Gamma 安全箱核心"
 
-#: heart.lua
+#: heart.lua items.json
 msgid "Epsilon Secure Container"
-msgstr "Epsilon 安全箱"
+msgid_plural "Epsilon Secure Containers"
+msgstr[0] "Epsilon 安全箱"
 
 #: heart.lua
 msgid "1500 ml death-persistent storage"
@@ -3309,9 +3313,10 @@ msgid "Epsilon Secure Container Core"
 msgid_plural "Epsilon Secure Container Cores"
 msgstr[0] "Epsilon 安全箱核心"
 
-#: heart.lua
+#: heart.lua items.json
 msgid "Kappa Secure Container"
-msgstr "Kappa 安全箱"
+msgid_plural "Kappa Secure Containers"
+msgstr[0] "Kappa 安全箱"
 
 #: heart.lua
 msgid "2000 ml death-persistent storage (MAX)"
@@ -3563,3 +3568,36 @@ msgstr "解锁 Epsilon 安全箱"
 #: iuse.json
 msgid "Unlock Kappa Secure Container"
 msgstr "解锁 Kappa 安全箱"
+
+#: iuse.json
+msgid "Open Secure Container"
+msgstr "打开随身安全箱"
+
+#: items.json
+msgid "secure container aura"
+msgid_plural "secure container auras"
+msgstr[0] "安全箱空间光环"
+
+#: items.json
+msgid "A warp-locked extradimensional storage aura bound to your person. Provides zero-encumbrance carrying capacity matching your unlocked Secure Container tier. Activate it (or use the Action Menu) to manage death-protected items."
+msgstr "一道绑定于你身上的扭曲锁相异次元储物光环，提供与你已解锁安全箱等级对应的零累赘携带容积。激活它（或通过动作菜单）即可管理死亡保留物品。"
+
+#: items.json
+msgid "A warp-locked spatial pocket bound to you as a weightless aura, granting 500 ml of extra carrying capacity. Activate it (or open it via the Action Menu) to secure up to 500 ml of items so they survive death."
+msgstr "一道以无重量光环形式绑定于你身上的扭曲锁相空间口袋，提供 500 ml 额外携带容积。激活它（或通过动作菜单打开）可保护至多 500 ml 的物品在阵亡时不掉落。"
+
+#: items.json
+msgid "A warp-locked spatial pocket bound to you as a weightless aura, granting 750 ml of extra carrying capacity. Activate it (or open it via the Action Menu) to secure up to 750 ml of items so they survive death."
+msgstr "一道以无重量光环形式绑定于你身上的扭曲锁相空间口袋，提供 750 ml 额外携带容积。激活它（或通过动作菜单打开）可保护至多 750 ml 的物品在阵亡时不掉落。"
+
+#: items.json
+msgid "A warp-locked spatial pocket bound to you as a weightless aura, granting 1000 ml of extra carrying capacity. Activate it (or open it via the Action Menu) to secure up to 1000 ml of items so they survive death."
+msgstr "一道以无重量光环形式绑定于你身上的扭曲锁相空间口袋，提供 1000 ml 额外携带容积。激活它（或通过动作菜单打开）可保护至多 1000 ml 的物品在阵亡时不掉落。"
+
+#: items.json
+msgid "A warp-locked spatial pocket bound to you as a weightless aura, granting 1500 ml of extra carrying capacity. Activate it (or open it via the Action Menu) to secure up to 1500 ml of items so they survive death."
+msgstr "一道以无重量光环形式绑定于你身上的扭曲锁相空间口袋，提供 1500 ml 额外携带容积。激活它（或通过动作菜单打开）可保护至多 1500 ml 的物品在阵亡时不掉落。"
+
+#: items.json
+msgid "A warp-locked spatial pocket bound to you as a weightless aura, granting 2000 ml of extra carrying capacity. Activate it (or open it via the Action Menu) to secure up to 2000 ml of items so they survive death."
+msgstr "一道以无重量光环形式绑定于你身上的扭曲锁相空间口袋，提供 2000 ml 额外携带容积。激活它（或通过动作菜单打开）可保护至多 2000 ml 的物品在阵亡时不掉落。"
