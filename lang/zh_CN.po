@@ -5843,3 +5843,78 @@ msgstr "你已安全返回空岛！获得 %d 枚物资代币（%.1fx 挑战奖�
 
 msgid "You've returned home safely! Earned %d material tokens (+20%% Prosperity Bonus!)."
 msgstr "你已安全返回空岛！获得 %d 枚物资代币（+20%% 繁荣度加成！）。"
+
+msgid "Maid Pantry (Meals & Bentos)"
+msgstr "女仆餐厨仓（饮水热餐与爱心便当）"
+
+msgid "Maid Pantry"
+msgstr "女仆餐厨仓"
+
+msgid "Stores drinking water, hot dishes, and Hearty Sanctuary Bentos prepared by your Maid / Butler staff.\n\nCurrently empty."
+msgstr "专门收纳由女仆 / 管家团队准备的净水、热腾腾的餐点与暖心空岛爱心便当。\n\n当前分仓为空。"
+
+msgid "Gardener Harvest Bin (Crops, Herbs & Seeds)"
+msgstr "园丁农产仓（蔬果、草药与种子）"
+
+msgid "Gardener Harvest Bin"
+msgstr "园丁农产仓"
+
+msgid "Stores fresh vegetables, fruits, herbs, and seeds harvested by your Greenhouse Gardeners.\n\nCurrently empty."
+msgstr "专门收纳由温室园丁培育并收获的新鲜蔬果、草药香料与各类农作物种子。\n\n当前分仓为空。"
+
+msgid "Technician Workshop Bin (Ammo, Batteries, Meds & Parts)"
+msgstr "技师军工仓（弹药、电池、医疗与零件）"
+
+msgid "Technician Workshop Bin"
+msgstr "技师军工仓"
+
+msgid "Stores ammunition, charged batteries, medical supplies, parts, and R&D tokens/shards crafted by your Workshop Technicians.\n\nCurrently empty."
+msgstr "专门收纳由工坊技师制造的弹药、满电电池、医疗耗材、工程零件以及联合研发产出的物资代币与扭曲碎片。\n\n当前分仓为空。"
+
+msgid "Dispatcher Expedition Vault (Scavenged & Rift Loot)"
+msgstr "派遣战利品仓（搜寻物资与裂隙收获）"
+
+msgid "Dispatcher Expedition Vault"
+msgstr "派遣战利品仓"
+
+msgid "Stores off-screen scavenging hauls, bio-lab CBMs, and warp rift spoils recovered by your Background Dispatchers.\n\nCurrently empty."
+msgstr "专门收纳由后台派遣员带回的各类搜寻补给、生化实验室 CBM 插件与高危扭曲裂隙战利品。\n\n当前分仓为空。"
+
+msgid "Currently empty."
+msgstr "当前分仓为空。"
+
+msgid "Stored in %s (%d stacks / %d items):"
+msgstr "%s 当前存货（%d 组 / %d 件）："
+
+msgid "[Trust Gift] %s slipped a special %s into the %s for you!"
+msgstr "[信赖心意回礼] %s 悄悄为你准备了一份 %s，放进了「%s」里！"
+
+msgid "%s is currently empty."
+msgstr "%s目前是空的。"
+
+msgid "Claimed %d item stack(s) from %s: %s"
+msgstr "已一键领取 %d 组「%s」物资：%s"
+
+msgid "Categorized Resident Storage (%d Total Items)"
+msgstr "空岛居民分类仓库（合计 %d 件）"
+
+msgid "Each workstation role stores its output in a separate bin so you can claim supplies right where you organize them.\nMaid: %d | Gardener: %d | Technician: %d | Dispatcher: %d"
+msgstr "四种驻守岗位的产出均按分仓独立收纳，方便你在对应房间按需领取整理。\n女仆餐厨仓: %d | 园丁农产仓: %d | 技师军工仓: %d | 派遣战利品仓: %d"
+
+msgid "Claim %s (%d stacks / %d items)"
+msgstr "领取：%s（%d 组 / %d 件）"
+
+msgid "Claim All 4 Bins at Once (%d stacks / %d items)"
+msgstr "全部一键合领：清空四个分仓（%d 组 / %d 件）"
+
+msgid "Withdraws every pending item from all four workstation storage bins into your inventory at once."
+msgstr "一次性将四个驻守分仓中的所有待领物资全部取出到你的物品栏中。"
+
+msgid "Residents: %d | Prosperity Output: +%d%% | Extraction Tokens: +%d%%\nWorkstations — Maid/Butler: %d | Gardener: %d (Greenhouse Lv.%d) | Technician: %d | Dispatcher: %d (Active: %d)\nStorage Bins — Maid: %d | Gardener: %d | Technician: %d | Dispatcher: %d (Total: %d items / %d stacks)"
+msgstr "常驻居民: %d 人 | 繁荣度产出加成: +%d%% | 撤离代币加成: +%d%%\n驻守工位 — 女仆/管家: %d | 温室园丁: %d (南温室 Lv.%d) | 工坊技师: %d | 后台派遣: %d (执行中: %d)\n待领分仓 — 餐厨: %d | 农产: %d | 军工: %d | 派遣: %d (合计: %d 件 / %d 组)"
+
+msgid "Open Categorized Resident Storage (%d pending items)"
+msgstr "打开居民分类仓库（待领 %d 件）"
+
+msgid "Claim %s (%d items)"
+msgstr "一键领取本岗分仓：%s（%d 件）"
