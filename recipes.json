@@ -1141,5 +1141,65 @@
     "//": "Imprint on a real CVD control panel during expedition",
     "components": [ [ [ "skyisland_warp_shard", 10 ] ] ],
     "flags": [ "BLIND_EASY" ]
+  },
+  {
+    "result": "skyisland_warphaulbag",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_ITEMS",
+    "skill_used": "tailor",
+    "difficulty": 1,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "//": "Warped Hauler's Harness Mk I (15 L storage)",
+    "components": [
+      [ [ "skyisland_warp_shard", 4 ] ],
+      [ [ "backpack", 1 ], [ "rucksack", 1 ], [ "duffelbag", 1 ] ],
+      [ [ "rope_6", 2 ], [ "rope_30", 1 ], [ "cordage_6", 4 ] ]
+    ],
+    "flags": [ "BLIND_EASY" ]
+  },
+  {
+    "result": "skyisland_warphaulbag_mk2",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_ITEMS",
+    "skill_used": "tailor",
+    "difficulty": 2,
+    "time": "20 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "//": "Warped Hauler's Harness Mk II (30 L storage)",
+    "components": [
+      [ [ "skyisland_warphaulbag", 1 ] ],
+      [ [ "skyisland_warp_shard", 10 ] ],
+      [ [ "kevlar", 4 ], [ "kevlar_plate", 2 ], [ "leather", 10 ] ],
+      [ [ "e_scrap", 6 ] ]
+    ],
+    "flags": [ "BLIND_EASY" ]
+  },
+  {
+    "result": "skyisland_warphaulbag_mk3",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_ITEMS",
+    "skill_used": "tailor",
+    "difficulty": 3,
+    "time": "30 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "//": "Warped Hauler's Harness Mk III (50 L zero-encumbrance storage)",
+    "components": [
+      [ [ "skyisland_warphaulbag_mk2", 1 ] ],
+      [ [ "skyisland_warp_shard", 20 ] ],
+      [ [ "alloy_sheet", 2 ] ],
+      [ [ "plut_cell", 1 ] ],
+      [ [ "ai_module", 1 ] ]
+    ],
+    "flags": [ "BLIND_EASY" ]
   }
 ]
