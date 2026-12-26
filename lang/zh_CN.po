@@ -4735,3 +4735,376 @@ msgstr "一枚锯齿状的猩红徽记，脉动着不稳定的维度裂隙能量
 #: iuse.json
 msgid "Unlock Challenge Mode"
 msgstr "解锁挑战模式"
+
+msgid "Merchant Stalls & Residents"
+msgstr "商人摊位与常驻专家"
+
+msgid "Manage & Rally Companions"
+msgstr "管理与集结同伴"
+
+msgid "Merchant Stalls & Resident Specialists"
+msgstr "商人摊位与常驻专家"
+
+msgid "Carlos (Munitions Dealer)"
+msgstr "卡洛斯（军火商人）"
+
+msgid "Welcome to the armory stall! Trade Warp Shards or Material Tokens for fresh ammunition and ordnance."
+msgstr "欢迎来到军火摊位！可以用扭曲碎片或物资代币兑换新鲜弹药与军械。"
+
+msgid "9mm FMJ Ammo (x50)"
+msgstr "9mm 全金属被甲弹 (x50)"
+
+msgid ".45 ACP Ammo (x50)"
+msgstr ".45 ACP 弹药 (x50)"
+
+msgid "00 Buckshot Shells (x30)"
+msgstr "00号霰弹 (x30)"
+
+msgid "5.56 NATO Ammo (x50)"
+msgstr "5.56 北约弹 (x50)"
+
+msgid "7.62x51mm NATO Ammo (x40)"
+msgstr "7.62x51mm 北约弹 (x40)"
+
+msgid ".308 Winchester Ammo (x40)"
+msgstr ".308 温彻斯特弹 (x40)"
+
+msgid "Gunpowder (x200)"
+msgstr "火药 (x200)"
+
+msgid "Frag Grenades (x2)"
+msgstr "破片手榴弹 (x2)"
+
+msgid "Clover (Botanist & Decorator)"
+msgstr "克洛伊（植物学家与装潢师）"
+
+msgid "Fresh seeds, fertilizer, and lighting fixtures for your sanctuary island and greenhouse!"
+msgstr "为你的避难空岛和温室准备的新鲜种子、肥料以及照明设施！"
+
+msgid "Wheat Seeds (x10)"
+msgstr "小麦种子 (x10)"
+
+msgid "Corn Seeds (x10)"
+msgstr "玉米种子 (x10)"
+
+msgid "Seed Potatoes (x10)"
+msgstr "马铃薯种块 (x10)"
+
+msgid "Tomato Seeds (x10)"
+msgstr "番茄种子 (x10)"
+
+msgid "Pumpkin Seeds (x10)"
+msgstr "南瓜种子 (x10)"
+
+msgid "Carrot Seeds (x10)"
+msgstr "胡萝卜种子 (x10)"
+
+msgid "Lettuce Seeds (x10)"
+msgstr "生菜种子 (x10)"
+
+msgid "Commercial Fertilizer (x20)"
+msgstr "商用化肥 (x20)"
+
+msgid "Farming Hoe"
+msgstr "农用锄头"
+
+msgid "Atomic Lamp"
+msgstr "原子灯"
+
+msgid "Solar Panel"
+msgstr "太阳能电池板"
+
+msgid "Small Storage Battery"
+msgstr "小型蓄电池"
+
+msgid "Dr. Viktor (Bionics Surgeon)"
+msgstr "维克托博士（生化义体医师）"
+
+msgid "Genuine Cataclysm: Bright Nights bionics, power storage, and surgical supplies — all for Warp Shards!"
+msgstr "纯正亮夜版生化插件、蓄能模块与外科耗材——统统可用扭曲碎片兑换！"
+
+msgid "Anesthetic Kit"
+msgstr "麻醉套件"
+
+msgid "First Aid Kit"
+msgstr "急救包"
+
+msgid "Power Storage CBM"
+msgstr "能量存储 CBM"
+
+msgid "Power Storage Mk. II CBM"
+msgstr "能量存储 Mk.II CBM"
+
+msgid "Battery System CBM"
+msgstr "电池供电系统 CBM"
+
+msgid "Unified Power System CBM"
+msgstr "统一供电系统 (UPS) CBM"
+
+msgid "Cranial Flashlight CBM"
+msgstr "颅内手电筒 CBM"
+
+msgid "Integrated Shades CBM"
+msgstr "集成墨镜 CBM"
+
+msgid "Enhanced Hearing CBM"
+msgstr "强化听力 CBM"
+
+msgid "Climate Control CBM"
+msgstr "体温调节 CBM"
+
+msgid "Air Filtration System CBM"
+msgstr "空气过滤系统 CBM"
+
+msgid "Alloy Plating - Torso CBM"
+msgstr "合金护甲：躯干 CBM"
+
+msgid "Repair Nanobots CBM"
+msgstr "修复纳米机器人 CBM"
+
+msgid "Mutagen"
+msgstr "诱变剂"
+
+msgid "Purifier"
+msgstr "净化剂"
+
+msgid "%s returned to their stall."
+msgstr "%s 已回到自己的摊位。"
+
+msgid "%s has arrived at the Sky Island!"
+msgstr "%s 已抵达空岛！"
+
+msgid "%s — Shop (Tokens: %d | Shards: %d)"
+msgstr "%s — 商店（代币: %d | 碎片: %d）"
+
+msgid "Stock refreshes automatically every day. Select an item to purchase."
+msgstr "库存每天自动刷新。请选择要购买的物品。"
+
+msgid "%d Shards"
+msgstr "%d 碎片"
+
+msgid "%d Tokens"
+msgstr "%d 代币"
+
+msgid "%s — %s [Stock: %d]"
+msgstr "%s — %s [库存: %d]"
+
+msgid "%s — [SOLD OUT]"
+msgstr "%s — [已售罄]"
+
+msgid "[Refresh Stock Now — 1 Warp Shard]"
+msgstr "[立即刷新库存 — 1 扭曲碎片]"
+
+msgid "That item is currently sold out. Wait until tomorrow or refresh stock."
+msgstr "该商品目前已售罄。请等到明天或手动刷新库存。"
+
+msgid "You don't have enough currency for that item."
+msgstr "你的货币不足，无法购买该物品。"
+
+msgid "Purchased: %s!"
+msgstr "已购买：%s！"
+
+msgid "You need 1 warp shard to refresh stock immediately."
+msgstr "你需要 1 块扭曲碎片才能立即刷新库存。"
+
+msgid "The merchant unpacks a fresh crate of supplies!"
+msgstr "商人拆开了一箱全新的补给品！"
+
+msgid "Browse Sky Island Shop (Tokens & Shards)"
+msgstr "浏览空岛商店（代币与碎片）"
+
+msgid "Chat normally (Standard NPC dialogue)"
+msgstr "正常交谈（原版 NPC 对话）"
+
+msgid "Leave"
+msgstr "离开"
+
+msgid "Merchant Stalls & Residents (Tokens: %d | Shards: %d)"
+msgstr "商人摊位与常驻专家（代币: %d | 碎片: %d）"
+
+msgid "Construct permanent market stalls on your island lawns to invite resident specialists. Built merchants can also be recalled if they wander off."
+msgstr "在空岛草坪上建造永久集市摊位，邀请常驻专家入驻。如果商人四处走动，也可以随时将其召回摊位。"
+
+msgid "Build Stall & Invite %s (%d Tokens + %d Shards)"
+msgstr "建造摊位并邀请 %s（%d 代币 + %d 碎片）"
+
+msgid "Recall %s to Stall [Built]"
+msgstr "召回 %s 至摊位 [已建造]"
+
+msgid "You need %d material tokens to build this stall."
+msgstr "你需要 %d 枚物资代币才能建造该摊位。"
+
+msgid "You need %d warp shards to invite this merchant."
+msgstr "你需要 %d 块扭曲碎片才能邀请这位商人。"
+
+msgid "[Service] Buy Random Ammo Supply Crate (2 Warp Shards)"
+msgstr "[专属服务] 购买随机弹药补给箱（2 扭曲碎片）"
+
+msgid "You need 2 warp shards for an ammo supply crate."
+msgstr "购买随机弹药补给箱需要 2 块扭曲碎片。"
+
+msgid "Carlos slides a heavy surplus crate across the counter!"
+msgstr "卡洛斯把一个沉甸甸的军需补给箱推过了柜台！"
+
+msgid "[Service] Buy Assorted Greenhouse Seed Pack (20 Material Tokens)"
+msgstr "[专属服务] 购买综合温室种子包（20 物资代币）"
+
+msgid "You need 20 material tokens for an assorted seed pack."
+msgstr "购买综合温室种子包需要 20 枚物资代币。"
+
+msgid "Clover hands you a fragrant bundle of assorted greenhouse seeds!"
+msgstr "克洛伊递给你一捆散发着泥土芬芳的综合温室种子！"
+
+msgid "[Service] Rapid Trauma & Pain Patch-Up (2 Warp Shards)"
+msgstr "[专属服务] 紧急创伤与镇痛处理（2 扭曲碎片）"
+
+msgid "You need 2 warp shards for Dr. Viktor's rapid patch-up."
+msgstr "维克托博士的紧急处理服务需要 2 块扭曲碎片。"
+
+msgid "Dr. Viktor administers a quick stimulant and dermal patch. Good as new!"
+msgstr "维克托博士迅速为你注射了复苏剂并贴上生物敷料，瞬间焕然一新！"
+
+msgid "RAID: Purge warped bio-squad"
+msgstr "远征：肃清扭曲生化小队"
+
+msgid "RAID: Destroy warp juggernaut"
+msgstr "远征：歼灭扭曲重装巨兽"
+
+msgid "Purge warped bio-squad"
+msgstr "肃清扭曲生化小队"
+
+msgid "Destroy warp juggernaut"
+msgstr "歼灭扭曲重装巨兽"
+
+msgid "%d allied companion%s prepare to warp with you!"
+msgstr "%d 名盟友同伴%.0s已准备好随你一同跃迁！"
+
+msgid "Warpcloak shields %d companion%s on landing (%ds)."
+msgstr "扭曲斗篷在着陆时保护了 %d 名同伴%.0s（%d秒）。"
+
+msgid "%d companion%s returned safely to the Sky Island with you!"
+msgstr "%d 名同伴%.0s已随你安全返回空岛！"
+
+msgid "%d companion%s were pulled back to the Sky Island alongside you!"
+msgstr "%d 名同伴%.0s已随你被紧急拉回空岛！"
+
+msgid "Island Companions"
+msgstr "空岛同伴"
+
+msgid ""
+"Allied companions on map: %d (Following: %d)\n"
+"Active followers automatically warp with you on expeditions and receive landing Warpcloak protection."
+msgstr ""
+"当前地图上的盟友同伴：%d（正在跟随：%d）\n"
+"处于跟随状态的同伴会自动随你跨维度出征，并共享着陆时的扭曲斗篷保护。"
+
+msgid "Rally all allied companions to my side"
+msgstr "集结所有盟友同伴到身边"
+
+msgid "Heal all allied companions (Free at Novice rank)"
+msgstr "治疗所有盟友同伴（新手军阶免费）"
+
+msgid "Heal all allied companions (%d Warp Shards)"
+msgstr "治疗所有盟友同伴（%d 扭曲碎片）"
+
+msgid "List allied companions"
+msgstr "查看盟友同伴列表"
+
+msgid "No allied companions are currently on this map."
+msgstr "当前地图上没有盟友同伴。"
+
+msgid "Rallied %d allied companion%s to your position."
+msgstr "已将 %d 名盟友同伴%.0s集结到你的位置。"
+
+msgid "No allied companions to heal."
+msgstr "没有需要治疗的盟友同伴。"
+
+msgid "You need %d warp shards to heal your companions."
+msgstr "你需要 %d 块扭曲碎片来治疗同伴。"
+
+msgid "Restored %d allied companion%s to full health!"
+msgstr "已将 %d 名盟友同伴%.0s恢复至满血状态！"
+
+msgid "You don't have any allied companions on the island yet."
+msgstr "空岛上目前还没有你的盟友同伴。"
+
+msgid "=== Allied Companions ==="
+msgstr "=== 盟友同伴列表 ==="
+
+msgid "Companion"
+msgstr "同伴"
+
+msgid "Following"
+msgstr "跟随中"
+
+msgid "Guarding / Waiting"
+msgstr "驻守 / 待命"
+
+msgid "skyisland fake item"
+msgstr "空岛虚拟物品"
+
+msgid "Carlos"
+msgstr "卡洛斯"
+
+msgid "Munitions Dealer"
+msgstr "军火商人"
+
+msgid "Clover"
+msgstr "克洛伊"
+
+msgid "Botanist & Decorator"
+msgstr "植物学家与装潢师"
+
+msgid "Dr. Viktor"
+msgstr "维克托博士"
+
+msgid "Bionics Surgeon"
+msgstr "生化义体医师"
+
+msgid "Welcome to the armory stall! Need fresh brass, powder, or explosives for your next drop?"
+msgstr "欢迎来到军火摊位！下次空降前需要补点黄铜弹壳、火药或者炸药吗？"
+
+msgid "Let's trade some regular gear."
+msgstr "咱们交易点常规物资吧。"
+
+msgid "Catch you later."
+msgstr "回头见。"
+
+msgid "The air up here is wonderful for growing things! Looking for seeds, soil supplies, or cozy base fixtures?"
+msgstr "这高空上的空气太适合种东西啦！想挑点种子、园艺用品，还是温馨的基地设施？"
+
+msgid "See you around."
+msgstr "待会儿见。"
+
+msgid "Ah, my favorite test subject—er, valued client! Interested in genuine Bright Nights bionics or surgical supplies?"
+msgstr "啊，我最喜欢的实验体——咳，尊贵的客户！对正宗的亮夜版生化插件或手术耗材感兴趣吗？"
+
+msgid "Maybe later, Doc."
+msgstr "改天吧，博士。"
+
+msgid "warp stalker"
+msgstr "扭曲潜行者"
+
+msgid "A shadow-veiled combat zombie suffused with violet warp energy. Reality flickers faintly around its limbs as it closes the distance with unsettling speed."
+msgstr "一具被暗影笼罩、充盈着紫罗兰色扭曲能量的战斗丧尸。它以令人不安的速度逼近时，四肢周围的现实空间泛起微弱的闪烁。"
+
+msgid "warped bio-sentinel"
+msgstr "扭曲生化哨兵"
+
+msgid "An augmented tactical operator twisted by warp radiation. Exposed bionic conduits arc with cyan sparks beneath its battered composite armor."
+msgstr "一名被扭曲辐射异化的生化改造战术特勤。破损复合装甲下裸露的义体导管不断迸射出青色电弧。"
+
+msgid "warp juggernaut"
+msgstr "扭曲重装巨兽"
+
+msgid "A towering monstrosity fused with slabs of military hull plating and pulsing warp crystals. Every footstep shakes the earth and sends static rippling through the air."
+msgstr "一头与军用舰体装甲板及脉动扭曲晶体融为一体的庞然怪物。它每踏出一步都震动大地，空气中回荡着噼啪作响的静电涟漪。"
+
+msgid "bio-tech crash site"
+msgstr "生化科技坠毁点"
+
+msgid "A warped bio-tech tactical squad has materialized around a high-resonance crash zone. Eliminate the stalkers and bio-sentinels for a generous warp shard bounty and bionic salvage."
+msgstr "一支扭曲生化科技战术小队在高共振坠毁区附近具现化了。歼灭潜行者与生化哨兵即可获得丰厚的扭曲碎片赏金与义体战利品。"
+
+msgid "A massive armored warp juggernaut and its bio-sentinel escorts are destabilizing the local warp field. Bring them down for a huge warp shard bounty and military bionics."
+msgstr "一头披甲的庞大扭曲重装巨兽及其生化哨兵护卫正在动摇局部扭曲力场。击倒它们以赢取巨额扭曲碎片赏金与军用级生化插件。"
