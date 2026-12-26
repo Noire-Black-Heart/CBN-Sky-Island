@@ -156,6 +156,12 @@ local UPGRADE_DEFS = {
     required = nil,
     new_level = true,
     message = locale.gettext("Your mastery is proven! You have achieved the highest rank. Rank challenge complete!")
+  },
+  challenge_mode = {
+    field = "challenge_mode_unlocked",
+    required = nil,
+    new_level = true,
+    message = locale.gettext("Challenge Mode unlocked! Configure mutated high-reward dimensions (1.5x to 2.0x rewards) under Difficulty Settings at the Heart of the Island.")
   }
 }
 
@@ -320,6 +326,10 @@ function upgrades.use_proof_mastery(who, item, pos, storage)
     return 0
   end
   return activate_upgrade(who, item, pos, storage, "proof_mastery")
+end
+
+function upgrades.use_challenge_mode(who, item, pos, storage)
+  return activate_upgrade(who, item, pos, storage, "challenge_mode")
 end
 
 return upgrades

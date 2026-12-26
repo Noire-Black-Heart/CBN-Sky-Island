@@ -3,6 +3,7 @@
 
 local missions = {}
 local util = require("util")
+local challenge_mode = require("challenge_mode")
 
 -- Mission reward table (mission_name -> shard count)
 -- HACK: We're using mission names instead of mission type IDs because BN's Lua bindings
@@ -320,10 +321,12 @@ function missions.complete_or_fail_missions(player, storage)
           local is_complete = mission:is_complete()
 
           if is_complete then
-            -- Give reward before completing mission
+            -- Give reward before completing mission (+ Challenge Mode bonus multiplier)
             local reward_count = MISSION_REWARDS[mission_name]
             if reward_count then
-              give_mission_reward(player, mission_name, reward_count)
+              local mult = challenge_mode.get_reward_multiplier(storage)
+              local final_count = mult > 1.0 and math.ceil(reward_count * mult) or reward_count
+              give_mission_reward(player, mission_name, final_count)
             end
 
             mission:wrap_up()

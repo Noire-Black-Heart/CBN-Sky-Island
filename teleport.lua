@@ -3,6 +3,7 @@
 
 local teleport = {}
 local util = require("util")
+local challenge_mode = require("challenge_mode")
 
 -- Red-room contents are staged in the player's inventory, not in a Lua-only
 -- detached_ptr.  The marker and source coordinates are serialized with the
@@ -420,24 +421,28 @@ function teleport.ensure_home_dimension(storage)
   return false
 end
 
-local function add_location_search_types(params, selected_location, loc_config)
+local function add_location_search_types(params, selected_location, loc_config, storage)
   params:add_type(loc_config.terrain_type, loc_config.match_type)
 
   if selected_location == "field" then
     params:add_type("forest", OtMatchType.EXACT)
     params:add_type("forest_thick", OtMatchType.EXACT)
+    if storage and challenge_mode.has_modifier(storage, "megacity") then
+      params:add_type("park", OtMatchType.CONTAINS)
+      params:add_type("road", OtMatchType.CONTAINS)
+    end
   end
 end
 
-local function build_location_search_params(selected_location, loc_config, min_distance, max_distance)
+local function build_location_search_params(selected_location, loc_config, min_distance, max_distance, storage)
   local params = OmtFindParams.new()
-  add_location_search_types(params, selected_location, loc_config)
+  add_location_search_types(params, selected_location, loc_config, storage)
   params:set_search_range(min_distance, max_distance)
   params:set_search_layers(loc_config.z_level, loc_config.z_level)
   return params
 end
 
-local function find_raid_destination(search_origin, selected_location, loc_config, config)
+local function find_raid_destination(search_origin, selected_location, loc_config, config, storage)
   local search_span = math.max(0, config.max_distance - config.min_distance)
   local band_width = math.max(40, math.min(160, math.floor(search_span / 4)))
   local max_band_start = math.max(config.min_distance, config.max_distance - band_width)
@@ -448,7 +453,7 @@ local function find_raid_destination(search_origin, selected_location, loc_confi
       band_min = gapi.rng(config.min_distance, max_band_start)
     end
     local band_max = math.min(config.max_distance, band_min + band_width)
-    local params = build_location_search_params(selected_location, loc_config, band_min, band_max)
+    local params = build_location_search_params(selected_location, loc_config, band_min, band_max, storage)
     params.max_results = DESTINATION_SEARCH_SAMPLE_LIMIT
     local dest_omt = overmapbuffer.find_random(search_origin, params)
 
@@ -470,7 +475,8 @@ local function find_raid_destination(search_origin, selected_location, loc_confi
     selected_location,
     loc_config,
     config.min_distance,
-    config.max_distance
+    config.max_distance,
+    storage
   )
   fallback_params.max_results = DESTINATION_FALLBACK_SAMPLE_LIMIT
   local fallback_dest = overmapbuffer.find_random(search_origin, fallback_params)
@@ -517,7 +523,7 @@ local function enter_new_raid_dimension(storage, loc_config)
   local entered = gapi.place_player_dimension_at({
     dimension_id = raid_dimension_id,
     target_omt = raid_origin,
-    world_type = "default",
+    world_type = challenge_mode.get_raid_world_type(storage),
   })
 
   if not entered then
@@ -1052,10 +1058,14 @@ function teleport.use_warp_obelisk(who, item, pos, storage, missions, warp_sickn
   save_island_animals(storage)
   gapi.add_msg(locale.gettext("Searching for suitable location..."))
 
+  -- Prepare Challenge Mode modifiers (and mutated world_type if active)
+  challenge_mode.prepare_raid(storage)
+
   local search_origin = nil
   if dimension_travel_available() then
     search_origin = enter_new_raid_dimension(storage, loc_config)
     if not search_origin then
+      challenge_mode.cleanup(storage)
       gapi.add_msg(locale.gettext("WARNING: Could not create a fresh expedition dimension. Aborting warp."))
       restore_island_animals(storage)
       if loc_config.catalyst_item then
@@ -1073,12 +1083,13 @@ function teleport.use_warp_obelisk(who, item, pos, storage, missions, warp_sickn
     loc_config.terrain_type, config.min_distance, config.max_distance, loc_config.z_level,
     search_origin.x, search_origin.y, search_origin.z))
 
-  local dest_omt = find_raid_destination(search_origin, selected_location, loc_config, config)
+  local dest_omt = find_raid_destination(search_origin, selected_location, loc_config, config, storage)
 
   if dest_omt then
     util.debug_log(string.format("Found raid location at (%d, %d, %d)", dest_omt.x, dest_omt.y, dest_omt.z))
     util.debug_log(string.format("Found %s at z=%d (searched z=%d)", loc_config.terrain_type, dest_omt.z, loc_config.z_level))
   else
+    challenge_mode.cleanup(storage)
     gapi.add_msg(locale.gettext("WARNING: Could not find suitable terrain. Aborting warp."))
     util.debug_log("ERROR: Terrain search failed!")
     local returned_home = not dimension_travel_available()
@@ -1160,6 +1171,9 @@ function teleport.use_warp_obelisk(who, item, pos, storage, missions, warp_sickn
   -- The global hook is already running and will start accumulating time
   warp_sickness.start(storage)
 
+  -- Activate Challenge Mode weather overrides, effects, and announcements
+  challenge_mode.on_raid_landed(storage, dest_omt)
+
   gapi.add_msg(string.format(locale.gettext("You arrive at the %s!"), loc_config.name:lower()))
   gapi.add_msg(locale.gettext("Find the red room exit portal to return home before warp sickness kills you."))
 
@@ -1236,13 +1250,19 @@ function teleport.use_return_obelisk(who, item, pos, storage, missions, warp_sic
       missions.complete_or_fail_missions(player, storage)
     end
 
-    -- Award material tokens for successful return based on raid type
+    -- Award material tokens for successful return based on raid type (+ Challenge Mode multiplier)
     local raid_type = storage.current_raid_type or "short"
     local config = RAID_CONFIG[raid_type]
-    local material_tokens = config and config.material_tokens or 50
+    local base_tokens = config and config.material_tokens or 50
+    local mult = challenge_mode.get_reward_multiplier(storage)
+    local material_tokens = math.ceil(base_tokens * mult)
 
     player:add_item_with_id(ItypeId.new("skyisland_material_token"), material_tokens)
-    gapi.add_msg(string.format(locale.gettext("You've returned home safely! Earned %d material tokens."), material_tokens))
+    if mult > 1.0 then
+      gapi.add_msg(string.format(locale.gettext("You've returned home safely! Earned %d material tokens (%.1fx Challenge Bonus!)."), material_tokens, mult))
+    else
+      gapi.add_msg(string.format(locale.gettext("You've returned home safely! Earned %d material tokens."), material_tokens))
+    end
 
     -- Clear away status and increment wins
     storage.is_away_from_home = false
@@ -1307,13 +1327,19 @@ function teleport.return_home_success(storage, missions, warp_sickness, defer_cl
     missions.complete_or_fail_missions(player, storage)
   end
 
-  -- Award material tokens for successful return based on raid type
+  -- Award material tokens for successful return based on raid type (+ Challenge Mode multiplier)
   local raid_type = storage.current_raid_type or "short"
   local config = RAID_CONFIG[raid_type]
-  local material_tokens = config and config.material_tokens or 50
+  local base_tokens = config and config.material_tokens or 50
+  local mult = challenge_mode.get_reward_multiplier(storage)
+  local material_tokens = math.ceil(base_tokens * mult)
 
   player:add_item_with_id(ItypeId.new("skyisland_material_token"), material_tokens)
-  gapi.add_msg(string.format(locale.gettext("You've returned home safely! Earned %d material tokens."), material_tokens))
+  if mult > 1.0 then
+    gapi.add_msg(string.format(locale.gettext("You've returned home safely! Earned %d material tokens (%.1fx Challenge Bonus!)."), material_tokens, mult))
+  else
+    gapi.add_msg(string.format(locale.gettext("You've returned home safely! Earned %d material tokens."), material_tokens))
+  end
 
   -- Clear away status and increment wins
   storage.is_away_from_home = false

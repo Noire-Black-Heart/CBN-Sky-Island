@@ -147,6 +147,10 @@ mod.use_proof_mastery = function(who, item, pos)
   return upgrades.use_proof_mastery(who, item, pos, storage)
 end
 
+mod.use_upgrade_challenge_mode = function(who, item, pos)
+  return upgrades.use_challenge_mode(who, item, pos, storage)
+end
+
 -- Utility item activations
 mod.use_quickheal = function(who, item, pos)
   local player = gapi.get_avatar()

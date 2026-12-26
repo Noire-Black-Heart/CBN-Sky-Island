@@ -116,6 +116,10 @@ game.iuse_functions["SKYISLAND_UPGRADE_LANDING_FLIGHT"] = {
   use = function(params) return mod.use_upgrade_landing_flight(params.user, params.item, params.pos) end
 }
 
+game.iuse_functions["SKYISLAND_UPGRADE_CHALLENGE_MODE"] = {
+  use = function(params) return mod.use_upgrade_challenge_mode(params.user, params.item, params.pos) end
+}
+
 game.iuse_functions["SKYISLAND_PROOF_DETERMINATION"] = function(...)
   return mod.use_proof_determination(...)
 end

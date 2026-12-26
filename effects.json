@@ -70,7 +70,7 @@
     "decay_messages": [ [ "Your warpcloak is about to fade away.", "bad" ] ],
     "rating": "good",
     "max_intensity": 1,
-    "max_duration": "1 m",
+    "max_duration": "5 m",
     "flags": [ "EFFECT_INVISIBLE", "EFFECT_FEATHER_FALL" ]
   },
   {
@@ -83,5 +83,41 @@
     "rating": "good",
     "max_intensity": 1,
     "flags": [ "EFFECT_SUPER_CLAIRVOYANCE" ]
+  },
+  {
+    "type": "effect_type",
+    "id": "skyisland_challenge_heat",
+    "name": [ "Scorching Dimension" ],
+    "desc": [ "Blistering heat radiates from this mutated dimension, sapping your stamina and parching your throat." ],
+    "rating": "bad",
+    "max_intensity": 1,
+    "base_mods": {
+      "thirst_min": [ 1 ],
+      "thirst_chance": [ 120 ],
+      "fatigue_min": [ 1 ],
+      "fatigue_chance": [ 180 ]
+    }
+  },
+  {
+    "type": "effect_type",
+    "id": "skyisland_challenge_cold",
+    "name": [ "Bitter Cold Dimension" ],
+    "desc": [ "Biting sub-zero winds howl across this mutated dimension, numbing your extremities." ],
+    "rating": "bad",
+    "max_intensity": 1,
+    "base_mods": {
+      "dex_mod": [ -1 ]
+    }
+  },
+  {
+    "type": "effect_type",
+    "id": "skyisland_challenge_slow",
+    "name": [ "Heavy Gravity" ],
+    "desc": [ "Crushing dimensional gravity weighs down every step, slowing all actions by 25 speed." ],
+    "rating": "bad",
+    "max_intensity": 1,
+    "base_mods": {
+      "speed_mod": [ -25 ]
+    }
   }
 ]
