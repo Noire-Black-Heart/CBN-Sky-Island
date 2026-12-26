@@ -262,6 +262,18 @@ game.add_hook("on_try_npc_interaction", function(...)
   return mod.on_try_npc_interaction(...)
 end)
 
+game.add_hook("on_dialogue_start", function(...)
+  return mod.on_dialogue_start(...)
+end)
+
+game.add_hook("on_dialogue_option", function(...)
+  return mod.on_dialogue_option(...)
+end)
+
+game.add_hook("on_dialogue_end", function(...)
+  return mod.on_dialogue_end(...)
+end)
+
 -- Register Action Menu entry for quick Secure Container access
 if type(gapi.register_action_menu_entry) == "function" then
   gapi.register_action_menu_entry({

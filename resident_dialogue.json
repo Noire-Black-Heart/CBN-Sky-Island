@@ -1,0 +1,508 @@
+[
+  {
+    "id": "TALK_FRIEND",
+    "type": "talk_topic",
+    "responses": [
+      {
+        "text": "[Sky Island] Let's review your workstation assignment and aptitudes.",
+        "condition": { "npc_has_var": "active", "type": "skyisland", "context": "res", "value": "yes" },
+        "topic": "TALK_SKYISLAND_RES_HUB"
+      },
+      {
+        "text": "[Sky Island] Hand over the supplies stored in your workstation bin.",
+        "condition": {
+          "and": [
+            { "npc_has_var": "active", "type": "skyisland", "context": "res", "value": "yes" },
+            { "npc_has_var": "has_bin", "type": "skyisland", "context": "res", "value": "yes" }
+          ]
+        },
+        "topic": "TALK_SKYISLAND_RES_CLAIM_ROLE_BIN"
+      },
+      {
+        "text": "[Sky Island] How are you settling in up here above the clouds?",
+        "condition": { "npc_has_var": "active", "type": "skyisland", "context": "res", "value": "yes" },
+        "topic": "TALK_SKYISLAND_RES_CHAT"
+      },
+      {
+        "text": "[Maid Service] Could you prepare a hot meal and freshen up my gear?",
+        "condition": {
+          "and": [
+            { "npc_has_var": "active", "type": "skyisland", "context": "res", "value": "yes" },
+            { "npc_has_var": "role", "type": "skyisland", "context": "res", "value": "maid" }
+          ]
+        },
+        "topic": "TALK_SKYISLAND_MAID_CARE"
+      },
+      {
+        "text": "[Night Service] Don't go back to your quarters tonight… stay and keep me company.",
+        "condition": {
+          "and": [
+            { "npc_has_var": "active", "type": "skyisland", "context": "res", "value": "yes" },
+            { "npc_has_var": "role", "type": "skyisland", "context": "res", "value": "maid" }
+          ]
+        },
+        "topic": "TALK_SKYISLAND_MAID_NIGHT_ENTRY"
+      }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_RES_HUB",
+    "type": "talk_topic",
+    "dynamic_line": {
+      "npc_has_var": "devoted",
+      "type": "skyisland",
+      "context": "res",
+      "value": "yes",
+      "yes": "Whatever role you need me in, just say the word—I want to make this sanctuary shine for you!",
+      "no": "Sure thing. Which workstation on the island would you like me to handle?"
+    },
+    "responses": [
+      {
+        "text": "[Maid / Butler] Look after meals, gear maintenance, and personal care.",
+        "topic": "TALK_SKYISLAND_RES_SET_MAID"
+      },
+      {
+        "text": "[Greenhouse Gardener] Cultivate crops, herbs, and seeds.",
+        "topic": "TALK_SKYISLAND_RES_SET_GARDENER"
+      },
+      {
+        "text": "[Workshop Technician] Manufacture ammo, batteries, medical supplies, and parts.",
+        "topic": "TALK_SKYISLAND_RES_SET_TECH"
+      },
+      {
+        "text": "[Background Dispatcher] Run off-screen scavenging and rift expeditions.",
+        "topic": "TALK_SKYISLAND_RES_SET_DISPATCH"
+      },
+      {
+        "text": "[Dispatch Route] Configure your active off-screen dispatch route.",
+        "condition": { "npc_has_var": "role", "type": "skyisland", "context": "res", "value": "dispatcher" },
+        "topic": "TALK_SKYISLAND_RES_DISPATCH_MENU"
+      },
+      {
+        "text": "[Standby] Take a break from workstation duties for now.",
+        "topic": "TALK_SKYISLAND_RES_SET_STANDBY"
+      },
+      {
+        "text": "Keep doing what you're doing. Let's talk about something else.",
+        "topic": "TALK_FRIEND"
+      }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_RES_SET_MAID",
+    "type": "talk_topic",
+    "dynamic_line": {
+      "npc_male": "Understood. Leave the dining table, your equipment upkeep, and the sanctuary quarters in my care.",
+      "no": "Leave it to me! I'll keep your quarters spotless, hot meals waiting, and your gear in pristine shape."
+    },
+    "responses": [
+      { "text": "I'm counting on you.", "topic": "TALK_FRIEND" }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_RES_SET_GARDENER",
+    "type": "talk_topic",
+    "dynamic_line": "Got it! I'll tend the soil and greenhouse beds so fresh produce and herbs are always stocked.",
+    "responses": [
+      { "text": "Sounds great.", "topic": "TALK_FRIEND" }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_RES_SET_TECH",
+    "type": "talk_topic",
+    "dynamic_line": "Consider the workshop manned. I'll get straight to fabricating ammunition, batteries, and components.",
+    "responses": [
+      { "text": "Keep the production lines humming.", "topic": "TALK_FRIEND" }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_RES_SET_STANDBY",
+    "type": "talk_topic",
+    "dynamic_line": "Alright, I'll rest up around the sanctuary for now. Just call on me whenever you need an extra pair of hands.",
+    "responses": [
+      { "text": "Take it easy.", "topic": "TALK_FRIEND" }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_RES_SET_DISPATCH",
+    "type": "talk_topic",
+    "dynamic_line": "Pack strapped and weapon checked! Which sector would you like me to scout on background dispatch?",
+    "responses": [
+      { "text": "Let's pick your dispatch route.", "topic": "TALK_SKYISLAND_RES_DISPATCH_MENU" },
+      { "text": "Hold position for orders.", "topic": "TALK_FRIEND" }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_RES_DISPATCH_MENU",
+    "type": "talk_topic",
+    "dynamic_line": "Point me to a target sector and I'll haul the spoils straight back to the Dispatcher Expedition Vault.",
+    "responses": [
+      {
+        "text": "[1 Cycle] Food & Clean Water Foraging (Trains Survival & Dodge)",
+        "topic": "TALK_SKYISLAND_RES_ROUTE_FOOD"
+      },
+      {
+        "text": "[1 Cycle] Medical & Triage Run (Trains First Aid & Survival)",
+        "topic": "TALK_SKYISLAND_RES_ROUTE_MEDICAL"
+      },
+      {
+        "text": "[1 Cycle] Munitions & Ordnance Sweep (Trains Marksmanship & Rifles)",
+        "topic": "TALK_SKYISLAND_RES_ROUTE_AMMO"
+      },
+      {
+        "text": "[1 Cycle] Industrial & Electronic Salvage (Trains Mechanics & Electronics)",
+        "topic": "TALK_SKYISLAND_RES_ROUTE_PARTS"
+      },
+      {
+        "text": "[2 Cycles | 5+ Pop] High-Tier Bio-Lab Infiltration (CBMs & Mutagens)",
+        "condition": { "npc_has_var": "adv_dispatch", "type": "skyisland", "context": "res", "value": "yes" },
+        "topic": "TALK_SKYISLAND_RES_ROUTE_BIOLAB"
+      },
+      {
+        "text": "[2 Cycles | 5+ Pop] High-Risk Warp Rift Expedition (Warp Shards & Tokens)",
+        "condition": { "npc_has_var": "adv_dispatch", "type": "skyisland", "context": "res", "value": "yes" },
+        "topic": "TALK_SKYISLAND_RES_ROUTE_RIFT"
+      },
+      {
+        "text": "[Toggle] Switch Auto-Repeat Same Route ON / OFF",
+        "topic": "TALK_SKYISLAND_RES_ROUTE_TOGGLE_REPEAT"
+      },
+      {
+        "text": "[Cancel] Abort current background dispatch and stand by",
+        "condition": { "npc_has_var": "has_dispatch", "type": "skyisland", "context": "res", "value": "yes" },
+        "topic": "TALK_SKYISLAND_RES_ROUTE_CANCEL"
+      },
+      {
+        "text": "Back to regular conversation.",
+        "topic": "TALK_FRIEND"
+      }
+    ]
+  },
+  {
+    "id": [
+      "TALK_SKYISLAND_RES_ROUTE_FOOD",
+      "TALK_SKYISLAND_RES_ROUTE_MEDICAL",
+      "TALK_SKYISLAND_RES_ROUTE_AMMO",
+      "TALK_SKYISLAND_RES_ROUTE_PARTS",
+      "TALK_SKYISLAND_RES_ROUTE_BIOLAB",
+      "TALK_SKYISLAND_RES_ROUTE_RIFT"
+    ],
+    "type": "talk_topic",
+    "dynamic_line": "Route locked in! Watch for the supplies in our Dispatcher Expedition Vault once I wrap up the run.",
+    "responses": [
+      { "text": "Stay sharp out there.", "topic": "TALK_FRIEND" }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_RES_ROUTE_TOGGLE_REPEAT",
+    "type": "talk_topic",
+    "dynamic_line": {
+      "npc_has_var": "auto_repeat",
+      "type": "skyisland",
+      "context": "res",
+      "value": "yes",
+      "yes": "Got it—auto-repeat is now ON. Every time I drop off a haul, I'll head right back out on the same route.",
+      "no": "Understood—auto-repeat is now OFF. After finishing a run, I'll wait on the island for new orders."
+    },
+    "responses": [
+      { "text": "Back to dispatch routes.", "topic": "TALK_SKYISLAND_RES_DISPATCH_MENU" },
+      { "text": "That's all for now.", "topic": "TALK_FRIEND" }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_RES_ROUTE_CANCEL",
+    "type": "talk_topic",
+    "dynamic_line": "Copy that, standing down from the current dispatch route and awaiting your next assignment.",
+    "responses": [
+      { "text": "Pick another route.", "topic": "TALK_SKYISLAND_RES_DISPATCH_MENU" },
+      { "text": "Back to regular conversation.", "topic": "TALK_FRIEND" }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_RES_CLAIM_ROLE_BIN",
+    "type": "talk_topic",
+    "dynamic_line": {
+      "npc_has_var": "devoted",
+      "type": "skyisland",
+      "context": "res",
+      "value": "yes",
+      "yes": "Here you go—every single item from our workstation bin, sorted and packed with extra care just for you!",
+      "no": "All set! I've transferred everything stored in our workstation bin over to you."
+    },
+    "responses": [
+      { "text": "Great work, thanks!", "topic": "TALK_FRIEND" }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_RES_CHAT",
+    "type": "talk_topic",
+    "dynamic_line": {
+      "npc_has_var": "role",
+      "type": "skyisland",
+      "context": "res",
+      "value": "maid",
+      "yes": {
+        "npc_has_var": "devoted",
+        "type": "skyisland",
+        "context": "res",
+        "value": "yes",
+        "yes": {
+          "npc_male": "Serving at your side in this sanctuary above the clouds has become my greatest pride. Whenever you grow weary, lean on me as much as you wish.",
+          "no": "Honestly? Waiting for you to come home safe is the happiest part of my day… S-so don't you dare get reckless down there, okay?"
+        },
+        "no": {
+          "npc_male": "The quarters are aired out and fresh tea is steeping. Please let me know whenever you require refreshment.",
+          "no": "The sheets are sun-dried and supper is simmering! Up here, I almost forget how scary the surface used to be."
+        }
+      },
+      "no": {
+        "npc_has_var": "devoted",
+        "type": "skyisland",
+        "context": "res",
+        "value": "yes",
+        "yes": "This floating island truly feels like home now. Having a warm roof, good company, and someone worth trusting—I wouldn't trade it for anything.",
+        "no": "Clean air, quiet nights, and no undead clawing at the windows… bringing me up to this sanctuary saved my life. Just tell me where I can help."
+      }
+    },
+    "responses": [
+      { "text": "Glad to have you here with me.", "topic": "TALK_FRIEND" }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_MAID_CARE",
+    "type": "talk_topic",
+    "dynamic_line": {
+      "npc_has_var": "dual_maid",
+      "type": "skyisland",
+      "context": "res",
+      "value": "yes",
+      "yes": "Sit right down and relax! Everyone pitched in for a full sanctuary feast, and we've washed and masterwork-polished your equipment from head to toe!",
+      "no": {
+        "npc_male": "Right away. Please enjoy this hot meal while I brush clean and mend every piece of your gear.",
+        "no": "Coming right up! Eat while it's nice and hot—I've scrubbed all the grime off your clothes and stitched up every tear!"
+      }
+    },
+    "responses": [
+      { "text": "That hit the spot. Thank you!", "topic": "TALK_FRIEND" }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_MAID_NIGHT_ENTRY",
+    "type": "talk_topic",
+    "dynamic_line": {
+      "npc_has_var": "intimate",
+      "type": "skyisland",
+      "context": "res",
+      "value": "yes",
+      "no": {
+        "npc_male": "*blinks in surprise, a faint flush creeping up his ears before he clears his throat politely. \"T-tonight? Forgive me… I only recently entered your service, and my heart is hardly prepared for such closeness yet. Give us a little more time together first.\"",
+        "no": "*freezes on the spot, clutching her apron strings as crimson heat rushes all the way to the tips of her ears. \"S-stay the night in your bed?! W-wait, we haven't even known each other that long yet! Be a little gentler with my heart and get to know me more first…!\""
+      },
+      "yes": {
+        "npc_has_var": "devoted",
+        "type": "skyisland",
+        "context": "res",
+        "value": "yes",
+        "yes": {
+          "npc_male": "*softly clicks the bedroom door shut and loosens his collar tie, his gaze warm and unwavering under the dim lamplight. \"I was hoping you wouldn't send me away tonight. Come—let me help you out of your heavy coat. Tonight, I belong entirely to you.\"",
+          "no": "*quietly latches your bedroom door, her cheeks glowing rose-pink as she steps right up to your chest and hooks her fingers lightly into your sleeve. \"Hehe… I actually brought a fresh change of nightclothes just in case you asked. Tell me… how would you like your personal maid to spoil you tonight?\""
+        },
+        "no": {
+          "npc_male": "*hesitates by the bedside with reddened ears before bowing his head in quiet consent. \"If it helps ease the weight of your expeditions… very well. Tell me how you wish me to attend you tonight.\"",
+          "no": "*bites her lower lip shyly, smoothing down her skirt as she sits nervously on the edge of your bed, her pulse practically audible in the quiet room. \"Y-you really mean it…? Okay… I won't go anywhere tonight. Just… don't stare at me too closely…\""
+        }
+      }
+    },
+    "responses": [
+      {
+        "text": "[Gentle] Brush a lock of hair behind your ear and pull you warmly under the covers.",
+        "condition": { "npc_has_var": "intimate", "type": "skyisland", "context": "res", "value": "yes" },
+        "topic": "TALK_SKYISLAND_MAID_GENTLE_1"
+      },
+      {
+        "text": "[Tease] Tilt your chin up with a grin—\"A personal attendant serves all night, right?\"",
+        "condition": { "npc_has_var": "intimate", "type": "skyisland", "context": "res", "value": "yes" },
+        "topic": "TALK_SKYISLAND_MAID_TEASE_1"
+      },
+      {
+        "text": "[Lap Pillow] Pat the mattress—\"Lend me your lap tonight and coax me to sleep.\"",
+        "condition": { "npc_has_var": "intimate", "type": "skyisland", "context": "res", "value": "yes" },
+        "topic": "TALK_SKYISLAND_MAID_LAP_1"
+      },
+      {
+        "text": "[Dual Maids] Catch your hand with a wicked smile—\"Call the other maid in too. Tonight I want both of you.\"",
+        "condition": {
+          "and": [
+            { "npc_has_var": "intimate", "type": "skyisland", "context": "res", "value": "yes" },
+            { "npc_has_var": "dual_maid", "type": "skyisland", "context": "res", "value": "yes" }
+          ]
+        },
+        "topic": "TALK_SKYISLAND_MAID_DUAL_1"
+      },
+      {
+        "text": "Haha, don't look so flustered—we'll take things slow.",
+        "condition": { "not": { "npc_has_var": "intimate", "type": "skyisland", "context": "res", "value": "yes" } },
+        "topic": "TALK_FRIEND"
+      },
+      {
+        "text": "Actually, get some proper rest in your own bed tonight. We'll do this another evening.",
+        "condition": { "npc_has_var": "intimate", "type": "skyisland", "context": "res", "value": "yes" },
+        "topic": "TALK_FRIEND"
+      }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_MAID_GENTLE_1",
+    "type": "talk_topic",
+    "dynamic_line": {
+      "npc_male": "*lets out a quiet, breathless sigh as you draw him down beside you, the crisp scent of clean linen giving way to shared body heat. His hand finds yours beneath the quilt, fingers lacing tightly between yours. \"Your hands are always braving the cold warp… let me warm every inch of you tonight.\"",
+      "no": "*lets out a soft little gasp as you tug her into the warm sheets, melting against your chest with a faint scent of sweet soap and warm skin. She buries her burning face into the crook of your neck, her fingers curling tightly into your shirt. \"Mmm… your heartbeat is so loud… hold me tighter, okay?\""
+    },
+    "responses": [
+      {
+        "text": "Press a lingering kiss to your forehead and neck, holding you closer in the dark.",
+        "topic": "TALK_SKYISLAND_MAID_GENTLE_2"
+      },
+      {
+        "text": "Whisper how thankful I am to always come home to your embrace.",
+        "topic": "TALK_SKYISLAND_MAID_GENTLE_2"
+      }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_MAID_GENTLE_2",
+    "type": "talk_topic",
+    "dynamic_line": {
+      "npc_has_var": "devoted",
+      "type": "skyisland",
+      "context": "res",
+      "value": "yes",
+      "yes": {
+        "npc_male": "*tilts his head up to meet your lips without hesitation, trembling faintly as the quiet tenderness deepens into slow, ardent warmth under the blankets. Hours blur into whispered confessions and intertwined breaths until exhaustion finally melts away.",
+        "no": "*lifts her misty eyes to meet yours and answers your kiss on her own, wrapping her arms around your neck with unguarded devotion. Soft sighs, tangled sheets, and tender caresses fill the quiet sanctuary night until the two of you drift off in each other's arms."
+      },
+      "no": {
+        "npc_male": "*shivers at the touch of your lips, slowly relaxing against your shoulder as his breathing grows warm and unhurried. Wrapped together beneath the quilt, every trace of battlefield tension fades into peaceful slumber.",
+        "no": "*shivers from head to toe as your kiss brushes her skin, letting out a tiny, sweet whimper before snuggling deeper into your arms. Wrapped in each other's warmth beneath the covers, the two of you slowly drift into a deep, dreamless sleep."
+      }
+    },
+    "responses": [
+      {
+        "text": "[Drift into sleep together until morning…]",
+        "topic": "TALK_SKYISLAND_MAID_MORNING"
+      }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_MAID_TEASE_1",
+    "type": "talk_topic",
+    "dynamic_line": {
+      "npc_male": "*draws in a sharp breath as your fingers tip his chin up, a dark blush spreading across his cheekbones despite his composed facade. \"…Playing the demanding master at this hour? Very well… tell me every single thing you want done to you, and I won't refuse.\"",
+      "no": "*squeaks softly as you hook a finger under her chin, her eyelashes fluttering wildly while her knees press together in shy embarrassment. \"Y-you're bullying me on purpose…! Fine… since I'm your personal maid, tell me how you want to be served… I-I'll obey…\""
+    },
+    "responses": [
+      {
+        "text": "\"Come closer and help me unbutton everything—slowly, with your own hands.\"",
+        "topic": "TALK_SKYISLAND_MAID_TEASE_2"
+      },
+      {
+        "text": "Nibble playfully at the tip of your burning ear until you beg for mercy.",
+        "topic": "TALK_SKYISLAND_MAID_TEASE_2"
+      }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_MAID_TEASE_2",
+    "type": "talk_topic",
+    "dynamic_line": {
+      "npc_male": "*suppresses a low groan as your teasing shatters the last of his butler composure, pinning your fingers gently against the pillow with heated eyes. \"…You really don't play fair. Don't blame me if I don't let you sleep a wink until dawn…\"",
+      "no": "*lets out a muffled, breathless whine as her ears turn scarlet, trembling fingers fumbling with your buttons before collapsing soft and warm right onto your chest, dewy eyes glaring up at you half-pleadingly. \"M-meanie… my heart is going to burst… at least turn down the lamp before we keep going…!\""
+    },
+    "responses": [
+      {
+        "text": "[Dim the lamp and indulge in a long, passionate night together…]",
+        "topic": "TALK_SKYISLAND_MAID_MORNING"
+      }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_MAID_LAP_1",
+    "type": "talk_topic",
+    "dynamic_line": {
+      "npc_male": "*smiles fondly, settling comfortably against the headboard and patting his knee. \"Come here, then. Close your eyes and leave all thoughts of warp pulses and monsters outside this room.\"",
+      "no": "*blinks in surprise before breaking into the sweetest, softest smile, smoothing her skirt over the bed and patting her thighs invitingly. \"Hehe… after fighting so hard out there, you're surprisingly spoiled at night! Come on, lay your head right here.\""
+    },
+    "responses": [
+      {
+        "text": "Rest my head on your lap and close my eyes as you stroke my hair.",
+        "topic": "TALK_SKYISLAND_MAID_LAP_2"
+      },
+      {
+        "text": "Turn inward and wrap an arm loosely around your waist while resting.",
+        "topic": "TALK_SKYISLAND_MAID_LAP_2"
+      }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_MAID_LAP_2",
+    "type": "talk_topic",
+    "dynamic_line": {
+      "npc_male": "*runs gentle, rhythmic fingers through your hair, massaging the tension from your temples while humming a low, soothing tune. Just before sleep claims you, warm lips brush softly across your brow.",
+      "no": "*strokes your hair with feather-light tenderness, giggling softly when you hug her waist. Leaning down until fragrant hair curtains your face, she presses a lingering, honey-sweet goodnight kiss to your lips. \"Sweet dreams… I'll still be holding you when you wake up.\""
+    },
+    "responses": [
+      {
+        "text": "[Sink into warm, restorative slumber…]",
+        "topic": "TALK_SKYISLAND_MAID_MORNING"
+      }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_MAID_DUAL_1",
+    "type": "talk_topic",
+    "dynamic_line": {
+      "npc_male": "*raises an eyebrow with a flushed, helpless chuckle as another attendant slips shyly through the doorway at your summons. \"…Two of us at once? Your appetite for pampering truly knows no bounds. Very well—take the center of the bed, and let both of us spoil you tonight.\"",
+      "no": "*gasps and covers her burning cheeks as the second maid peeks timidly through the bedroom door, both of them exchanging flustered, blushing glances before climbing onto the bed on either side of you! \"B-both of us together?! You greedy master… f-fine, squeeze right in the middle—neither of us is losing tonight!\""
+    },
+    "responses": [
+      {
+        "text": "Pull both of them into my arms at once, one nestled on each side!",
+        "topic": "TALK_SKYISLAND_MAID_DUAL_2"
+      },
+      {
+        "text": "Lean back against the pillows and let the two of them compete to pamper me.",
+        "topic": "TALK_SKYISLAND_MAID_DUAL_2"
+      }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_MAID_DUAL_2",
+    "type": "talk_topic",
+    "dynamic_line": "Soft laughter, shy protests, and double the warmth surround you from both left and right. Whenever you shower attention on one side, jealous little kisses and gentle hands tug you back from the other—until all three of you end up tangled together beneath the big sanctuary quilt in blissful exhaustion.",
+    "responses": [
+      {
+        "text": "[Bask in double the warmth and drift off until morning…]",
+        "topic": "TALK_SKYISLAND_MAID_DUAL_MORNING"
+      }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_MAID_MORNING",
+    "type": "talk_topic",
+    "dynamic_line": {
+      "npc_male": "*adjusts your collar gently in the soft morning glow streaming over the clouds, a lingering smile in his eyes. \"Good morning. You slept soundly—I've packed a warm bento for you as well. Whenever you're ready to face the day, I'm right behind you.\"",
+      "no": "*peeks up at you from your chest in the golden morning light, hair charmingly tousled and cheeks still rosy as she plants a shy morning kiss on your chin. \"Mmm… good morning! You look so refreshed~ I made an extra-special warm bento for you too, so don't forget to eat!\""
+    },
+    "responses": [
+      { "text": "Kiss you back—\"Best morning ever. Let's start the day.\"", "topic": "TALK_DONE" }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_MAID_DUAL_MORNING",
+    "type": "talk_topic",
+    "dynamic_line": "Golden cloud-sea sunlight filters into the room to find you still sandwiched snugly between two warm, sleepy attendants. With simultaneous morning kisses on both cheeks and freshly packed Hearty Sanctuary Bentos waiting in the Maid Pantry, you feel completely unstoppable today!",
+    "responses": [
+      { "text": "Give them both a morning hug before getting up.", "topic": "TALK_DONE" }
+    ]
+  }
+]

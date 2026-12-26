@@ -677,12 +677,23 @@ mod.on_character_death = function(params)
   return true  -- Tell the game we handled the death
 end
 
--- NPC interaction hook - dispatch to resident merchant hub first, then Sky Island resident manager
+-- NPC interaction hook - open custom Sky Island merchant hub for resident traders only
+-- (Allied island residents use the native BN dialogue window via on_dialogue_* hooks)
 mod.on_try_npc_interaction = function(params)
-  if merchants.on_try_npc_interaction(params, storage) == false then
-    return false
-  end
-  return island_residents.on_try_npc_interaction(params, storage)
+  return merchants.on_try_npc_interaction(params, storage)
+end
+
+-- Native BN dialogue hooks - drive Sky Island resident workstations & Maid Night Service inside vanilla dialogue UI
+mod.on_dialogue_start = function(params)
+  return island_residents.on_dialogue_start(params, storage)
+end
+
+mod.on_dialogue_option = function(params)
+  return island_residents.on_dialogue_option(params, storage)
+end
+
+mod.on_dialogue_end = function(params)
+  return island_residents.on_dialogue_end(params, storage)
 end
 
 -- Register conditional specialty merchant services for loaded major BN mods

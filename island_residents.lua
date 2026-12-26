@@ -8,8 +8,6 @@
 local residents = {}
 local util = require("util")
 
-local bypass_resident_menu = false
-
 local ROLES = {
   unassigned = {
     id = "unassigned",
@@ -1637,129 +1635,324 @@ function residents.show_manager_menu(player, storage)
   end
 end
 
--- Quick interaction menu when talking directly to an allied resident on the Sky Island
-local function open_resident_quick_menu(player, npc, storage)
+-- Helper: find a safe empty tile near center_pos for bringing the second maid over
+local function find_nearby_safe_tile(center_pos, max_radius)
+  local game_map = gapi.get_map()
+  if not game_map or not center_pos then return nil end
+  max_radius = max_radius or 3
+  for radius = 1, max_radius do
+    for dx = -radius, radius do
+      for dy = -radius, radius do
+        if math.abs(dx) == radius or math.abs(dy) == radius then
+          local pos = TripointBubMs.new(center_pos.x + dx, center_pos.y + dy, center_pos.z)
+          if not game_map:is_out_of_bounds(pos) and gapi.get_creature_at(pos) == nil then
+            local ter_id = game_map:get_ter_at(pos)
+            local ter_data = ter_id and ter_id:obj()
+            if ter_data and ter_data:get_movecost() > 0
+              and (not ter_data:has_flag("DEEP_WATER"))
+              and (not ter_data:has_flag("NO_FLOOR")) then
+              local furn_id = game_map:get_furn_at(pos)
+              local furn_data = furn_id and furn_id:obj()
+              if not furn_data or furn_data:get_movecost() >= 0 then
+                return pos
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+  return nil
+end
+
+-- Synchronize BN npctalk_var_* flags onto an NPC so vanilla JSON talk_topic conditions & dynamic_line evaluate accurately
+local function sync_npc_talk_vars(npc, storage)
+  if not npc or type(npc.set_value) ~= "function" then return nil end
   ensure_state(storage)
-  while true do
-    local prof = ensure_npc_profile(npc, storage)
-    local entry = { npc = npc, profile = prof }
-    local rdef = ROLES[prof.role] or ROLES.unassigned
-    local grade, mult = residents.evaluate_aptitude(npc, prof.role)
-    local _, trust_name = get_trust_tier(prof.trust)
-    local _, total_units = count_inbox_entries(storage)
 
-    local ui = UiList.new()
-    ui:title(string.format(locale.gettext("%s — Sky Island Resident"), prof.name))
+  local is_valid_ally = (not is_skyisland_merchant(npc))
+    and (not (type(npc.is_dead) == "function" and npc:is_dead()))
+    and (type(npc.is_player_ally) == "function" and npc:is_player_ally())
 
-    local role_line = (prof.role == "unassigned")
-      and rdef.name()
-      or string.format("%s (Aptitude: %s | %.2fx)", rdef.name(), grade, mult)
+  if not is_valid_ally or storage.is_away_from_home then
+    npc:set_value("npctalk_var_skyisland_res_active", "no")
+    return nil
+  end
 
-    ui:text(string.format(
-      locale.gettext("Role: %s\nTrust: %d (%s) | Shifts Completed: %d\nAptitudes: %s"),
-      role_line, prof.trust or 0, trust_name, prof.shifts or 0, format_aptitude_summary(npc)
-    ))
+  local entries = residents.get_resident_entries(storage)
+  local prof = ensure_npc_profile(npc, storage)
+  local info = residents.get_prosperity_info(storage)
 
-    local actions = {}
-    local idx = 1
+  local maid_count = 0
+  for _, e in ipairs(entries) do
+    if e.profile.role == "maid" then
+      maid_count = maid_count + 1
+    end
+  end
 
-    ui:add(idx, locale.gettext("Change Workstation Role"))
-    actions[idx] = "change_role"
-    idx = idx + 1
+  local has_bin = false
+  if BIN_BY_KEY[prof.role] then
+    local _, u = count_bin_entries(storage, prof.role)
+    has_bin = u > 0
+  end
 
-    if prof.role == "dispatcher" then
-      ui:add(idx, locale.gettext("Configure Background Dispatch Route"))
-      actions[idx] = "dispatch"
-      idx = idx + 1
+  local trust = prof.trust or 0
+  npc:set_value("npctalk_var_skyisland_res_active", "yes")
+  npc:set_value("npctalk_var_skyisland_res_role", prof.role or "unassigned")
+  npc:set_value("npctalk_var_skyisland_res_has_bin", has_bin and "yes" or "no")
+  npc:set_value("npctalk_var_skyisland_res_intimate", trust >= 10 and "yes" or "no")
+  npc:set_value("npctalk_var_skyisland_res_devoted", trust >= 30 and "yes" or "no")
+  npc:set_value("npctalk_var_skyisland_res_dual_maid", maid_count >= 2 and "yes" or "no")
+  npc:set_value("npctalk_var_skyisland_res_adv_dispatch", info.advanced_dispatch and "yes" or "no")
+  npc:set_value("npctalk_var_skyisland_res_has_dispatch", (prof.dispatch ~= nil) and "yes" or "no")
+  npc:set_value("npctalk_var_skyisland_res_auto_repeat", prof.auto_repeat_dispatch and "yes" or "no")
+  return prof
+end
+
+-- Find a second Maid / Butler on the island for Dual Maid Night Service
+local function find_partner_maid(storage, primary_prof_id)
+  local entries = residents.get_resident_entries(storage)
+  for _, e in ipairs(entries) do
+    if e.profile.role == "maid" and e.profile.id ~= primary_prof_id then
+      return e
+    end
+  end
+  return nil
+end
+
+-- Settle Morning Afterglow, fatigue recovery, morale, trust, and warm bentos after Night Service
+local function settle_pillow_service(player, npc, prof, storage, is_dual)
+  if not player or not prof then return end
+  ensure_state(storage)
+
+  if type(player.set_fatigue) == "function" then
+    pcall(function() player:set_fatigue(0) end)
+  end
+  if type(player.set_pain) == "function" then
+    pcall(function() player:set_pain(0) end)
+  end
+
+  if is_dual then
+    apply_morale_safe(player, "morale_feeling_good", 45, 60, 24, 12)
+    apply_morale_safe(player, "morale_support", 20, 30, 24, 12)
+  else
+    apply_morale_safe(player, "morale_feeling_good", 30, 45, 24, 12)
+  end
+
+  local today = get_current_day()
+  if storage.resident_last_pillow_day ~= today then
+    storage.resident_last_pillow_day = today
+
+    local dur_hours = is_dual and 18 or 12
+    if type(player.add_effect) == "function" then
+      pcall(function()
+        player:add_effect(
+          EffectTypeId.new("skyisland_pillow_afterglow"),
+          TimeDuration.from_hours(dur_hours)
+        )
+      end)
     end
 
-    if prof.role == "maid" then
-      ui:add(idx, locale.gettext("Receive Hospitality & Equipment Care"))
-      actions[idx] = "maid_care"
-      idx = idx + 1
+    prof.trust = (prof.trust or 0) + 6
+    local partner = is_dual and find_partner_maid(storage, prof.id) or nil
+    if partner then
+      partner.profile.trust = (partner.profile.trust or 0) + 6
     end
 
-    if BIN_BY_KEY[prof.role] then
-      local _, role_units = count_bin_entries(storage, prof.role)
-      if role_units > 0 then
-        ui:add(idx, string.format(locale.gettext("Claim %s (%d items)"), BIN_BY_KEY[prof.role].short(), role_units))
-        actions[idx] = "claim_role_bin"
-        idx = idx + 1
-      end
+    local bento_qty = is_dual and 2 or 1
+    add_to_bin(storage, "maid", "skyisland_maid_bento", bento_qty)
+    sync_npc_talk_vars(npc, storage)
+    if partner then
+      sync_npc_talk_vars(partner.npc, storage)
     end
 
-    if total_units > 0 then
-      ui:add(idx, string.format(locale.gettext("Open Categorized Resident Storage (%d pending items)"), total_units))
-      actions[idx] = "open_bins"
-      idx = idx + 1
+    if is_dual and partner then
+      gapi.add_msg(string.format(
+        locale.gettext("[Dual Night Service] After a blissful night pampered by %s and %s, all fatigue vanishes! Gained Morning Afterglow (%dh), Trust +6 with both, and %d Hearty Sanctuary Bentos in the Maid Pantry!"),
+        prof.name, partner.profile.name, dur_hours, bento_qty
+      ))
+    else
+      gapi.add_msg(string.format(
+        locale.gettext("[Night Service] After a tender night with %s, you awaken completely refreshed! Gained Morning Afterglow (%dh), Trust +6, and a warm Hearty Sanctuary Bento in the Maid Pantry!"),
+        prof.name, dur_hours
+      ))
     end
-
-    ui:add(idx, locale.gettext("Chat & Check In"))
-    actions[idx] = "chat"
-    idx = idx + 1
-
-    ui:add(idx, locale.gettext("Standard NPC Dialogue (Orders / Follow / Guard / Trade)"))
-    actions[idx] = "vanilla_talk"
-    idx = idx + 1
-
-    ui:add(idx, locale.gettext("Leave"))
-
-    local choice = ui:query()
-    local act = actions[choice]
-    if not act then
-      return
-    elseif act == "change_role" then
-      show_role_picker_for_entry(entry, storage)
-    elseif act == "dispatch" then
-      show_dispatch_route_picker(entry, storage)
-    elseif act == "maid_care" then
-      residents.perform_maid_care(player, storage, false)
-    elseif act == "claim_role_bin" then
-      residents.claim_bin(player, storage, prof.role)
-    elseif act == "open_bins" then
-      show_storage_bins_menu(player, storage)
-    elseif act == "chat" then
-      local today = get_current_day()
-      if prof.last_chat_day ~= today then
-        prof.last_chat_day = today
-        prof.trust = (prof.trust or 0) + 2
-        gapi.add_msg(string.format(locale.gettext("You spend a warm moment chatting with %s. (Trust +2)"), prof.name))
-      end
-      speak_resident_line(npc, prof, "chat")
-    elseif act == "vanilla_talk" then
-      if type(npc.talk_to_u) == "function" then
-        bypass_resident_menu = true
-        pcall(function() npc:talk_to_u() end)
-        bypass_resident_menu = false
-      end
-      return
-    end
+  else
+    gapi.add_msg(locale.gettext("[Night Service] You share another tender moment of warmth together, washing away all fatigue and lifting your spirits. (Daily Morning Afterglow & bento bonus already claimed today.)"))
   end
 end
 
--- Hook: intercept interaction with allied residents while home on the Sky Island
-function residents.on_try_npc_interaction(params, storage)
-  if bypass_resident_menu or not params or not params.npc then
-    return true
+local TOPIC_TO_ROLE = {
+  TALK_SKYISLAND_RES_SET_MAID = "maid",
+  TALK_SKYISLAND_RES_SET_GARDENER = "gardener",
+  TALK_SKYISLAND_RES_SET_TECH = "technician",
+  TALK_SKYISLAND_RES_SET_DISPATCH = "dispatcher",
+  TALK_SKYISLAND_RES_SET_STANDBY = "unassigned",
+}
+
+local TOPIC_TO_ROUTE = {
+  TALK_SKYISLAND_RES_ROUTE_FOOD = "food",
+  TALK_SKYISLAND_RES_ROUTE_MEDICAL = "medical",
+  TALK_SKYISLAND_RES_ROUTE_AMMO = "ammo",
+  TALK_SKYISLAND_RES_ROUTE_PARTS = "parts",
+  TALK_SKYISLAND_RES_ROUTE_BIOLAB = "biolab",
+  TALK_SKYISLAND_RES_ROUTE_RIFT = "rift",
+}
+
+-- Hook: right before vanilla NPC dialogue window opens
+function residents.on_dialogue_start(params, storage)
+  if not params or not params.npc or not storage then
+    return nil
   end
-  if not storage or storage.is_away_from_home then
-    return true
+  sync_npc_talk_vars(params.npc, storage)
+  return nil
+end
+
+-- Hook: whenever a dialogue response option is selected inside vanilla NPC dialogue window
+function residents.on_dialogue_option(params, storage)
+  if not params or not params.npc or not params.next_topic or not storage then
+    return nil
   end
+  local topic = params.next_topic
+  if type(topic) ~= "string" then
+    return nil
+  end
+  if storage.is_away_from_home or is_skyisland_merchant(params.npc) then
+    return nil
+  end
+  if topic == "TALK_FRIEND" then
+    sync_npc_talk_vars(params.npc, storage)
+    return nil
+  end
+  if topic:sub(1, 15) ~= "TALK_SKYISLAND_" then
+    return nil
+  end
+
   local npc = params.npc
-  if is_skyisland_merchant(npc) then
-    return true
-  end
-  local dead = type(npc.is_dead) == "function" and npc:is_dead()
-  local ally = type(npc.is_player_ally) == "function" and npc:is_player_ally()
-  if dead or not ally then
-    return true
-  end
-
   local player = gapi.get_avatar()
-  if not player then return true end
+  local prof = sync_npc_talk_vars(npc, storage)
+  if not prof then
+    return nil
+  end
 
-  open_resident_quick_menu(player, npc, storage)
-  return false
+  if topic == "TALK_SKYISLAND_RES_HUB" then
+    local rdef = ROLES[prof.role] or ROLES.unassigned
+    local grade, mult = residents.evaluate_aptitude(npc, prof.role)
+    local _, trust_name = get_trust_tier(prof.trust)
+    local role_info = (prof.role == "unassigned")
+      and rdef.name()
+      or string.format("%s (%s | %.2fx)", rdef.name(), grade, mult)
+    gapi.add_msg(string.format(
+      locale.gettext("[%s] Current Role: %s | Trust: %d (%s) | Aptitudes — %s"),
+      prof.name, role_info, prof.trust or 0, trust_name, format_aptitude_summary(npc)
+    ))
+  elseif TOPIC_TO_ROLE[topic] then
+    local new_role = TOPIC_TO_ROLE[topic]
+    set_resident_role(npc, prof, new_role)
+    sync_npc_talk_vars(npc, storage)
+    gapi.add_msg(string.format(locale.gettext("Assigned %s to: %s."), prof.name, ROLES[new_role].name()))
+    if new_role ~= "unassigned" and type(npc.is_following) == "function" and npc:is_following() then
+      gapi.add_msg(locale.gettext("Tip: Tell this resident to guard here in regular dialogue if you want them to stay on the island during expeditions."))
+    end
+  elseif TOPIC_TO_ROUTE[topic] then
+    local route = ROUTE_BY_ID[TOPIC_TO_ROUTE[topic]]
+    local info = residents.get_prosperity_info(storage)
+    if route and (not route.advanced or info.advanced_dispatch) then
+      if prof.role ~= "dispatcher" then
+        set_resident_role(npc, prof, "dispatcher")
+      end
+      prof.dispatch = {
+        route_id = route.id,
+        remaining = route.turns,
+        total = route.turns,
+      }
+      sync_npc_talk_vars(npc, storage)
+      gapi.add_msg(string.format(
+        locale.gettext("%s embarked on background dispatch: %s (%d cycle(s))."),
+        prof.name, route.short(), route.turns
+      ))
+    end
+  elseif topic == "TALK_SKYISLAND_RES_ROUTE_TOGGLE_REPEAT" then
+    prof.auto_repeat_dispatch = not prof.auto_repeat_dispatch
+    sync_npc_talk_vars(npc, storage)
+  elseif topic == "TALK_SKYISLAND_RES_ROUTE_CANCEL" then
+    prof.dispatch = nil
+    sync_npc_talk_vars(npc, storage)
+    gapi.add_msg(string.format(locale.gettext("%s is now standing by for new dispatch orders."), prof.name))
+  elseif topic == "TALK_SKYISLAND_RES_CLAIM_ROLE_BIN" then
+    if player and BIN_BY_KEY[prof.role] then
+      residents.claim_bin(player, storage, prof.role)
+      sync_npc_talk_vars(npc, storage)
+    end
+  elseif topic == "TALK_SKYISLAND_RES_CHAT" then
+    local today = get_current_day()
+    if prof.last_chat_day ~= today then
+      prof.last_chat_day = today
+      prof.trust = (prof.trust or 0) + 2
+      sync_npc_talk_vars(npc, storage)
+      gapi.add_msg(string.format(locale.gettext("You spend a warm moment chatting with %s. (Trust +2)"), prof.name))
+    end
+  elseif topic == "TALK_SKYISLAND_MAID_CARE" then
+    if player then
+      residents.perform_maid_care(player, storage, false)
+      sync_npc_talk_vars(npc, storage)
+    end
+  elseif topic == "TALK_SKYISLAND_MAID_NIGHT_ENTRY" then
+    if (prof.trust or 0) < 10 then
+      -- Keep npctalk_var_skyisland_res_intimate == "no" for this turn so the shy refusal dynamic_line renders cleanly
+      local today = get_current_day()
+      local gained = false
+      if prof.last_shy_tease_day ~= today then
+        prof.last_shy_tease_day = today
+        prof.trust = (prof.trust or 0) + 1
+        gained = true
+      end
+      if (prof.trust or 0) >= 10 then
+        gapi.add_msg(string.format(
+          locale.gettext("[Night Service] %s's heart raced at your bold invitation! (Trust %d/10 — Trusted status unlocked! Ask again whenever you're ready.)"),
+          prof.name, prof.trust
+        ))
+      else
+        gapi.add_msg(string.format(
+          locale.gettext("[Night Service] Reach Trusted status (10+ Trust) with %s to unlock Night Service. (Current Trust: %d/10%s)"),
+          prof.name, prof.trust or 0, gained and ", +1" or ""
+        ))
+      end
+    end
+  elseif topic == "TALK_SKYISLAND_MAID_DUAL_1" then
+    local partner = find_partner_maid(storage, prof.id)
+    if partner and player then
+      local ppos = player:get_pos_ms()
+      local npos = partner.npc:get_pos_ms()
+      if ppos and npos and (math.abs(ppos.x - npos.x) > 3 or math.abs(ppos.y - npos.y) > 3 or ppos.z ~= npos.z) then
+        local dest = find_nearby_safe_tile(ppos, 3)
+        if dest then
+          pcall(function() partner.npc:set_pos_ms(dest) end)
+        end
+      end
+      if type(partner.npc.say) == "function" then
+        local is_male_partner = partner.npc.male == true
+        local partner_line = is_male_partner
+          and locale.gettext("Summoning both of us to your bedside at once? Very well—allow me to take the other side and attend you properly.")
+          or locale.gettext("E-eh?! Me too, in the same bed?! You're so greedy… f-fine, scoot over and make room for me on the other side!")
+        pcall(function() partner.npc:say(partner_line) end)
+      end
+    end
+  elseif topic == "TALK_SKYISLAND_MAID_MORNING" then
+    settle_pillow_service(player, npc, prof, storage, false)
+  elseif topic == "TALK_SKYISLAND_MAID_DUAL_MORNING" then
+    settle_pillow_service(player, npc, prof, storage, true)
+  end
+
+  return nil
+end
+
+-- Hook: when vanilla NPC dialogue window closes
+function residents.on_dialogue_end(params, storage)
+  if params and params.npc and storage then
+    sync_npc_talk_vars(params.npc, storage)
+  end
+  return nil
 end
 
 return residents
