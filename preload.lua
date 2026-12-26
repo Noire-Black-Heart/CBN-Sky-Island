@@ -136,6 +136,10 @@ game.iuse_functions["SKYISLAND_UPGRADE_SECURE_KAPPA"] = {
   use = function(params) return mod.use_upgrade_secure_kappa(params.user, params.item, params.pos) end
 }
 
+game.iuse_functions["SKYISLAND_OPEN_SECURE_CONTAINER"] = {
+  use = function(params) return mod.use_open_secure_container(params.user, params.item, params.pos) end
+}
+
 game.iuse_functions["SKYISLAND_PROOF_DETERMINATION"] = function(...)
   return mod.use_proof_determination(...)
 end

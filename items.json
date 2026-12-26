@@ -1156,5 +1156,80 @@
     "charges_per_use": 1,
     "use_action": "SKYISLAND_UPGRADE_SECURE_KAPPA",
     "flags": [ "DESTROY_ON_DECHARGE" ]
+  },
+  {
+    "id": "skyisland_secure_aura_base",
+    "type": "ARMOR",
+    "name": { "str": "secure container aura" },
+    "description": "A warp-locked extradimensional storage aura bound to your person. Provides zero-encumbrance carrying capacity matching your unlocked Secure Container tier. Activate it (or use the Action Menu) to manage death-protected items.",
+    "weight": "0 g",
+    "volume": "0 ml",
+    "symbol": "[",
+    "color": "light_cyan",
+    "material": [ "alien_resin" ],
+    "flags": [
+      "AURA",
+      "SEMITANGIBLE",
+      "OVERSIZE",
+      "ONLY_ONE",
+      "TRADER_AVOID",
+      "NO_TAKEOFF",
+      "UNBREAKABLE",
+      "NO_SALVAGE",
+      "POWERARMOR_COMPATIBLE",
+      "ALLOWS_NATURAL_ATTACKS"
+    ],
+    "covers": [ "torso" ],
+    "coverage": 0,
+    "encumbrance": 0,
+    "warmth": 0,
+    "material_thickness": 0,
+    "environmental_protection": 0,
+    "use_action": "SKYISLAND_OPEN_SECURE_CONTAINER"
+  },
+  {
+    "id": "skyisland_secure_aura_alpha",
+    "type": "ARMOR",
+    "copy-from": "skyisland_secure_aura_base",
+    "name": { "str": "Alpha Secure Container" },
+    "description": "A warp-locked spatial pocket bound to you as a weightless aura, granting 500 ml of extra carrying capacity. Activate it (or open it via the Action Menu) to secure up to 500 ml of items so they survive death.",
+    "color": "light_green",
+    "storage": "500 ml"
+  },
+  {
+    "id": "skyisland_secure_aura_beta",
+    "type": "ARMOR",
+    "copy-from": "skyisland_secure_aura_base",
+    "name": { "str": "Beta Secure Container" },
+    "description": "A warp-locked spatial pocket bound to you as a weightless aura, granting 750 ml of extra carrying capacity. Activate it (or open it via the Action Menu) to secure up to 750 ml of items so they survive death.",
+    "color": "green",
+    "storage": "750 ml"
+  },
+  {
+    "id": "skyisland_secure_aura_gamma",
+    "type": "ARMOR",
+    "copy-from": "skyisland_secure_aura_base",
+    "name": { "str": "Gamma Secure Container" },
+    "description": "A warp-locked spatial pocket bound to you as a weightless aura, granting 1000 ml of extra carrying capacity. Activate it (or open it via the Action Menu) to secure up to 1000 ml of items so they survive death.",
+    "color": "cyan",
+    "storage": "1000 ml"
+  },
+  {
+    "id": "skyisland_secure_aura_epsilon",
+    "type": "ARMOR",
+    "copy-from": "skyisland_secure_aura_base",
+    "name": { "str": "Epsilon Secure Container" },
+    "description": "A warp-locked spatial pocket bound to you as a weightless aura, granting 1500 ml of extra carrying capacity. Activate it (or open it via the Action Menu) to secure up to 1500 ml of items so they survive death.",
+    "color": "light_blue",
+    "storage": "1500 ml"
+  },
+  {
+    "id": "skyisland_secure_aura_kappa",
+    "type": "ARMOR",
+    "copy-from": "skyisland_secure_aura_base",
+    "name": { "str": "Kappa Secure Container" },
+    "description": "A warp-locked spatial pocket bound to you as a weightless aura, granting 2000 ml of extra carrying capacity. Activate it (or open it via the Action Menu) to secure up to 2000 ml of items so they survive death.",
+    "color": "magenta",
+    "storage": "2000 ml"
   }
 ]

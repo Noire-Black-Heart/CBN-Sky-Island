@@ -1396,6 +1396,12 @@ end
 -- returns no Item handle.
 local function extract_preserved_tokens(storage, player, game_map, source, root,
                                        active_marker, secure_budget)
+  -- Discard dropped secure container aura copies; sync_aura will re-equip the
+  -- authoritative worn aura after resurrection/recovery without duplicating it.
+  if secure_container.is_aura_item(root) then
+    return true
+  end
+
   -- Secure container items survive death completely intact (preserving mods, charges,
   -- durability, and contents) as long as they fit within the unlocked volume budget.
   if secure_budget and secure_budget.remaining_ml > 0 and secure_container.is_protected(root) then
@@ -1595,6 +1601,7 @@ local function recover_death_drop(storage, player)
   end
   storage.death_drop_location = nil
   storage.death_drop_marker = nil
+  secure_container.sync_aura(player, storage)
   return recovered
 end
 
@@ -1651,6 +1658,9 @@ function teleport.resurrect_at_home(storage, missions, warp_sickness)
 
   -- Apply resurrection sickness
   warp_sickness.apply_resurrection_sickness()
+
+  -- Re-ensure the player wears their unlocked Secure Container storage aura
+  secure_container.sync_aura(player, storage)
 
   gapi.add_msg(locale.gettext("You respawn at home, naked and wounded!"))
   if (storage.last_death_secure_saved or 0) > 0 then

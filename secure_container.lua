@@ -7,15 +7,96 @@ local util = require("util")
 local SECURE_BOX_VAR = "skyisland_secure_box"
 
 local TIERS = {
-  { tier = 1, key = "alpha",   name = "Alpha",   capacity_ml = 500 },
-  { tier = 2, key = "beta",    name = "Beta",    capacity_ml = 750 },
-  { tier = 3, key = "gamma",   name = "Gamma",   capacity_ml = 1000 },
-  { tier = 4, key = "epsilon", name = "Epsilon", capacity_ml = 1500 },
-  { tier = 5, key = "kappa",   name = "Kappa",   capacity_ml = 2000 },
+  { tier = 1, key = "alpha",   name = "Alpha",   capacity_ml = 500,  aura_id = "skyisland_secure_aura_alpha" },
+  { tier = 2, key = "beta",    name = "Beta",    capacity_ml = 750,  aura_id = "skyisland_secure_aura_beta" },
+  { tier = 3, key = "gamma",   name = "Gamma",   capacity_ml = 1000, aura_id = "skyisland_secure_aura_gamma" },
+  { tier = 4, key = "epsilon", name = "Epsilon", capacity_ml = 1500, aura_id = "skyisland_secure_aura_epsilon" },
+  { tier = 5, key = "kappa",   name = "Kappa",   capacity_ml = 2000, aura_id = "skyisland_secure_aura_kappa" },
 }
+
+local AURA_ITEM_IDS = {}
+for _, t in ipairs(TIERS) do
+  AURA_ITEM_IDS[t.aura_id] = true
+end
 
 secure_container.VAR_NAME = SECURE_BOX_VAR
 secure_container.TIERS = TIERS
+
+---@param item any
+---@return boolean
+function secure_container.is_aura_item(item)
+  if not item or type(item.get_type) ~= "function" then
+    return false
+  end
+  local id = item:get_type():str()
+  return AURA_ITEM_IDS[id] == true
+end
+
+-- Ensure the player is wearing exactly one weightless Secure Container aura matching
+-- their unlocked tier, upgrading in-place via Item:convert when advancing tiers.
+---@param player any
+---@param storage table
+function secure_container.sync_aura(player, storage)
+  if not player then return end
+  local info = secure_container.get_tier_info(storage)
+  local target_id = info and info.aura_id or nil
+
+  -- Clean up any stray non-worn aura copies from inventory first.
+  if type(player.all_items) == "function" and type(player.remove_item) == "function" then
+    local stray = {}
+    for _, item in ipairs(player:all_items(false)) do
+      if secure_container.is_aura_item(item) then
+        local worn = type(player.is_wearing) == "function" and player:is_wearing(item)
+        if not worn then
+          table.insert(stray, item)
+        end
+      end
+    end
+    for _, item in ipairs(stray) do
+      player:remove_item(item)
+    end
+  end
+
+  if not target_id then
+    return
+  end
+
+  -- Check currently worn items for an existing secure container aura.
+  if type(player.get_worn_items) == "function" then
+    for _, worn in ipairs(player:get_worn_items()) do
+      if secure_container.is_aura_item(worn) then
+        local cur_id = worn:get_type():str()
+        if cur_id == target_id then
+          return
+        end
+        if type(worn.convert) == "function" then
+          worn:convert(ItypeId.new(target_id))
+          util.debug_log(string.format("Upgraded worn secure container aura: %s -> %s", cur_id, target_id))
+          return
+        end
+      end
+    end
+  end
+
+  -- Not worn yet: create and equip silently with zero move cost.
+  if type(gapi.create_item) == "function" then
+    local aura = gapi.create_item(ItypeId.new(target_id), 1)
+    if aura then
+      if type(player.wear_detached) == "function" then
+        player:wear_detached(aura, false)
+        util.debug_log("Equipped secure container aura via wear_detached: " .. target_id)
+      elseif type(player.add_item) == "function" and type(player.wear) == "function" then
+        player:add_item(aura)
+        for _, item in ipairs(player:all_items(false)) do
+          if item:get_type():str() == target_id then
+            player:wear(item, false)
+            break
+          end
+        end
+      end
+    end
+  end
+end
 
 ---@param item any
 ---@return boolean
@@ -257,7 +338,9 @@ local function show_store_menu(player, storage)
 
   local candidates = {}
   for _, item in ipairs(player:all_items(false)) do
-    if not secure_container.is_protected(item) and not is_worn_or_wielded(player, item) then
+    if not secure_container.is_protected(item)
+      and not secure_container.is_aura_item(item)
+      and not is_worn_or_wielded(player, item) then
       table.insert(candidates, item)
     end
   end
@@ -305,6 +388,8 @@ function secure_container.open_menu(storage)
     gapi.add_msg(locale.gettext("You have not unlocked a Secure Container yet. Craft and activate an Alpha Secure Container Core near the Heart of the Island to unlock it (500 ml)."))
     return
   end
+
+  secure_container.sync_aura(player, storage)
 
   while true do
     local capacity_ml = info.capacity_ml

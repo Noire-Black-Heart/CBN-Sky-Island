@@ -173,6 +173,11 @@ mod.open_secure_container = function()
   return secure_container.open_menu(storage)
 end
 
+mod.use_open_secure_container = function(who, item, pos)
+  secure_container.open_menu(storage)
+  return 0  -- Never consume the worn aura
+end
+
 -- Utility item activations
 mod.use_quickheal = function(who, item, pos)
   local player = gapi.get_avatar()
@@ -539,6 +544,7 @@ mod.on_game_load = function()
   teleport.migrate_legacy_storage(storage)
   teleport.restore_pending_animals(storage)
   teleport.retry_staged_room_items(storage)
+  secure_container.sync_aura(gapi.get_avatar(), storage)
 
   if storage.is_away_from_home then
     gapi.add_msg(locale.gettext("Resuming expedition..."))

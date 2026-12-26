@@ -218,5 +218,10 @@
     "type": "item_action",
     "id": "SKYISLAND_UPGRADE_SECURE_KAPPA",
     "name": { "str": "Unlock Kappa Secure Container" }
+  },
+  {
+    "type": "item_action",
+    "id": "SKYISLAND_OPEN_SECURE_CONTAINER",
+    "name": { "str": "Open Secure Container" }
   }
 ]

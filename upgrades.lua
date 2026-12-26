@@ -3,6 +3,7 @@
 
 local upgrades = {}
 local util = require("util")
+local secure_container = require("secure_container")
 
 -- Upgrade definitions
 -- Maps upgrade key to: storage_field, required_level (current level must equal this), new_level, success_message
@@ -354,23 +355,33 @@ function upgrades.use_proof_mastery(who, item, pos, storage)
 end
 
 function upgrades.use_secure_alpha(who, item, pos, storage)
-  return activate_upgrade(who, item, pos, storage, "secure_alpha")
+  local res = activate_upgrade(who, item, pos, storage, "secure_alpha")
+  if res > 0 then secure_container.sync_aura(gapi.get_avatar(), storage) end
+  return res
 end
 
 function upgrades.use_secure_beta(who, item, pos, storage)
-  return activate_upgrade(who, item, pos, storage, "secure_beta")
+  local res = activate_upgrade(who, item, pos, storage, "secure_beta")
+  if res > 0 then secure_container.sync_aura(gapi.get_avatar(), storage) end
+  return res
 end
 
 function upgrades.use_secure_gamma(who, item, pos, storage)
-  return activate_upgrade(who, item, pos, storage, "secure_gamma")
+  local res = activate_upgrade(who, item, pos, storage, "secure_gamma")
+  if res > 0 then secure_container.sync_aura(gapi.get_avatar(), storage) end
+  return res
 end
 
 function upgrades.use_secure_epsilon(who, item, pos, storage)
-  return activate_upgrade(who, item, pos, storage, "secure_epsilon")
+  local res = activate_upgrade(who, item, pos, storage, "secure_epsilon")
+  if res > 0 then secure_container.sync_aura(gapi.get_avatar(), storage) end
+  return res
 end
 
 function upgrades.use_secure_kappa(who, item, pos, storage)
-  return activate_upgrade(who, item, pos, storage, "secure_kappa")
+  local res = activate_upgrade(who, item, pos, storage, "secure_kappa")
+  if res > 0 then secure_container.sync_aura(gapi.get_avatar(), storage) end
+  return res
 end
 
 return upgrades
