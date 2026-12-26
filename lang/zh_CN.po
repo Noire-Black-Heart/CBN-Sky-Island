@@ -3256,3 +3256,310 @@ msgid ""
 msgstr ""
 "!!! 扭曲解体 !!!\n"
 "\n"
+
+#: heart.lua
+msgid "Alpha Secure Container"
+msgstr "Alpha 安全箱"
+
+#: heart.lua
+msgid "500 ml death-persistent storage"
+msgstr "500 ml 死亡保留存储"
+
+#: heart.lua items.json
+msgid "Alpha Secure Container Core"
+msgid_plural "Alpha Secure Container Cores"
+msgstr[0] "Alpha 安全箱核心"
+
+#: heart.lua
+msgid "Beta Secure Container"
+msgstr "Beta 安全箱"
+
+#: heart.lua
+msgid "750 ml death-persistent storage"
+msgstr "750 ml 死亡保留存储"
+
+#: heart.lua items.json
+msgid "Beta Secure Container Core"
+msgid_plural "Beta Secure Container Cores"
+msgstr[0] "Beta 安全箱核心"
+
+#: heart.lua
+msgid "Gamma Secure Container"
+msgstr "Gamma 安全箱"
+
+#: heart.lua
+msgid "1000 ml death-persistent storage"
+msgstr "1000 ml 死亡保留存储"
+
+#: heart.lua items.json
+msgid "Gamma Secure Container Core"
+msgid_plural "Gamma Secure Container Cores"
+msgstr[0] "Gamma 安全箱核心"
+
+#: heart.lua
+msgid "Epsilon Secure Container"
+msgstr "Epsilon 安全箱"
+
+#: heart.lua
+msgid "1500 ml death-persistent storage"
+msgstr "1500 ml 死亡保留存储"
+
+#: heart.lua items.json
+msgid "Epsilon Secure Container Core"
+msgid_plural "Epsilon Secure Container Cores"
+msgstr[0] "Epsilon 安全箱核心"
+
+#: heart.lua
+msgid "Kappa Secure Container"
+msgstr "Kappa 安全箱"
+
+#: heart.lua
+msgid "2000 ml death-persistent storage (MAX)"
+msgstr "2000 ml 死亡保留存储（已满级）"
+
+#: heart.lua items.json
+msgid "Kappa Secure Container Core"
+msgid_plural "Kappa Secure Container Cores"
+msgstr[0] "Kappa 安全箱核心"
+
+#: heart.lua
+msgid "Manage Secure Container"
+msgstr "管理随身安全箱"
+
+#: heart.lua
+msgid "Secure Container: Not unlocked - craft %s"
+msgstr "安全箱：未解锁 - 需制作 %s"
+
+#: heart.lua
+msgid "Secure Container: %d ml - Next: %s (craft %s)"
+msgstr "安全箱：%d ml - 下一阶：%s（需制作 %s）"
+
+#: heart.lua
+msgid "Secure Container: MAX (Kappa - 2000 ml)"
+msgstr "安全箱：已满级（Kappa - 2000 ml）"
+
+#: heart.lua
+msgid "Secure Container is at maximum level (Kappa - 2000 ml)."
+msgstr "安全箱已达最高等级（Kappa - 2000 ml）。"
+
+#: preload.lua
+msgid "Sky Island: Secure Container"
+msgstr "空岛：随身安全箱"
+
+#: secure_container.lua
+msgid "Unknown item"
+msgstr "未知物品"
+
+#: secure_container.lua
+msgid "Box: %d/%dml"
+msgstr "安全箱:%d/%dml"
+
+#: secure_container.lua
+msgid "Not enough space in your secure container (%d ml free)."
+msgstr "安全箱剩余空间不足（剩余 %d ml）。"
+
+#: secure_container.lua
+msgid "Amount to store:"
+msgstr "存入数量："
+
+#: secure_container.lua
+msgid ""
+"%s\n"
+"Available: %d | Max that fits: %d (%d ml free)\n"
+"Enter 0 to cancel."
+msgstr ""
+"%s\n"
+"可用数量：%d | 最多可存：%d（剩余 %d ml）\n"
+"输入 0 取消。"
+
+#: secure_container.lua
+msgid "Only up to %d can fit in the remaining %d ml."
+msgstr "最多只能存入 %d 个（剩余空间 %d ml）。"
+
+#: secure_container.lua
+msgid "Secured %s (%d ml) in your secure container."
+msgstr "已将 %s（%d ml）存入安全箱。"
+
+#: secure_container.lua
+msgid "Failed to split item stack."
+msgstr "拆分物品堆叠失败。"
+
+#: secure_container.lua
+msgid "Selected amount (%d ml) exceeds remaining space (%d ml)."
+msgstr "所选数量体积（%d ml）超出了剩余空间（%d ml）。"
+
+#: secure_container.lua
+msgid "%s (%d ml) is too large for remaining space (%d ml)."
+msgstr "%s（%d ml）体积过大，超出剩余空间（%d ml）。"
+
+#: secure_container.lua
+msgid "No eligible inventory items to store. Unequip worn or wielded items first."
+msgstr "背包中没有可存入的物品。请先脱下或收起穿戴/手持装备。"
+
+#: secure_container.lua
+msgid "Store Item in Secure Container (%d / %d ml used, %d ml free)"
+msgstr "存入安全箱（已用 %d / %d ml，剩余 %d ml）"
+
+#: secure_container.lua
+msgid " [Split]"
+msgstr " [可拆分]"
+
+#: secure_container.lua
+msgid " [Too large]"
+msgstr " [体积过大]"
+
+#: secure_container.lua
+msgid "You have not unlocked a Secure Container yet. Craft and activate an Alpha Secure Container Core near the Heart of the Island to unlock it (500 ml)."
+msgstr "你尚未解锁随身安全箱。请在岛屿之心旁制作并激活“Alpha 安全箱核心”来解锁（500 ml）。"
+
+#: secure_container.lua
+msgid "%s Secure Container [%d / %d ml] (%d ml free)"
+msgstr "%s 安全箱 [%d / %d ml]（剩余 %d ml）"
+
+#: secure_container.lua
+msgid "Items secured here survive death during expeditions. Select a secured item below to remove protection."
+msgstr "存放在此处的物品在远征阵亡时不会掉落。点击下方物品可解除保护。"
+
+#: secure_container.lua
+msgid "[+] Store item from inventory"
+msgstr "[+] 从背包存入物品"
+
+#: secure_container.lua
+msgid "[Secured] %s (%d ml)"
+msgstr "[已保护] %s（%d ml）"
+
+#: secure_container.lua
+msgid "[x] Unsecure all items"
+msgstr "[x] 全部取出安全箱"
+
+#: secure_container.lua
+msgid "Removed %s from your secure container."
+msgstr "已将 %s 移出安全箱。"
+
+#: secure_container.lua
+msgid "Removed %d item(s) from your secure container."
+msgstr "已将 %d 件物品移出安全箱。"
+
+#: sidebar_widget.lua
+msgid "0m"
+msgstr "0分"
+
+#: sidebar_widget.lua
+msgid "%dh %dm"
+msgstr "%d小时%d分"
+
+#: sidebar_widget.lua
+msgid "%dh"
+msgstr "%d小时"
+
+#: sidebar_widget.lua
+msgid "%dm"
+msgstr "%d分"
+
+#: sidebar_widget.lua
+msgid "Large"
+msgstr "大型"
+
+#: sidebar_widget.lua
+msgid "Extended"
+msgstr "超长"
+
+#: sidebar_widget.lua
+msgid "Quick"
+msgstr "快速"
+
+#: sidebar_widget.lua
+msgid "Sky Island Expedition"
+msgstr "空岛远征状态"
+
+#: sidebar_widget.lua
+msgid "Warp: %s (P %d/%d)"
+msgstr "扭曲:%s (脉冲 %d/%d)"
+
+#: sidebar_widget.lua
+msgid "Sickness in: %s!"
+msgstr "扭曲病倒计时: %s!"
+
+#: sidebar_widget.lua
+msgid "Safe: %s (Next: %s)"
+msgstr "安全:%s (下次 %s)"
+
+#: sidebar_widget.lua
+msgid "Warp: %s (%d/%d)"
+msgstr "扭曲:%s (%d/%d)"
+
+#: sidebar_widget.lua
+msgid "DISINTEGRATING! EXTRACT NOW!"
+msgstr "正在解体！立刻撤离！"
+
+#: sidebar_widget.lua
+msgid "Doom: %s (%dp) | -%d stats"
+msgstr "解体:%s(%d脉)|属性-%d"
+
+#: sidebar_widget.lua
+msgid "Warpcloak: %ds"
+msgstr "扭曲披风: %d秒"
+
+#: teleport.lua
+msgid "Your secure container protected %d item(s) through death!"
+msgstr "你的安全箱在死亡中保住了 %d 件物品！"
+
+#: upgrades.lua
+msgid "Alpha Secure Container unlocked! You can now protect up to 500 ml of items through death. Open it via the Action Menu (%) or Heart Services."
+msgstr "已解锁 Alpha 安全箱！你现在最多可保护 500 ml 的物品在死亡时不掉落。可通过动作菜单（%）或岛屿之心服务打开。"
+
+#: upgrades.lua
+msgid "Beta Secure Container unlocked! Your secure container capacity increases to 750 ml."
+msgstr "已解锁 Beta 安全箱！安全箱容量提升至 750 ml。"
+
+#: upgrades.lua
+msgid "Gamma Secure Container unlocked! Your secure container capacity increases to 1000 ml."
+msgstr "已解锁 Gamma 安全箱！安全箱容量提升至 1000 ml。"
+
+#: upgrades.lua
+msgid "Epsilon Secure Container unlocked! Your secure container capacity increases to 1500 ml."
+msgstr "已解锁 Epsilon 安全箱！安全箱容量提升至 1500 ml。"
+
+#: upgrades.lua
+msgid "Kappa Secure Container unlocked! Your secure container reaches its maximum capacity of 2000 ml."
+msgstr "已解锁 Kappa 安全箱！安全箱达到最高容量 2000 ml。"
+
+#: items.json
+msgid "A compact warp-locked spatial core. Activate near the Heart of the Island to unlock the Alpha Secure Container (500 ml of death-persistent storage)."
+msgstr "一枚紧凑的扭曲锁相空间核心。在岛屿之心附近激活以解锁 Alpha 安全箱（500 ml 死亡保留存储空间）。"
+
+#: items.json
+msgid "An expanded warp-locked spatial core. Activate near the Heart of the Island to upgrade your Secure Container to Beta tier (750 ml)."
+msgstr "一枚扩容后的扭曲锁相空间核心。在岛屿之心附近激活可将安全箱升级至 Beta 级（750 ml）。"
+
+#: items.json
+msgid "A reinforced warp-locked spatial core. Activate near the Heart of the Island to upgrade your Secure Container to Gamma tier (1000 ml)."
+msgstr "一枚强化后的扭曲锁相空间核心。在岛屿之心附近激活可将安全箱升级至 Gamma 级（1000 ml）。"
+
+#: items.json
+msgid "A high-capacity warp-locked spatial core. Activate near the Heart of the Island to upgrade your Secure Container to Epsilon tier (1500 ml)."
+msgstr "一枚大容量的扭曲锁相空间核心。在岛屿之心附近激活可将安全箱升级至 Epsilon 级（1500 ml）。"
+
+#: items.json
+msgid "The pinnacle of warp-locked spatial storage. Activate near the Heart of the Island to upgrade your Secure Container to Kappa tier (2000 ml)."
+msgstr "扭曲锁相空间存储的巅峰之作。在岛屿之心附近激活可将安全箱升级至 Kappa 级（2000 ml）。"
+
+#: iuse.json
+msgid "Unlock Alpha Secure Container"
+msgstr "解锁 Alpha 安全箱"
+
+#: iuse.json
+msgid "Unlock Beta Secure Container"
+msgstr "解锁 Beta 安全箱"
+
+#: iuse.json
+msgid "Unlock Gamma Secure Container"
+msgstr "解锁 Gamma 安全箱"
+
+#: iuse.json
+msgid "Unlock Epsilon Secure Container"
+msgstr "解锁 Epsilon 安全箱"
+
+#: iuse.json
+msgid "Unlock Kappa Secure Container"
+msgstr "解锁 Kappa 安全箱"
