@@ -124,15 +124,17 @@
       "UNBREAKABLE",
       "SEMITANGIBLE",
       "AURA",
+      "POWERARMOR_COMPATIBLE",
       "TARDIS"
     ],
     "warmth": 0,
-    "weight": "400 g",
-    "volume": "2000 ml",
+    "weight": "350 g",
+    "volume": "1500 ml",
     "description": "This is a template you shouldn't actually see.",
     "covers": [ "torso" ],
     "coverage": 0,
-    "encumbrance": 0,
+    "encumbrance": 2,
+    "storage": "15 L",
     "material_thickness": 1,
     "environmental_protection": 0
   },
@@ -141,7 +143,34 @@
     "id": "skyisland_warphaulbag",
     "name": { "str": "warped hauler's harness" },
     "copy-from": "skyisland_warpbag_base",
-    "description": "A looped pair of shimmering blue-black straps that can be worn over the shoulders like a harness. They can snugly fit a single item of nearly any size in comfort, and any burdens carried here feel twice as light. Ideal for squeezing one more bulky item home through the exit when your hands are already full, or even some container packed full of other items! Just beware you don't break your back doing it."
+    "description": "A looped pair of shimmering blue-black straps worn over the shoulders as an aura-bound harness. Grants 15 L of extra hauling capacity with minimal encumbrance, ideal for squeezing bulky loot back through the exit when your bags are already full.",
+    "color": "light_blue",
+    "encumbrance": 2,
+    "storage": "15 L"
+  },
+  {
+    "type": "ARMOR",
+    "id": "skyisland_warphaulbag_mk2",
+    "name": { "str": "warped hauler's harness Mk II" },
+    "copy-from": "skyisland_warpbag_base",
+    "description": "An upgraded warp-woven hauler's harness reinforced with spatial anchors. Grants 30 L of extra carrying capacity with virtually no encumbrance, making heavy salvage runs effortless.",
+    "color": "cyan",
+    "weight": "250 g",
+    "volume": "1000 ml",
+    "encumbrance": 1,
+    "storage": "30 L"
+  },
+  {
+    "type": "ARMOR",
+    "id": "skyisland_warphaulbag_mk3",
+    "name": { "str": "warped hauler's harness Mk III" },
+    "copy-from": "skyisland_warpbag_base",
+    "description": "The pinnacle of warp hauling gear. Shimmering extradimensional straps fold space around your shoulders, granting an astonishing 50 L of carrying capacity at zero encumbrance.",
+    "color": "magenta",
+    "weight": "100 g",
+    "volume": "500 ml",
+    "encumbrance": 0,
+    "storage": "50 L"
   },
   {
     "id": "skyisland_grassbag",
