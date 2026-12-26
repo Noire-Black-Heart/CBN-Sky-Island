@@ -1801,12 +1801,18 @@ local TOPIC_TO_ROUTE = {
 }
 
 -- Hook: right before vanilla NPC dialogue window opens
+-- NOTE: Cataclysm-BN's C++ on_dialogue_start binding unboxes a non-optional std::string
+-- (returning nil throws sol::error and crashes). Always return a string (prev/next_topic or "").
 function residents.on_dialogue_start(params, storage)
+  local fallback_topic = (params and (params.prev or params.next_topic)) or ""
+  if type(fallback_topic) ~= "string" then
+    fallback_topic = ""
+  end
   if not params or not params.npc or not storage then
-    return nil
+    return fallback_topic
   end
   sync_npc_talk_vars(params.npc, storage)
-  return nil
+  return fallback_topic
 end
 
 -- Hook: whenever a dialogue response option is selected inside vanilla NPC dialogue window
