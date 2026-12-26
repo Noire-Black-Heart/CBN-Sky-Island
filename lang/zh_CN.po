@@ -4314,3 +4314,227 @@ msgstr "解锁着陆 VII"
 #: iuse.json
 msgid "Unlock Landing VIII"
 msgstr "解锁着陆 VIII"
+
+#: island_construction.lua
+msgid "You need %d material tokens for this construction."
+msgstr "建造此设施需要 %d 枚材料代币。"
+
+#: island_construction.lua
+msgid "You need %d warp shards for this facility."
+msgstr "安装此设施需要 %d 枚扭曲碎片。"
+
+#: island_construction.lua
+msgid "Core Bunker & Central Skylight"
+msgstr "核心地堡与中央天窗"
+
+#: island_construction.lua
+msgid "Build Basement Entrance (%d Material Tokens)"
+msgstr "建造地下室入口（%d 枚材料代币）"
+
+#: island_construction.lua
+msgid "Basement Entrance [Built]"
+msgstr "地下室入口 [已建成]"
+
+#: island_construction.lua
+msgid "Expand Central Hall to Tier %d (%d Material Tokens)"
+msgstr "扩建中央主厅至 %d 级（%d 枚材料代币）"
+
+#: island_construction.lua
+msgid "Central Hall [MAX - Tier 4]"
+msgstr "中央主厅 [已满级 - 4 级]"
+
+#: island_construction.lua
+msgid "Expand Central Skylight to Tier %d (%d Material Tokens)"
+msgstr "扩建中央穹顶天窗至 %d 级（%d 枚材料代币）"
+
+#: island_construction.lua
+msgid "Central Dome Skylight [MAX - Tier 4]"
+msgstr "中央穹顶天窗 [已满级 - 4 级]"
+
+#: island_construction.lua
+msgid "A basement entrance has been carved into the island's depths!"
+msgstr "空岛深处已开辟出一座地下室入口！"
+
+#: island_construction.lua
+msgid "Central Hall expanded to Tier %d!"
+msgstr "中央主厅已扩建至 %d 级！"
+
+#: island_construction.lua
+msgid "Central Skylight expanded to Tier %d! Natural light pours into the hall."
+msgstr "中央穹顶天窗已扩建至 %d 级！柔和的自然光倾泻入厅。"
+
+#: island_construction.lua
+msgid "North Hall (Panoramic Glass)"
+msgstr "北厅（全景云海玻璃幕墙）"
+
+#: island_construction.lua
+msgid "East Hall"
+msgstr "东厅"
+
+#: island_construction.lua
+msgid "West Hall"
+msgstr "西厅"
+
+#: island_construction.lua
+msgid "North / East / West Wing Expansions"
+msgstr "北 / 东 / 西三向扩建厅"
+
+#: island_construction.lua
+msgid "Build Central Hall Tier 1 first to connect the side wings."
+msgstr "请先建造中央主厅 1 级，以连通东西北三向扩建厅。"
+
+#: island_construction.lua
+msgid "%s [Requires Central Hall Tier 1]"
+msgstr "%s [需先建中央主厅 1 级]"
+
+#: island_construction.lua
+msgid "Expand %s to Tier %d (%d Material Tokens)"
+msgstr "扩建%s至 %d 级（%d 枚材料代币）"
+
+#: island_construction.lua
+msgid "%s [MAX - Tier 4]"
+msgstr "%s [已满级 - 4 级]"
+
+#: island_construction.lua
+msgid "  Build %s Side Galleries (%d Material Tokens)"
+msgstr "  建造%s双侧画廊（%d 枚材料代币）"
+
+#: island_construction.lua
+msgid "  %s Side Galleries [Built]"
+msgstr "  %s双侧画廊 [已建成]"
+
+#: island_construction.lua
+msgid "%s expanded to Tier %d!"
+msgstr "%s已扩建至 %d 级！"
+
+#: island_construction.lua
+msgid "%s Side Galleries carved out!"
+msgstr "%s双侧画廊已开辟完工！"
+
+#: island_construction.lua
+msgid "South Greenhouse & Surface Landscape"
+msgstr "南侧大温室与地表景观"
+
+#: island_construction.lua
+msgid "The South Greenhouse connects to the south wall of your basement entrance, with overhead glass skylights. Pair with Climate Control for year-round indoor farming!"
+msgstr "南侧大温室与地下室入口南墙直接连通，正上方配有玻璃天窗采光。搭配恒温核心即可实现全年四季室内种植！"
+
+#: island_construction.lua
+msgid "South Greenhouse [Requires Basement Entrance]"
+msgstr "南侧大温室 [需先建地下室入口]"
+
+#: island_construction.lua
+msgid "Tier 1 - Front Soil Beds (50 plots)"
+msgstr "1 级 - 前排耕地（50 格）"
+
+#: island_construction.lua
+msgid "Tier 2 - Tilled Greenhouse & Front Skylights"
+msgstr "2 级 - 翻耕温室与前排玻璃天窗"
+
+#: island_construction.lua
+msgid "Tier 3 - Rear Soil Beds (100 plots total)"
+msgstr "3 级 - 后排扩建（总计 100 格耕地）"
+
+#: island_construction.lua
+msgid "Tier 4 - Full Tilled Greenhouse & Dual Skylights"
+msgstr "4 级 - 全翻耕大温室与双排玻璃天窗"
+
+#: island_construction.lua
+msgid "Build South Greenhouse: %s (%d Material Tokens)"
+msgstr "建造南侧温室：%s（%d 枚材料代币）"
+
+#: island_construction.lua
+msgid "South Greenhouse [MAX - 100 Plots & Dual Skylights]"
+msgstr "南侧大温室 [已满级 - 100 格耕地与双排天窗]"
+
+#: island_construction.lua
+msgid "Create Natural Surface Pond (SE Lawn) (%d Material Tokens)"
+msgstr "开辟地表天然池塘（东南草坪）（%d 枚材料代币）"
+
+#: island_construction.lua
+msgid "Natural Surface Pond [Built]"
+msgstr "地表天然池塘 [已建成]"
+
+#: island_construction.lua
+msgid "South Greenhouse upgraded to Tier %d!"
+msgstr "南侧大温室已升级至 %d 级！"
+
+#: island_construction.lua
+msgid "A serene natural pond shimmers into existence on the southeast lawn!"
+msgstr "东南草坪上波光粼粼，一座宁静的天然池塘浮现眼前！"
+
+#: island_construction.lua
+msgid "Sanctuary Environmental Facilities"
+msgstr "空岛基地环境设施"
+
+#: island_construction.lua
+msgid "Permanent sanctuary upgrades that automatically activate whenever you are home on the Sky Island."
+msgstr "永久性空岛环境设施，只要你身处庇护空岛老家便会自动生效。"
+
+#: island_construction.lua
+msgid "Install Climate Control Core - 22C Year-Round (%d Tokens + %d Shards)"
+msgstr "安装恒温核心 - 全年 22°C 恒温（%d 代币 + %d 碎片）"
+
+#: island_construction.lua
+msgid "Climate Control Core (22C Bunker & Greenhouse) [Active]"
+msgstr "恒温核心（地堡与温室全年 22°C）[运行中]"
+
+#: island_construction.lua
+msgid "Install Weather Shield - Sun/Rain/Wind Auras (%d Tokens + %d Shards)"
+msgstr "安装天候护盾 - 防晒/防雨/防风光环（%d 代币 + %d 碎片）"
+
+#: island_construction.lua
+msgid "Weather Shield (Sunblock & Windblock Auras) [Active]"
+msgstr "天候护盾（防晒防雨与防风光环）[运行中]"
+
+#: island_construction.lua
+msgid "Install Radiation Scrubber - Auto-Purge Rad (%d Tokens + %d Shards)"
+msgstr "安装辐射净化器 - 回岛自动清辐射（%d 代币 + %d 碎片）"
+
+#: island_construction.lua
+msgid "Radiation Scrubber (Auto-Purge on Island) [Active]"
+msgstr "辐射净化器（回岛自动净化辐射）[运行中]"
+
+#: island_construction.lua
+msgid "Climate Control Core online! Your bunker and greenhouse will maintain a comfortable 22C year-round."
+msgstr "恒温核心已上线！你的地堡与大温室将全年维持舒适的 22°C。"
+
+#: island_construction.lua
+msgid "Weather Shield online! You are shielded from sun, rain, and wind while on your island."
+msgstr "天候护盾已上线！身处空岛时你将免受烈日、雨水与狂风侵扰。"
+
+#: island_construction.lua
+msgid "Radiation Scrubber online! Radiation will automatically be purged whenever you return home."
+msgstr "辐射净化器已上线！每次返回空岛都将自动清除体内辐射。"
+
+#: island_construction.lua
+msgid "You can only construct island expansions while at your Sky Island sanctuary."
+msgstr "你只能在空岛老家进行岛屿扩建施工。"
+
+#: island_construction.lua
+msgid "ERROR: Could not determine Sky Island center coordinates."
+msgstr "错误：无法确定空岛中心坐标。"
+
+#: island_construction.lua
+msgid "Island Construction (Tokens: %d | Shards: %d)"
+msgstr "岛屿建造（材料代币：%d | 扭曲碎片：%d）"
+
+#: island_construction.lua
+msgid "Core Bunker & Central Skylight (Tiers 1-4)"
+msgstr "核心地堡与中央天窗（1–4 级）"
+
+#: island_construction.lua
+msgid "North / East / West Wings & Side Galleries"
+msgstr "北 / 东 / 西三向扩建厅与画廊"
+
+#: island_construction.lua
+msgid "South Greenhouse (Tiers 1-4) & Natural Pond"
+msgstr "南侧大温室（1–4 级）与地表池塘"
+
+#: island_construction.lua
+msgid "Environmental Facilities (Climate / Weather / Rad)"
+msgstr "基地环境设施（恒温 / 天候护盾 / 辐射净化）"
+
+#: island_environment.lua
+msgid "The island's radiation scrubber purges all radiation from your body."
+msgstr "空岛辐射净化器清除了你体内的所有辐射。"
