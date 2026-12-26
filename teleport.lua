@@ -7,6 +7,7 @@ local secure_container = require("secure_container")
 local landing_abilities = require("landing_abilities")
 local island_env = require("island_environment")
 local challenge_mode = require("challenge_mode")
+local npc_companions = require("npc_companions")
 
 -- Red-room contents are staged in the player's inventory, not in a Lua-only
 -- detached_ptr.  The marker and source coordinates are serialized with the
@@ -834,6 +835,7 @@ local function apply_landing_protection(storage)
   local warpcloak_id = EffectTypeId.new("skyisland_warpcloak")
   player:add_effect(warpcloak_id, cloak_duration)
   util.debug_log(string.format("Applied warpcloak landing protection (%ds, landing level %d)", cloak_seconds, landing_level))
+  npc_companions.on_expedition_landed(storage, cloak_seconds)
 
   -- Check for landing upgrades and apply bonus effects
 
@@ -1089,6 +1091,7 @@ function teleport.use_warp_obelisk(who, item, pos, storage, missions, warp_sickn
 
   gapi.add_msg(string.format(locale.gettext("Initiating %s to %s..."), config.name, loc_config.name))
   save_island_animals(storage)
+  npc_companions.on_expedition_start(storage)
   gapi.add_msg(locale.gettext("Searching for suitable location..."))
 
   -- Prepare Challenge Mode modifiers (and mutated world_type if active)
@@ -1315,6 +1318,7 @@ function teleport.use_return_obelisk(who, item, pos, storage, missions, warp_sic
 
     -- Restore island animals that were saved before departure
     restore_island_animals(storage)
+    npc_companions.on_return_home(storage)
 
     -- Check for progress gate rank-ups (automatic at 10 and 20 wins)
     if old_raids_won < 10 and storage.raids_won >= 10 then
@@ -1392,6 +1396,7 @@ function teleport.return_home_success(storage, missions, warp_sickness, defer_cl
 
   -- Restore island animals that were saved before departure
   restore_island_animals(storage)
+  npc_companions.on_return_home(storage)
 
   -- Check for progress gate rank-ups (automatic at 10 and 20 wins)
   if old_raids_won < 10 and storage.raids_won >= 10 then
@@ -1719,6 +1724,7 @@ function teleport.resurrect_at_home(storage, missions, warp_sickness)
 
   -- Apply resurrection sickness
   warp_sickness.apply_resurrection_sickness()
+  npc_companions.on_death_resurrect(storage)
 
   -- Re-ensure the player wears their unlocked Secure Container storage aura
   secure_container.sync_aura(player, storage)

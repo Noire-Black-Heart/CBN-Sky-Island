@@ -6,6 +6,7 @@ local secure_container = require("secure_container")
 local island_construction = require("island_construction")
 local challenge_mode = require("challenge_mode")
 local merchants = require("merchants")
+local npc_companions = require("npc_companions")
 
 local function resolve_home_omt(player, storage)
   if storage and storage.home_omt then
@@ -249,7 +250,8 @@ local function show_services_menu(player, storage)
   ui:add(2, locale.gettext("View expedition statistics"))
   ui:add(3, locale.gettext("Manage Secure Container"))
   ui:add(4, locale.gettext("Merchant Stalls & Residents"))
-  ui:add(5, locale.gettext("Back"))
+  ui:add(5, locale.gettext("Manage & Rally Companions"))
+  ui:add(6, locale.gettext("Back"))
 
   local choice = ui:query()
 
@@ -277,6 +279,9 @@ local function show_services_menu(player, storage)
     return "services"
   elseif choice == 4 then
     merchants.show_stall_construction_menu(player, storage, resolve_home_omt(player, storage))
+    return "services"
+  elseif choice == 5 then
+    npc_companions.show_menu(player, storage)
     return "services"
   else
     return "main"
