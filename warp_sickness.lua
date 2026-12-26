@@ -4,6 +4,7 @@
 
 local warp_sickness = {}
 local util = require("util")
+local landing_abilities = require("landing_abilities")
 
 -- Warp sickness timing
 -- Base interval is modified by difficulty setting (casual=30, normal=15, hard=10, impossible=5)
@@ -330,9 +331,12 @@ function warp_sickness.stop(storage)
   player:remove_effect(EFFECT_WARP_SICKNESS)
   player:remove_effect(EFFECT_DISINTEGRATION)
 
-  -- Also remove resurrection sickness if present
+  -- Also remove resurrection sickness and any temporary landing abilities
   local res_sick_effect = EffectTypeId.new("skyisland_resurrection_sickness")
   player:remove_effect(res_sick_effect)
+  local warpcloak_effect = EffectTypeId.new("skyisland_warpcloak")
+  player:remove_effect(warpcloak_effect)
+  landing_abilities.cleanup_temporary_mutations(player, true)
 
   util.debug_log("Warp sickness stopped and cleared")
 end

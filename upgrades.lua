@@ -144,7 +144,19 @@ local UPGRADE_DEFS = {
     field = "landing_flight_unlocked",
     required = nil,
     new_level = true,
-    message = locale.gettext("Landing Flight unlocked. While under the warpcloak effect on landing, you gain the power of flight for 60 seconds.")
+    message = locale.gettext("Landing Flight unlocked. While under the warpcloak effect on landing, you gain the power of flight.")
+  },
+  landing_waterwalk = {
+    field = "landing_waterwalk_unlocked",
+    required = nil,
+    new_level = true,
+    message = locale.gettext("Landing Water Walking unlocked. While under the warpcloak effect on landing, you can stride effortlessly over water.")
+  },
+  landing_phase = {
+    field = "landing_phase_unlocked",
+    required = nil,
+    new_level = true,
+    message = locale.gettext("Landing Wall Phasing unlocked. While under the warpcloak effect on landing, walking into walls or locked doors phases you cleanly to the other side.")
   },
   proof_determination = {
     field = "proof_determination_complete",
@@ -334,6 +346,14 @@ end
 
 function upgrades.use_landing_flight(who, item, pos, storage)
   return activate_upgrade(who, item, pos, storage, "landing_flight")
+end
+
+function upgrades.use_landing_waterwalk(who, item, pos, storage)
+  return activate_upgrade(who, item, pos, storage, "landing_waterwalk")
+end
+
+function upgrades.use_landing_phase(who, item, pos, storage)
+  return activate_upgrade(who, item, pos, storage, "landing_phase")
 end
 
 function upgrades.use_proof_determination(who, item, pos, storage)
