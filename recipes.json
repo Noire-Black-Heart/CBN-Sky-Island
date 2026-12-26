@@ -1141,5 +1141,108 @@
     "//": "Imprint on a real CVD control panel during expedition",
     "components": [ [ [ "skyisland_warp_shard", 10 ] ] ],
     "flags": [ "BLIND_EASY" ]
+  },
+  {
+    "result": "skyisland_upgradekey_secure_alpha",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "//": "Secure Container Tier 1 (Alpha - 500 ml)",
+    "components": [
+      [ [ "skyisland_warp_shard", 2 ] ],
+      [ [ "backpack", 1 ], [ "mbag", 1 ], [ "fanny", 1 ], [ "purse", 1 ] ],
+      [ [ "duct_tape", 20 ], [ "superglue", 2 ] ]
+    ],
+    "flags": [ "BLIND_EASY" ]
+  },
+  {
+    "result": "skyisland_upgradekey_secure_beta",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "//": "Secure Container Tier 2 (Beta - 750 ml)",
+    "components": [
+      [ [ "skyisland_warp_shard", 5 ] ],
+      [ [ "briefcase", 1 ], [ "toolbox", 1 ], [ "case_violin", 1 ] ],
+      [ [ "steel_chunk", 2 ] ],
+      [ [ "wire", 5 ] ]
+    ],
+    "flags": [ "BLIND_EASY" ]
+  },
+  {
+    "result": "skyisland_upgradekey_secure_gamma",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "//": "Secure Container Tier 3 (Gamma - 1000 ml)",
+    "components": [
+      [ [ "skyisland_warp_shard", 10 ] ],
+      [ [ "steel_plate", 1 ], [ "sheet_metal", 2 ] ],
+      [ [ "power_supply", 1 ] ],
+      [ [ "e_scrap", 4 ] ]
+    ],
+    "flags": [ "BLIND_EASY" ]
+  },
+  {
+    "result": "skyisland_upgradekey_secure_epsilon",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "//": "Secure Container Tier 4 (Epsilon - 1500 ml)",
+    "components": [
+      [ [ "skyisland_warp_shard", 15 ] ],
+      [ [ "alloy_sheet", 1 ] ],
+      [ [ "processor", 2 ] ],
+      [ [ "plut_cell", 1 ] ]
+    ],
+    "flags": [ "BLIND_EASY" ]
+  },
+  {
+    "result": "skyisland_upgradekey_secure_kappa",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [ [ "skyisland_fakeitem_heart", -1 ] ],
+      [ [ "bio_power_storage", -1 ] ]
+    ],
+    "//": "Secure Container Tier 5 (Kappa - 2000 ml)",
+    "components": [
+      [ [ "skyisland_warp_shard", 25 ] ],
+      [ [ "alloy_sheet", 2 ] ],
+      [ [ "ai_module", 1 ] ],
+      [ [ "mutagen", 2 ], [ "iv_mutagen", 1 ] ],
+      [ [ "plut_cell", 2 ] ]
+    ],
+    "flags": [ "BLIND_EASY" ]
   }
 ]

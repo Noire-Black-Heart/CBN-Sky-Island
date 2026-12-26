@@ -156,6 +156,37 @@ local UPGRADE_DEFS = {
     required = nil,
     new_level = true,
     message = locale.gettext("Your mastery is proven! You have achieved the highest rank. Rank challenge complete!")
+  },
+  -- Secure container upgrades (Alpha -> Beta -> Gamma -> Epsilon -> Kappa)
+  secure_alpha = {
+    field = "secure_container_tier",
+    required = 0,
+    new_level = 1,
+    message = locale.gettext("Alpha Secure Container unlocked! You can now protect up to 500 ml of items through death. Open it via the Action Menu (%) or Heart Services.")
+  },
+  secure_beta = {
+    field = "secure_container_tier",
+    required = 1,
+    new_level = 2,
+    message = locale.gettext("Beta Secure Container unlocked! Your secure container capacity increases to 750 ml.")
+  },
+  secure_gamma = {
+    field = "secure_container_tier",
+    required = 2,
+    new_level = 3,
+    message = locale.gettext("Gamma Secure Container unlocked! Your secure container capacity increases to 1000 ml.")
+  },
+  secure_epsilon = {
+    field = "secure_container_tier",
+    required = 3,
+    new_level = 4,
+    message = locale.gettext("Epsilon Secure Container unlocked! Your secure container capacity increases to 1500 ml.")
+  },
+  secure_kappa = {
+    field = "secure_container_tier",
+    required = 4,
+    new_level = 5,
+    message = locale.gettext("Kappa Secure Container unlocked! Your secure container reaches its maximum capacity of 2000 ml.")
   }
 }
 
@@ -320,6 +351,26 @@ function upgrades.use_proof_mastery(who, item, pos, storage)
     return 0
   end
   return activate_upgrade(who, item, pos, storage, "proof_mastery")
+end
+
+function upgrades.use_secure_alpha(who, item, pos, storage)
+  return activate_upgrade(who, item, pos, storage, "secure_alpha")
+end
+
+function upgrades.use_secure_beta(who, item, pos, storage)
+  return activate_upgrade(who, item, pos, storage, "secure_beta")
+end
+
+function upgrades.use_secure_gamma(who, item, pos, storage)
+  return activate_upgrade(who, item, pos, storage, "secure_gamma")
+end
+
+function upgrades.use_secure_epsilon(who, item, pos, storage)
+  return activate_upgrade(who, item, pos, storage, "secure_epsilon")
+end
+
+function upgrades.use_secure_kappa(who, item, pos, storage)
+  return activate_upgrade(who, item, pos, storage, "secure_kappa")
 end
 
 return upgrades

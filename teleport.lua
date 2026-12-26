@@ -3,6 +3,7 @@
 
 local teleport = {}
 local util = require("util")
+local secure_container = require("secure_container")
 
 -- Red-room contents are staged in the player's inventory, not in a Lua-only
 -- detached_ptr.  The marker and source coordinates are serialized with the
@@ -1394,7 +1395,23 @@ end
 -- markers cleared before re-adding because add_item transfers ownership and
 -- returns no Item handle.
 local function extract_preserved_tokens(storage, player, game_map, source, root,
-                                       active_marker)
+                                       active_marker, secure_budget)
+  -- Secure container items survive death completely intact (preserving mods, charges,
+  -- durability, and contents) as long as they fit within the unlocked volume budget.
+  if secure_budget and secure_budget.remaining_ml > 0 and secure_container.is_protected(root) then
+    local vol_ml = secure_container.get_item_volume_ml(root)
+    if vol_ml <= secure_budget.remaining_ml then
+      clear_death_markers(root)
+      player:add_item(root)
+      secure_budget.remaining_ml = secure_budget.remaining_ml - vol_ml
+      secure_budget.saved_count = secure_budget.saved_count + 1
+      return true
+    else
+      -- Over capacity (e.g. stack/container expanded beyond limit): drop normally
+      secure_container.set_protected(root, false)
+    end
+  end
+
   local marker = next_death_transfer_marker(storage)
   root:set_var_str(DEATH_TRANSFER_VAR, marker)
   player:add_item(root)
@@ -1504,14 +1521,19 @@ local function stage_death_drop(storage, player)
   end
 
   local placed = true
+  local secure_budget = {
+    remaining_ml = secure_container.get_capacity_ml(storage),
+    saved_count = 0,
+  }
   for _, item in ipairs(dropped) do
     local detached = game_map:detach_item_at(death_pos, item)
     if detached then
       local returned = extract_preserved_tokens(storage, player, game_map, death_pos, detached,
-                                                active_marker)
+                                                active_marker, secure_budget)
       placed = returned and placed
     end
   end
+  storage.last_death_secure_saved = secure_budget.saved_count
   return placed
 end
 
@@ -1631,6 +1653,13 @@ function teleport.resurrect_at_home(storage, missions, warp_sickness)
   warp_sickness.apply_resurrection_sickness()
 
   gapi.add_msg(locale.gettext("You respawn at home, naked and wounded!"))
+  if (storage.last_death_secure_saved or 0) > 0 then
+    gapi.add_msg(string.format(
+      locale.gettext("Your secure container protected %d item(s) through death!"),
+      storage.last_death_secure_saved
+    ))
+  end
+  storage.last_death_secure_saved = 0
   util.debug_log(string.format("Resurrected at home abs_ms: %d, %d, %d", home_abs_ms.x, home_abs_ms.y, home_abs_ms.z))
   util.debug_log(string.format("local pos: %d, %d, %d", local_pos.x, local_pos.y, local_pos.z))
 

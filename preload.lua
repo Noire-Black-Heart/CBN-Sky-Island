@@ -116,6 +116,26 @@ game.iuse_functions["SKYISLAND_UPGRADE_LANDING_FLIGHT"] = {
   use = function(params) return mod.use_upgrade_landing_flight(params.user, params.item, params.pos) end
 }
 
+game.iuse_functions["SKYISLAND_UPGRADE_SECURE_ALPHA"] = {
+  use = function(params) return mod.use_upgrade_secure_alpha(params.user, params.item, params.pos) end
+}
+
+game.iuse_functions["SKYISLAND_UPGRADE_SECURE_BETA"] = {
+  use = function(params) return mod.use_upgrade_secure_beta(params.user, params.item, params.pos) end
+}
+
+game.iuse_functions["SKYISLAND_UPGRADE_SECURE_GAMMA"] = {
+  use = function(params) return mod.use_upgrade_secure_gamma(params.user, params.item, params.pos) end
+}
+
+game.iuse_functions["SKYISLAND_UPGRADE_SECURE_EPSILON"] = {
+  use = function(params) return mod.use_upgrade_secure_epsilon(params.user, params.item, params.pos) end
+}
+
+game.iuse_functions["SKYISLAND_UPGRADE_SECURE_KAPPA"] = {
+  use = function(params) return mod.use_upgrade_secure_kappa(params.user, params.item, params.pos) end
+}
+
 game.iuse_functions["SKYISLAND_PROOF_DETERMINATION"] = function(...)
   return mod.use_proof_determination(...)
 end
@@ -189,5 +209,17 @@ end)
 game.add_hook("on_character_death", function(...)
   return mod.on_character_death(...)
 end)
+
+-- Register Action Menu entry for quick Secure Container access
+if type(gapi.register_action_menu_entry) == "function" then
+  gapi.register_action_menu_entry({
+    id = "skyisland_secure_container",
+    name = locale.gettext("Sky Island: Secure Container"),
+    category = "inventory",
+    fn = function()
+      return mod.open_secure_container()
+    end,
+  })
+end
 
 util.debug_log("Sky Islands PoC preload complete")
