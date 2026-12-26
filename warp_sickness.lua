@@ -6,6 +6,7 @@ local warp_sickness = {}
 local util = require("util")
 local landing_abilities = require("landing_abilities")
 local island_env = require("island_environment")
+local challenge_mode = require("challenge_mode")
 
 -- Warp sickness timing
 -- Base interval is modified by difficulty setting (casual=30, normal=15, hard=10, impossible=5)
@@ -86,7 +87,7 @@ function warp_sickness.get_detailed_timing(storage)
   local info = warp_sickness.get_status_info(storage)
   local base_interval = get_base_pulse_interval(storage)
   local pulse_multiplier = storage.current_raid_pulse_multiplier or 1
-  local interval_minutes = base_interval * pulse_multiplier
+  local interval_minutes = math.max(3, math.floor(base_interval * pulse_multiplier * challenge_mode.get_pulse_speed_factor(storage)))
   local accumulated = storage.warp_pulse_accumulated or 0
   local minutes_to_next_pulse = math.max(1, interval_minutes - accumulated)
 
@@ -150,7 +151,7 @@ local function process_warp_pulse(storage)
   local grace_period = BASE_GRACE_PERIOD_PULSES + stability_bonus
   local pulse_multiplier = storage.current_raid_pulse_multiplier or 1
   local base_interval = get_base_pulse_interval(storage)
-  local interval_minutes = base_interval * pulse_multiplier
+  local interval_minutes = math.max(3, math.floor(base_interval * pulse_multiplier * challenge_mode.get_pulse_speed_factor(storage)))
 
   util.debug_log(string.format("Warp pulse %d (grace period: %d)", pulse, grace_period))
 
@@ -288,13 +289,14 @@ function warp_sickness.register_global_hook(storage)
       return true
     end
 
-    -- Player is on a raid - accumulate time
+    -- Player is on a raid - accumulate time & tick active Challenge Mode modifiers
     storage.warp_pulse_accumulated = (storage.warp_pulse_accumulated or 0) + 1
+    challenge_mode.on_raid_minute_tick(storage)
 
-    -- Calculate pulse threshold based on difficulty and raid type
+    -- Calculate pulse threshold based on difficulty, raid type, and Challenge Mode
     local base_interval = get_base_pulse_interval(storage)
     local pulse_multiplier = storage.current_raid_pulse_multiplier or 1
-    local pulse_threshold = base_interval * pulse_multiplier
+    local pulse_threshold = math.max(3, math.floor(base_interval * pulse_multiplier * challenge_mode.get_pulse_speed_factor(storage)))
 
     -- Check if we've accumulated enough for a pulse
     if storage.warp_pulse_accumulated >= pulse_threshold then
@@ -333,12 +335,13 @@ function warp_sickness.stop(storage)
   player:remove_effect(EFFECT_WARP_SICKNESS)
   player:remove_effect(EFFECT_DISINTEGRATION)
 
-  -- Also remove resurrection sickness and any temporary landing abilities
+  -- Also remove resurrection sickness, temporary landing abilities, and Challenge Mode modifiers
   local res_sick_effect = EffectTypeId.new("skyisland_resurrection_sickness")
   player:remove_effect(res_sick_effect)
   local warpcloak_effect = EffectTypeId.new("skyisland_warpcloak")
   player:remove_effect(warpcloak_effect)
   landing_abilities.cleanup_temporary_mutations(player, true)
+  challenge_mode.cleanup(storage)
 
   -- Sync island environmental facilities (weather shield, climate, rad scrubber)
   island_env.sync_all(storage)

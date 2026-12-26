@@ -326,6 +326,12 @@ local UPGRADE_DEFS = {
     required = 4,
     new_level = 5,
     message = locale.gettext("Kappa Secure Container unlocked! Your secure container reaches its maximum capacity of 2000 ml.")
+  },
+  challenge_mode = {
+    field = "challenge_mode_unlocked",
+    required = nil,
+    new_level = true,
+    message = locale.gettext("Challenge Mode unlocked! Configure mutated high-reward dimensions (1.5x to 2.0x rewards) under Difficulty Settings at the Heart of the Island.")
   }
 }
 
@@ -532,6 +538,10 @@ function upgrades.use_secure_kappa(who, item, pos, storage)
   local res = activate_upgrade(who, item, pos, storage, "secure_kappa")
   if res > 0 then secure_container.sync_aura(gapi.get_avatar(), storage) end
   return res
+end
+
+function upgrades.use_challenge_mode(who, item, pos, storage)
+  return activate_upgrade(who, item, pos, storage, "challenge_mode")
 end
 
 return upgrades

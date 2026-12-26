@@ -4,6 +4,7 @@
 local heart = {}
 local secure_container = require("secure_container")
 local island_construction = require("island_construction")
+local challenge_mode = require("challenge_mode")
 
 -- Rank thresholds
 local RANK_THRESHOLDS = {
@@ -819,7 +820,8 @@ local function show_difficulty_menu(player, storage)
   ui:add(1, string.format(locale.gettext("Warp Pulse Timing: %s"), pulse_name))
   ui:add(2, string.format(locale.gettext("Return Obelisk Behavior: %s"), return_name))
   ui:add(3, string.format(locale.gettext("Emergency Return Options: %s"), emergency_name))
-  ui:add(4, locale.gettext("Back"))
+  ui:add(4, string.format(locale.gettext("Challenge Mode: %s"), challenge_mode.get_setting_label(storage)))
+  ui:add(5, locale.gettext("Back"))
 
   local choice = ui:query()
 
@@ -829,6 +831,8 @@ local function show_difficulty_menu(player, storage)
     return "difficulty_return"
   elseif choice == 3 then
     return "difficulty_emergency"
+  elseif choice == 4 then
+    return challenge_mode.show_config_menu(storage)
   else
     return "main"
   end

@@ -4776,5 +4776,60 @@
     "flags": [
       "BLIND_EASY"
     ]
+  },
+  {
+    "result": "skyisland_upgradekey_challenge_mode",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "//": "Unlocks Challenge Mode & mutated high-reward dimensions",
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          3
+        ]
+      ],
+      [
+        [
+          "grenade",
+          1
+        ],
+        [
+          "molotov",
+          2
+        ],
+        [
+          "1st_aid",
+          1
+        ]
+      ],
+      [
+        [
+          "bone_human",
+          4
+        ],
+        [
+          "bone",
+          6
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   }
 ]

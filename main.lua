@@ -16,6 +16,7 @@ local sidebar_widget = require("sidebar_widget")
 local secure_container = require("secure_container")
 local landing_abilities = require("landing_abilities")
 local island_env = require("island_environment")
+local challenge_mode = require("challenge_mode")
 
 -- Initialize storage defaults (only for new games)
 -- These will be overwritten by saved data on load
@@ -195,6 +196,10 @@ end
 mod.use_open_secure_container = function(who, item, pos)
   secure_container.open_menu(storage)
   return 0  -- Never consume the worn aura
+end
+
+mod.use_upgrade_challenge_mode = function(who, item, pos)
+  return upgrades.use_challenge_mode(who, item, pos, storage)
 end
 
 -- Utility item activations
@@ -669,7 +674,8 @@ mod.on_character_death = function(params)
   return true  -- Tell the game we handled the death
 end
 
--- Register sidebar expedition timer widget & secure container status snippet
+-- Register sidebar expedition timer widget & extra status snippets
+sidebar_widget.register_extra_provider("challenge", challenge_mode.get_sidebar_snippet)
 sidebar_widget.register_extra_provider("secure_container", secure_container.get_sidebar_snippet)
 sidebar_widget.register(storage, warp_sickness)
 

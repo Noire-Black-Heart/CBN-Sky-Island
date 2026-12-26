@@ -474,5 +474,12 @@
     "name": {
       "str": "Unlock Landing VIII"
     }
+  },
+  {
+    "type": "item_action",
+    "id": "SKYISLAND_UPGRADE_CHALLENGE_MODE",
+    "name": {
+      "str": "Unlock Challenge Mode"
+    }
   }
 ]

@@ -2301,5 +2301,27 @@
     "flags": [
       "DESTROY_ON_DECHARGE"
     ]
+  },
+  {
+    "id": "skyisland_upgradekey_challenge_mode",
+    "type": "TOOL",
+    "category": "spare_parts",
+    "name": {
+      "str": "Challenge Sigil"
+    },
+    "description": "A jagged crimson emblem pulsing with unstable dimensional rifts. Activate near the Heart of the Island to unlock Challenge Mode: high-risk mutated dimensions (Endless Megacity, Scorching Heat, Bitter Cold, Relentless Horde, Accelerated Warp, Heavy Gravity) awarding 1.5x to 2.0x rewards.",
+    "volume": "250 ml",
+    "weight": "150 g",
+    "material": [
+      "stone"
+    ],
+    "symbol": "V",
+    "color": "red",
+    "initial_charges": 1,
+    "charges_per_use": 1,
+    "use_action": "SKYISLAND_UPGRADE_CHALLENGE_MODE",
+    "flags": [
+      "DESTROY_ON_DECHARGE"
+    ]
   }
 ]
