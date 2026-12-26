@@ -79,6 +79,38 @@ function warp_sickness.get_status_info(storage)
   return info
 end
 
+-- Get detailed timing and status info (used by sidebar widget & status crystal)
+function warp_sickness.get_detailed_timing(storage)
+  local info = warp_sickness.get_status_info(storage)
+  local base_interval = get_base_pulse_interval(storage)
+  local pulse_multiplier = storage.current_raid_pulse_multiplier or 1
+  local interval_minutes = base_interval * pulse_multiplier
+  local accumulated = storage.warp_pulse_accumulated or 0
+  local minutes_to_next_pulse = math.max(1, interval_minutes - accumulated)
+
+  info.difficulty = storage.difficulty_pulse_interval or "normal"
+  info.raid_type = storage.current_raid_type or "short"
+  info.interval_minutes = interval_minutes
+  info.accumulated_minutes = accumulated
+  info.minutes_to_next_pulse = minutes_to_next_pulse
+  info.max_intensity = MAX_WARP_SICKNESS_INTENSITY
+
+  if info.in_grace_period then
+    -- At pulse == grace_period, next pulse triggers intensity 1 sickness
+    info.minutes_to_sickness = info.pulses_remaining * interval_minutes + minutes_to_next_pulse
+    info.minutes_to_disintegration = info.minutes_to_sickness + (MAX_WARP_SICKNESS_INTENSITY - 1) * interval_minutes
+  else
+    info.minutes_to_sickness = 0
+    if info.pulses_to_disintegration > 0 then
+      info.minutes_to_disintegration = (info.pulses_to_disintegration - 1) * interval_minutes + minutes_to_next_pulse
+    else
+      info.minutes_to_disintegration = 0
+    end
+  end
+
+  return info
+end
+
 -- Show warp pulse dialog (blocking popup)
 local function show_pulse_dialog(message, color)
   local popup = QueryPopup.new()
