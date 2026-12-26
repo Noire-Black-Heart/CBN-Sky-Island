@@ -666,6 +666,7 @@ local function service_player_equipment(player, maid_count, best_grade)
   local cleaned = 0
   local repaired = 0
   local filthy_flag = JsonFlagId.new("FILTHY")
+  local has_filthy_mechanic = filthy_flag and type(filthy_flag.is_valid) == "function" and filthy_flag:is_valid()
   local grand_corps = maid_count >= 2
 
   local seen = {}
@@ -682,8 +683,8 @@ local function service_player_equipment(player, maid_count, best_grade)
       if item and not seen[item] then
         seen[item] = true
 
-        -- Wash away filth
-        if type(item.has_flag) == "function" and type(item.unset_flag) == "function" then
+        -- Wash away filth (only when a filthy-clothing mod/flag is active in this BN world)
+        if has_filthy_mechanic and type(item.has_flag) == "function" and type(item.unset_flag) == "function" then
           local ok_f, is_filthy = pcall(function() return item:has_flag(filthy_flag) end)
           if ok_f and is_filthy then
             pcall(function() item:unset_flag(filthy_flag) end)
