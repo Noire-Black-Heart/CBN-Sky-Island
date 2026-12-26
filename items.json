@@ -1536,6 +1536,8 @@
       "TRADER_AVOID",
       "NO_TAKEOFF",
       "UNBREAKABLE",
+      "NO_SALVAGE",
+      "POWERARMOR_COMPATIBLE",
       "RAIN_PROTECT",
       "SUN_GLASSES",
       "ALLOWS_NATURAL_ATTACKS"
@@ -1575,6 +1577,8 @@
       "TRADER_AVOID",
       "NO_TAKEOFF",
       "UNBREAKABLE",
+      "NO_SALVAGE",
+      "POWERARMOR_COMPATIBLE",
       "ALLOWS_NATURAL_ATTACKS"
     ],
     "covers": [

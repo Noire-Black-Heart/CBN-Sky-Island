@@ -15,6 +15,7 @@ local iuse = require("iuse")
 local sidebar_widget = require("sidebar_widget")
 local secure_container = require("secure_container")
 local landing_abilities = require("landing_abilities")
+local island_env = require("island_environment")
 
 -- Initialize storage defaults (only for new games)
 -- These will be overwritten by saved data on load
@@ -564,6 +565,7 @@ mod.on_game_load = function()
   teleport.retry_staged_room_items(storage)
   secure_container.sync_aura(gapi.get_avatar(), storage)
   landing_abilities.cleanup_temporary_mutations(gapi.get_avatar(), false)
+  island_env.sync_all(storage)
 
   if storage.is_away_from_home then
     gapi.add_msg(locale.gettext("Resuming expedition..."))

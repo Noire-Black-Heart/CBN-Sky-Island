@@ -5,6 +5,7 @@ local teleport = {}
 local util = require("util")
 local secure_container = require("secure_container")
 local landing_abilities = require("landing_abilities")
+local island_env = require("island_environment")
 
 -- Red-room contents are staged in the player's inventory, not in a Lua-only
 -- detached_ptr.  The marker and source coordinates are serialized with the
@@ -1175,6 +1176,9 @@ function teleport.use_warp_obelisk(who, item, pos, storage, missions, warp_sickn
   storage.warp_pulse_count = 0
   storage.raids_total = (storage.raids_total or 0) + 1
 
+  -- Remove island-only weather shield auras when leaving the sanctuary
+  island_env.sync_all(storage)
+
   -- Create missions
   missions.create_extraction_mission(dest_omt, storage)
 
@@ -1428,9 +1432,9 @@ end
 -- returns no Item handle.
 local function extract_preserved_tokens(storage, player, game_map, source, root,
                                        active_marker, secure_budget)
-  -- Discard dropped secure container aura copies; sync_aura will re-equip the
-  -- authoritative worn aura after resurrection/recovery without duplicating it.
-  if secure_container.is_aura_item(root) then
+  -- Discard dropped secure container & island weather shield aura copies;
+  -- sync_aura / sync_all re-equip authoritative worn auras on return home.
+  if secure_container.is_aura_item(root) or island_env.is_env_aura_item(root) then
     return true
   end
 
@@ -1449,7 +1453,6 @@ local function extract_preserved_tokens(storage, player, game_map, source, root,
       secure_container.set_protected(root, false)
     end
   end
-
   local marker = next_death_transfer_marker(storage)
   root:set_var_str(DEATH_TRANSFER_VAR, marker)
   player:add_item(root)
