@@ -3592,5 +3592,1189 @@
     "flags": [
       "BLIND_EASY"
     ]
+  },
+  {
+    "result": "skyisland_upgradekey_stability4",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          12
+        ]
+      ],
+      [
+        [
+          "mutagen",
+          2
+        ],
+        [
+          "purifier",
+          2
+        ]
+      ],
+      [
+        [
+          "1st_aid",
+          2
+        ],
+        [
+          "bandages",
+          20
+        ]
+      ],
+      [
+        [
+          "power_supply",
+          2
+        ],
+        [
+          "amplifier",
+          8
+        ]
+      ],
+      [
+        [
+          "chem_ethanol",
+          20
+        ],
+        [
+          "chem_methanol",
+          20
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_stability5",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          16
+        ]
+      ],
+      [
+        [
+          "alloy_sheet",
+          1
+        ],
+        [
+          "steel_plate",
+          2
+        ]
+      ],
+      [
+        [
+          "plut_cell",
+          1
+        ]
+      ],
+      [
+        [
+          "purifier",
+          2
+        ],
+        [
+          "iv_purifier",
+          1
+        ]
+      ],
+      [
+        [
+          "processor",
+          2
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_stability6",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          20
+        ]
+      ],
+      [
+        [
+          "alloy_sheet",
+          2
+        ]
+      ],
+      [
+        [
+          "plut_cell",
+          2
+        ]
+      ],
+      [
+        [
+          "iv_mutagen",
+          1
+        ],
+        [
+          "mutagen",
+          4
+        ]
+      ],
+      [
+        [
+          "ai_module",
+          1
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_stability7",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          25
+        ]
+      ],
+      [
+        [
+          "alloy_sheet",
+          3
+        ]
+      ],
+      [
+        [
+          "plut_cell",
+          3
+        ]
+      ],
+      [
+        [
+          "ai_module",
+          1
+        ]
+      ],
+      [
+        [
+          "iv_purifier",
+          1
+        ],
+        [
+          "panacea",
+          1
+        ],
+        [
+          "royal_jelly",
+          4
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_scouting3",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          5
+        ]
+      ],
+      [
+        [
+          "roadmap",
+          2
+        ],
+        [
+          "survivormap",
+          1
+        ],
+        [
+          "touristmap",
+          2
+        ]
+      ],
+      [
+        [
+          "wristwatch",
+          1
+        ],
+        [
+          "sf_watch",
+          1
+        ]
+      ],
+      [
+        [
+          "radio",
+          1
+        ],
+        [
+          "two_way_radio",
+          1
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_scouting4",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          7
+        ]
+      ],
+      [
+        [
+          "binoculars",
+          1
+        ],
+        [
+          "rifle_scope",
+          1
+        ]
+      ],
+      [
+        [
+          "cell_phone",
+          2
+        ],
+        [
+          "smart_phone",
+          1
+        ]
+      ],
+      [
+        [
+          "e_scrap",
+          10
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_scouting5",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          10
+        ]
+      ],
+      [
+        [
+          "camera_pro",
+          1
+        ],
+        [
+          "camera",
+          2
+        ]
+      ],
+      [
+        [
+          "laptop",
+          1
+        ],
+        [
+          "smart_phone",
+          1
+        ],
+        [
+          "eink_tablet_pc",
+          1
+        ]
+      ],
+      [
+        [
+          "antenna",
+          4
+        ],
+        [
+          "wire",
+          10
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_scouting6",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          12
+        ]
+      ],
+      [
+        [
+          "militarymap",
+          1
+        ],
+        [
+          "survivormap",
+          2
+        ]
+      ],
+      [
+        [
+          "processor",
+          2
+        ]
+      ],
+      [
+        [
+          "power_supply",
+          2
+        ]
+      ],
+      [
+        [
+          "cable",
+          20
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_scouting7",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          16
+        ]
+      ],
+      [
+        [
+          "electrohack",
+          1
+        ],
+        [
+          "geiger_off",
+          1
+        ]
+      ],
+      [
+        [
+          "processor",
+          4
+        ]
+      ],
+      [
+        [
+          "plut_cell",
+          1
+        ]
+      ],
+      [
+        [
+          "alloy_sheet",
+          1
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_scouting8",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          20
+        ]
+      ],
+      [
+        [
+          "ai_module",
+          1
+        ]
+      ],
+      [
+        [
+          "plut_cell",
+          2
+        ]
+      ],
+      [
+        [
+          "alloy_sheet",
+          2
+        ]
+      ],
+      [
+        [
+          "goggles_nv",
+          1
+        ],
+        [
+          "survivor_scope",
+          2
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_exits2",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          4
+        ]
+      ],
+      [
+        [
+          "blindfold",
+          1
+        ],
+        [
+          "bandana",
+          2
+        ]
+      ],
+      [
+        [
+          "wristwatch",
+          1
+        ],
+        [
+          "sf_watch",
+          1
+        ]
+      ],
+      [
+        [
+          "sneakers",
+          1
+        ],
+        [
+          "boots_combat",
+          1
+        ],
+        [
+          "boots_hiking",
+          1
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_exits3",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          8
+        ]
+      ],
+      [
+        [
+          "halligan",
+          1
+        ],
+        [
+          "boltcutters",
+          1
+        ],
+        [
+          "crowbar",
+          2
+        ]
+      ],
+      [
+        [
+          "grapnel",
+          1
+        ],
+        [
+          "rope_30",
+          1
+        ]
+      ],
+      [
+        [
+          "e_scrap",
+          8
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_exits4",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          15
+        ]
+      ],
+      [
+        [
+          "id_military",
+          1
+        ],
+        [
+          "id_science",
+          1
+        ]
+      ],
+      [
+        [
+          "processor",
+          2
+        ]
+      ],
+      [
+        [
+          "plut_cell",
+          1
+        ]
+      ],
+      [
+        [
+          "alloy_sheet",
+          1
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_landing1",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          2
+        ]
+      ],
+      [
+        [
+          "feather",
+          20
+        ],
+        [
+          "down_feather",
+          20
+        ]
+      ],
+      [
+        [
+          "rag",
+          10
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_landing2",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          4
+        ]
+      ],
+      [
+        [
+          "pillow",
+          2
+        ],
+        [
+          "blanket",
+          2
+        ]
+      ],
+      [
+        [
+          "string_36",
+          2
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_landing3",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          6
+        ]
+      ],
+      [
+        [
+          "cloak",
+          1
+        ],
+        [
+          "trenchcoat",
+          1
+        ],
+        [
+          "poncho",
+          2
+        ]
+      ],
+      [
+        [
+          "smokebomb",
+          2
+        ],
+        [
+          "matches",
+          20
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_landing4",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          8
+        ]
+      ],
+      [
+        [
+          "kevlar_plate",
+          2
+        ],
+        [
+          "nomex",
+          6
+        ]
+      ],
+      [
+        [
+          "e_scrap",
+          8
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_landing5",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          10
+        ]
+      ],
+      [
+        [
+          "kevlar",
+          6
+        ],
+        [
+          "leather",
+          12
+        ]
+      ],
+      [
+        [
+          "power_supply",
+          1
+        ]
+      ],
+      [
+        [
+          "amplifier",
+          4
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_landing6",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          13
+        ]
+      ],
+      [
+        [
+          "processor",
+          2
+        ]
+      ],
+      [
+        [
+          "alloy_sheet",
+          1
+        ]
+      ],
+      [
+        [
+          "flashbang",
+          2
+        ],
+        [
+          "grenade_emp",
+          1
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_landing7",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          16
+        ]
+      ],
+      [
+        [
+          "plut_cell",
+          1
+        ]
+      ],
+      [
+        [
+          "alloy_sheet",
+          1
+        ]
+      ],
+      [
+        [
+          "processor",
+          3
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_landing8",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          22
+        ]
+      ],
+      [
+        [
+          "plut_cell",
+          2
+        ]
+      ],
+      [
+        [
+          "alloy_sheet",
+          2
+        ]
+      ],
+      [
+        [
+          "ai_module",
+          1
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   }
 ]

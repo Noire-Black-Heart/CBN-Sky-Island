@@ -40,6 +40,34 @@ game.iuse_functions["SKYISLAND_UPGRADE_STABILITY3"] = {
   use = function(params) return mod.use_upgrade_stability3(params.user, params.item, params.pos) end
 }
 
+for _, spec in ipairs({
+  { action = "SKYISLAND_UPGRADE_STABILITY4", key = "stability4" },
+  { action = "SKYISLAND_UPGRADE_STABILITY5", key = "stability5" },
+  { action = "SKYISLAND_UPGRADE_STABILITY6", key = "stability6" },
+  { action = "SKYISLAND_UPGRADE_STABILITY7", key = "stability7" },
+  { action = "SKYISLAND_UPGRADE_SCOUTING3", key = "scouting3" },
+  { action = "SKYISLAND_UPGRADE_SCOUTING4", key = "scouting4" },
+  { action = "SKYISLAND_UPGRADE_SCOUTING5", key = "scouting5" },
+  { action = "SKYISLAND_UPGRADE_SCOUTING6", key = "scouting6" },
+  { action = "SKYISLAND_UPGRADE_SCOUTING7", key = "scouting7" },
+  { action = "SKYISLAND_UPGRADE_SCOUTING8", key = "scouting8" },
+  { action = "SKYISLAND_UPGRADE_EXITS2", key = "exits2" },
+  { action = "SKYISLAND_UPGRADE_EXITS3", key = "exits3" },
+  { action = "SKYISLAND_UPGRADE_EXITS4", key = "exits4" },
+  { action = "SKYISLAND_UPGRADE_LANDING1", key = "landing1" },
+  { action = "SKYISLAND_UPGRADE_LANDING2", key = "landing2" },
+  { action = "SKYISLAND_UPGRADE_LANDING3", key = "landing3" },
+  { action = "SKYISLAND_UPGRADE_LANDING4", key = "landing4" },
+  { action = "SKYISLAND_UPGRADE_LANDING5", key = "landing5" },
+  { action = "SKYISLAND_UPGRADE_LANDING6", key = "landing6" },
+  { action = "SKYISLAND_UPGRADE_LANDING7", key = "landing7" },
+  { action = "SKYISLAND_UPGRADE_LANDING8", key = "landing8" },
+}) do
+  game.iuse_functions[spec.action] = {
+    use = function(params) return mod.use_upgrade_by_key(params.user, params.item, params.pos, spec.key) end
+  }
+end
+
 game.iuse_functions["SKYISLAND_UPGRADE_SCOUTING1"] = {
   use = function(params) return mod.use_upgrade_scouting1(params.user, params.item, params.pos) end
 }

@@ -55,6 +55,10 @@ mod.use_heart_menu = function(who, item, pos)
 end
 
 -- Upgrade item activations
+mod.use_upgrade_by_key = function(who, item, pos, upgrade_key)
+  return upgrades.use_by_key(who, item, pos, storage, upgrade_key)
+end
+
 mod.use_upgrade_stability1 = function(who, item, pos)
   return upgrades.use_stability1(who, item, pos, storage)
 end

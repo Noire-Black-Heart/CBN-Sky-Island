@@ -788,20 +788,45 @@ teleport_to_omt = function(omt, offset_tiles, spawn_filter)
   gapi.add_msg(locale.gettext("You feel reality shift around you..."))
 end
 
+local LANDING_CLOAK_SECONDS = {
+  [0] = 60,
+  [1] = 70,
+  [2] = 80,
+  [3] = 90,
+  [4] = 100,
+  [5] = 110,
+  [6] = 120,
+  [7] = 150,
+  [8] = 180,
+}
+
+local SCOUTING_RADII = {
+  [0] = 0,
+  [1] = 1,
+  [2] = 2,
+  [3] = 3,
+  [4] = 4,
+  [5] = 5,
+  [6] = 7,
+  [7] = 9,
+  [8] = 12,
+}
+
 -- Helper: Apply warpcloak landing protection effects
--- Base effect: 60 seconds of invisibility + feather fall
+-- Base effect: 60 seconds of invisibility + feather fall (scaled up to 180s by Landing 1-8)
 -- Conditional bonuses based on upgrades
 local function apply_landing_protection(storage)
   local player = gapi.get_avatar()
   if not player then return end
 
-  -- Base warpcloak duration: 60 seconds
-  local cloak_duration = TimeDuration.from_seconds(60)
+  local landing_level = math.max(0, math.min(8, storage.landing_unlocked or 0))
+  local cloak_seconds = LANDING_CLOAK_SECONDS[landing_level] or 60
+  local cloak_duration = TimeDuration.from_seconds(cloak_seconds)
 
   -- Apply base warpcloak (invisibility + feather fall)
   local warpcloak_id = EffectTypeId.new("skyisland_warpcloak")
   player:add_effect(warpcloak_id, cloak_duration)
-  util.debug_log("Applied warpcloak landing protection (60s)")
+  util.debug_log(string.format("Applied warpcloak landing protection (%ds, landing level %d)", cloak_seconds, landing_level))
 
   -- Check for landing upgrades and apply bonus effects
 
@@ -1130,10 +1155,11 @@ function teleport.use_warp_obelisk(who, item, pos, storage, missions, warp_sickn
   -- Apply warpcloak landing protection (invisibility + feather fall + bonuses)
   apply_landing_protection(storage)
 
-  -- Reveal overmap if scouting is unlocked
-  local scouting_level = storage.scouting_unlocked or 0
-  if scouting_level > 0 then
-    local reveal_radius = scouting_level == 1 and 1 or 2  -- 3x3 or 5x5
+  -- Reveal overmap based on scouting (1-8) and landing (1-8) upgrades
+  local scouting_level = math.max(0, math.min(8, storage.scouting_unlocked or 0))
+  local landing_level = math.max(0, math.min(8, storage.landing_unlocked or 0))
+  local reveal_radius = (SCOUTING_RADII[scouting_level] or 0) + math.floor(landing_level / 2)
+  if reveal_radius > 0 then
     for dx = -reveal_radius, reveal_radius do
       for dy = -reveal_radius, reveal_radius do
         local reveal_pos = TripointAbsOmt.new(dest_omt.x + dx, dest_omt.y + dy, dest_omt.z)

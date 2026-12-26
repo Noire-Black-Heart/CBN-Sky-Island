@@ -1835,5 +1835,467 @@
     "flags": [
       "DESTROY_ON_DECHARGE"
     ]
+  },
+  {
+    "id": "skyisland_upgradekey_stability4",
+    "type": "TOOL",
+    "category": "spare_parts",
+    "name": {
+      "str": "Phase Stabilizer"
+    },
+    "description": "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Stability IV: +4 total bonus grace pulses (12 total).",
+    "volume": "250 ml",
+    "weight": "150 g",
+    "material": [
+      "stone"
+    ],
+    "symbol": "V",
+    "color": "magenta",
+    "initial_charges": 1,
+    "charges_per_use": 1,
+    "use_action": "SKYISLAND_UPGRADE_STABILITY4",
+    "flags": [
+      "DESTROY_ON_DECHARGE"
+    ]
+  },
+  {
+    "id": "skyisland_upgradekey_stability5",
+    "type": "TOOL",
+    "category": "spare_parts",
+    "name": {
+      "str": "Reality Anchor"
+    },
+    "description": "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Stability V: +5 total bonus grace pulses (13 total).",
+    "volume": "250 ml",
+    "weight": "150 g",
+    "material": [
+      "stone"
+    ],
+    "symbol": "V",
+    "color": "light_red",
+    "initial_charges": 1,
+    "charges_per_use": 1,
+    "use_action": "SKYISLAND_UPGRADE_STABILITY5",
+    "flags": [
+      "DESTROY_ON_DECHARGE"
+    ]
+  },
+  {
+    "id": "skyisland_upgradekey_stability6",
+    "type": "TOOL",
+    "category": "spare_parts",
+    "name": {
+      "str": "Warp Neutralizer Core"
+    },
+    "description": "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Stability VI: +6 total bonus grace pulses (14 total).",
+    "volume": "250 ml",
+    "weight": "150 g",
+    "material": [
+      "stone"
+    ],
+    "symbol": "V",
+    "color": "red",
+    "initial_charges": 1,
+    "charges_per_use": 1,
+    "use_action": "SKYISLAND_UPGRADE_STABILITY6",
+    "flags": [
+      "DESTROY_ON_DECHARGE"
+    ]
+  },
+  {
+    "id": "skyisland_upgradekey_stability7",
+    "type": "TOOL",
+    "category": "spare_parts",
+    "name": {
+      "str": "Absolute Equilibrium Crystal"
+    },
+    "description": "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Stability VII: +7 total bonus grace pulses (15 total).",
+    "volume": "250 ml",
+    "weight": "150 g",
+    "material": [
+      "stone"
+    ],
+    "symbol": "V",
+    "color": "white",
+    "initial_charges": 1,
+    "charges_per_use": 1,
+    "use_action": "SKYISLAND_UPGRADE_STABILITY7",
+    "flags": [
+      "DESTROY_ON_DECHARGE"
+    ]
+  },
+  {
+    "id": "skyisland_upgradekey_scouting3",
+    "type": "TOOL",
+    "category": "spare_parts",
+    "name": {
+      "str": "Surveyor's Compass"
+    },
+    "description": "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Scouting III: Reveals a 7x7 area around your landing zone and widens mission scouting.",
+    "volume": "250 ml",
+    "weight": "150 g",
+    "material": [
+      "stone"
+    ],
+    "symbol": "V",
+    "color": "light_blue",
+    "initial_charges": 1,
+    "charges_per_use": 1,
+    "use_action": "SKYISLAND_UPGRADE_SCOUTING3",
+    "flags": [
+      "DESTROY_ON_DECHARGE"
+    ]
+  },
+  {
+    "id": "skyisland_upgradekey_scouting4",
+    "type": "TOOL",
+    "category": "spare_parts",
+    "name": {
+      "str": "Cartographer's Astrolabe"
+    },
+    "description": "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Scouting IV: Reveals a 9x9 area around your landing zone and widens mission scouting.",
+    "volume": "250 ml",
+    "weight": "150 g",
+    "material": [
+      "stone"
+    ],
+    "symbol": "V",
+    "color": "cyan",
+    "initial_charges": 1,
+    "charges_per_use": 1,
+    "use_action": "SKYISLAND_UPGRADE_SCOUTING4",
+    "flags": [
+      "DESTROY_ON_DECHARGE"
+    ]
+  },
+  {
+    "id": "skyisland_upgradekey_scouting5",
+    "type": "TOOL",
+    "category": "spare_parts",
+    "name": {
+      "str": "Reconnaissance Relay"
+    },
+    "description": "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Scouting V: Reveals an 11x11 area around your landing zone and widens mission scouting.",
+    "volume": "250 ml",
+    "weight": "150 g",
+    "material": [
+      "stone"
+    ],
+    "symbol": "V",
+    "color": "cyan",
+    "initial_charges": 1,
+    "charges_per_use": 1,
+    "use_action": "SKYISLAND_UPGRADE_SCOUTING5",
+    "flags": [
+      "DESTROY_ON_DECHARGE"
+    ]
+  },
+  {
+    "id": "skyisland_upgradekey_scouting6",
+    "type": "TOOL",
+    "category": "spare_parts",
+    "name": {
+      "str": "Tactical Satellite Uplink"
+    },
+    "description": "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Scouting VI: Reveals a 15x15 area around your landing zone and widens mission scouting.",
+    "volume": "250 ml",
+    "weight": "150 g",
+    "material": [
+      "stone"
+    ],
+    "symbol": "V",
+    "color": "blue",
+    "initial_charges": 1,
+    "charges_per_use": 1,
+    "use_action": "SKYISLAND_UPGRADE_SCOUTING6",
+    "flags": [
+      "DESTROY_ON_DECHARGE"
+    ]
+  },
+  {
+    "id": "skyisland_upgradekey_scouting7",
+    "type": "TOOL",
+    "category": "spare_parts",
+    "name": {
+      "str": "Horizon Seeker Array"
+    },
+    "description": "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Scouting VII: Reveals a 19x19 area around your landing zone and widens mission scouting.",
+    "volume": "250 ml",
+    "weight": "150 g",
+    "material": [
+      "stone"
+    ],
+    "symbol": "V",
+    "color": "light_cyan",
+    "initial_charges": 1,
+    "charges_per_use": 1,
+    "use_action": "SKYISLAND_UPGRADE_SCOUTING7",
+    "flags": [
+      "DESTROY_ON_DECHARGE"
+    ]
+  },
+  {
+    "id": "skyisland_upgradekey_scouting8",
+    "type": "TOOL",
+    "category": "spare_parts",
+    "name": {
+      "str": "Omniscient Orrery"
+    },
+    "description": "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Scouting VIII: Reveals a massive 25x25 area around your landing zone and maximizes mission scouting.",
+    "volume": "250 ml",
+    "weight": "150 g",
+    "material": [
+      "stone"
+    ],
+    "symbol": "V",
+    "color": "white",
+    "initial_charges": 1,
+    "charges_per_use": 1,
+    "use_action": "SKYISLAND_UPGRADE_SCOUTING8",
+    "flags": [
+      "DESTROY_ON_DECHARGE"
+    ]
+  },
+  {
+    "id": "skyisland_upgradekey_exits2",
+    "type": "TOOL",
+    "category": "spare_parts",
+    "name": {
+      "str": "Blindfold of Egress"
+    },
+    "description": "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Three Exits: Three return obelisks will spawn per expedition.",
+    "volume": "250 ml",
+    "weight": "150 g",
+    "material": [
+      "stone"
+    ],
+    "symbol": "V",
+    "color": "green",
+    "initial_charges": 1,
+    "charges_per_use": 1,
+    "use_action": "SKYISLAND_UPGRADE_EXITS2",
+    "flags": [
+      "DESTROY_ON_DECHARGE"
+    ]
+  },
+  {
+    "id": "skyisland_upgradekey_exits3",
+    "type": "TOOL",
+    "category": "spare_parts",
+    "name": {
+      "str": "Crossroads Key"
+    },
+    "description": "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Four Exits: Four return obelisks will spawn per expedition.",
+    "volume": "250 ml",
+    "weight": "150 g",
+    "material": [
+      "stone"
+    ],
+    "symbol": "V",
+    "color": "light_green",
+    "initial_charges": 1,
+    "charges_per_use": 1,
+    "use_action": "SKYISLAND_UPGRADE_EXITS3",
+    "flags": [
+      "DESTROY_ON_DECHARGE"
+    ]
+  },
+  {
+    "id": "skyisland_upgradekey_exits4",
+    "type": "TOOL",
+    "category": "spare_parts",
+    "name": {
+      "str": "Labyrinth Master's Compass"
+    },
+    "description": "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Five Exits: Five return obelisks will spawn per expedition.",
+    "volume": "250 ml",
+    "weight": "150 g",
+    "material": [
+      "stone"
+    ],
+    "symbol": "V",
+    "color": "white",
+    "initial_charges": 1,
+    "charges_per_use": 1,
+    "use_action": "SKYISLAND_UPGRADE_EXITS4",
+    "flags": [
+      "DESTROY_ON_DECHARGE"
+    ]
+  },
+  {
+    "id": "skyisland_upgradekey_landing1",
+    "type": "TOOL",
+    "category": "spare_parts",
+    "name": {
+      "str": "Soft-Step Talisman"
+    },
+    "description": "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Landing I: Extends arrival warpcloak to 70 seconds.",
+    "volume": "250 ml",
+    "weight": "150 g",
+    "material": [
+      "stone"
+    ],
+    "symbol": "V",
+    "color": "light_cyan",
+    "initial_charges": 1,
+    "charges_per_use": 1,
+    "use_action": "SKYISLAND_UPGRADE_LANDING1",
+    "flags": [
+      "DESTROY_ON_DECHARGE"
+    ]
+  },
+  {
+    "id": "skyisland_upgradekey_landing2",
+    "type": "TOOL",
+    "category": "spare_parts",
+    "name": {
+      "str": "Phantom Cushion"
+    },
+    "description": "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Landing II: Extends arrival warpcloak to 80 seconds and slightly widens landing reveal.",
+    "volume": "250 ml",
+    "weight": "150 g",
+    "material": [
+      "stone"
+    ],
+    "symbol": "V",
+    "color": "light_cyan",
+    "initial_charges": 1,
+    "charges_per_use": 1,
+    "use_action": "SKYISLAND_UPGRADE_LANDING2",
+    "flags": [
+      "DESTROY_ON_DECHARGE"
+    ]
+  },
+  {
+    "id": "skyisland_upgradekey_landing3",
+    "type": "TOOL",
+    "category": "spare_parts",
+    "name": {
+      "str": "Veil of Quiet Arrival"
+    },
+    "description": "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Landing III: Extends arrival warpcloak to 90 seconds.",
+    "volume": "250 ml",
+    "weight": "150 g",
+    "material": [
+      "stone"
+    ],
+    "symbol": "V",
+    "color": "cyan",
+    "initial_charges": 1,
+    "charges_per_use": 1,
+    "use_action": "SKYISLAND_UPGRADE_LANDING3",
+    "flags": [
+      "DESTROY_ON_DECHARGE"
+    ]
+  },
+  {
+    "id": "skyisland_upgradekey_landing4",
+    "type": "TOOL",
+    "category": "spare_parts",
+    "name": {
+      "str": "Ghostwind Shroud"
+    },
+    "description": "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Landing IV: Extends arrival warpcloak to 100 seconds and widens landing reveal.",
+    "volume": "250 ml",
+    "weight": "150 g",
+    "material": [
+      "stone"
+    ],
+    "symbol": "V",
+    "color": "cyan",
+    "initial_charges": 1,
+    "charges_per_use": 1,
+    "use_action": "SKYISLAND_UPGRADE_LANDING4",
+    "flags": [
+      "DESTROY_ON_DECHARGE"
+    ]
+  },
+  {
+    "id": "skyisland_upgradekey_landing5",
+    "type": "TOOL",
+    "category": "spare_parts",
+    "name": {
+      "str": "Aether Glider Core"
+    },
+    "description": "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Landing V: Extends arrival warpcloak to 110 seconds.",
+    "volume": "250 ml",
+    "weight": "150 g",
+    "material": [
+      "stone"
+    ],
+    "symbol": "V",
+    "color": "light_blue",
+    "initial_charges": 1,
+    "charges_per_use": 1,
+    "use_action": "SKYISLAND_UPGRADE_LANDING5",
+    "flags": [
+      "DESTROY_ON_DECHARGE"
+    ]
+  },
+  {
+    "id": "skyisland_upgradekey_landing6",
+    "type": "TOOL",
+    "category": "spare_parts",
+    "name": {
+      "str": "Shadowdrop Mantle"
+    },
+    "description": "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Landing VI: Extends arrival warpcloak to 120 seconds and widens landing reveal.",
+    "volume": "250 ml",
+    "weight": "150 g",
+    "material": [
+      "stone"
+    ],
+    "symbol": "V",
+    "color": "blue",
+    "initial_charges": 1,
+    "charges_per_use": 1,
+    "use_action": "SKYISLAND_UPGRADE_LANDING6",
+    "flags": [
+      "DESTROY_ON_DECHARGE"
+    ]
+  },
+  {
+    "id": "skyisland_upgradekey_landing7",
+    "type": "TOOL",
+    "category": "spare_parts",
+    "name": {
+      "str": "Astral Descent Beacon"
+    },
+    "description": "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Landing VII: Extends arrival warpcloak to 150 seconds.",
+    "volume": "250 ml",
+    "weight": "150 g",
+    "material": [
+      "stone"
+    ],
+    "symbol": "V",
+    "color": "magenta",
+    "initial_charges": 1,
+    "charges_per_use": 1,
+    "use_action": "SKYISLAND_UPGRADE_LANDING7",
+    "flags": [
+      "DESTROY_ON_DECHARGE"
+    ]
+  },
+  {
+    "id": "skyisland_upgradekey_landing8",
+    "type": "TOOL",
+    "category": "spare_parts",
+    "name": {
+      "str": "Sovereign Warpcloak"
+    },
+    "description": "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Landing VIII: Extends arrival warpcloak to 180 seconds and maximizes landing reveal.",
+    "volume": "250 ml",
+    "weight": "150 g",
+    "material": [
+      "stone"
+    ],
+    "symbol": "V",
+    "color": "white",
+    "initial_charges": 1,
+    "charges_per_use": 1,
+    "use_action": "SKYISLAND_UPGRADE_LANDING8",
+    "flags": [
+      "DESTROY_ON_DECHARGE"
+    ]
   }
 ]
