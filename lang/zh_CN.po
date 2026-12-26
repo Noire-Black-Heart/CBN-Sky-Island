@@ -3601,3 +3601,716 @@ msgstr "一道以无重量光环形式绑定于你身上的扭曲锁相空间口
 #: items.json
 msgid "A warp-locked spatial pocket bound to you as a weightless aura, granting 2000 ml of extra carrying capacity. Activate it (or open it via the Action Menu) to secure up to 2000 ml of items so they survive death."
 msgstr "一道以无重量光环形式绑定于你身上的扭曲锁相空间口袋，提供 2000 ml 额外携带容积。激活它（或通过动作菜单打开）可保护至多 2000 ml 的物品在阵亡时不掉落。"
+
+#: recipe_categories.json
+msgid "ITEMS"
+msgstr "道具"
+
+#: mutations.json
+msgid "Warp Waterwalking"
+msgstr "扭曲踏水"
+
+#: mutations.json
+msgid "Warp energy lets you skim effortlessly across water. This is a temporary effect from landing protection."
+msgstr "扭曲能量让你能在水面上轻盈疾行。这是着陆保护提供的临时效果。"
+
+#: heart.lua
+msgid "+1 bonus grace pulse (9 total)"
+msgstr "+1 次额外安全脉冲（总计 9 次）"
+
+#: heart.lua
+msgid "+2 total bonus grace pulses (10 total)"
+msgstr "总计 +2 次额外安全脉冲（总计 10 次）"
+
+#: heart.lua
+msgid "+3 total bonus grace pulses (11 total)"
+msgstr "总计 +3 次额外安全脉冲（总计 11 次）"
+
+#: heart.lua
+msgid "Stability IV"
+msgstr "稳定性 IV"
+
+#: heart.lua
+msgid "+4 total bonus grace pulses (12 total)"
+msgstr "总计 +4 次额外安全脉冲（总计 12 次）"
+
+#: heart.lua items.json
+msgid "Phase Stabilizer"
+msgid_plural "Phase Stabilizers"
+msgstr[0] "相位稳定器"
+
+#: heart.lua
+msgid "Stability V"
+msgstr "稳定性 V"
+
+#: heart.lua
+msgid "+5 total bonus grace pulses (13 total)"
+msgstr "总计 +5 次额外安全脉冲（总计 13 次）"
+
+#: heart.lua items.json
+msgid "Reality Anchor"
+msgid_plural "Reality Anchors"
+msgstr[0] "现实锚定剂"
+
+#: heart.lua
+msgid "Stability VI"
+msgstr "稳定性 VI"
+
+#: heart.lua
+msgid "+6 total bonus grace pulses (14 total)"
+msgstr "总计 +6 次额外安全脉冲（总计 14 次）"
+
+#: heart.lua items.json
+msgid "Warp Neutralizer Core"
+msgid_plural "Warp Neutralizer Cores"
+msgstr[0] "扭曲中和核心"
+
+#: heart.lua
+msgid "Stability VII"
+msgstr "稳定性 VII"
+
+#: heart.lua
+msgid "+7 total bonus grace pulses (15 total, MAX)"
+msgstr "总计 +7 次额外安全脉冲（总计 15 次，已满级）"
+
+#: heart.lua items.json
+msgid "Absolute Equilibrium Crystal"
+msgid_plural "Absolute Equilibrium Crystals"
+msgstr[0] "绝对稳态结晶"
+
+#: heart.lua
+msgid "Reveal 5x5 area on landing"
+msgstr "着陆时揭示 5x5 区域"
+
+#: heart.lua
+msgid "Scouting III"
+msgstr "侦察 III"
+
+#: heart.lua
+msgid "Reveal 7x7 area on landing"
+msgstr "着陆时揭示 7x7 区域"
+
+#: heart.lua items.json
+msgid "Surveyor's Compass"
+msgid_plural "Surveyor's Compasses"
+msgstr[0] "勘测者罗盘"
+
+#: heart.lua
+msgid "Scouting IV"
+msgstr "侦察 IV"
+
+#: heart.lua
+msgid "Reveal 9x9 area on landing"
+msgstr "着陆时揭示 9x9 区域"
+
+#: heart.lua items.json
+msgid "Cartographer's Astrolabe"
+msgid_plural "Cartographer's Astrolabes"
+msgstr[0] "制图师星盘"
+
+#: heart.lua
+msgid "Scouting V"
+msgstr "侦察 V"
+
+#: heart.lua
+msgid "Reveal 11x11 area on landing"
+msgstr "着陆时揭示 11x11 区域"
+
+#: heart.lua items.json
+msgid "Reconnaissance Relay"
+msgid_plural "Reconnaissance Relays"
+msgstr[0] "侦察中继器"
+
+#: heart.lua
+msgid "Scouting VI"
+msgstr "侦察 VI"
+
+#: heart.lua
+msgid "Reveal 15x15 area on landing"
+msgstr "着陆时揭示 15x15 区域"
+
+#: heart.lua items.json
+msgid "Tactical Satellite Uplink"
+msgid_plural "Tactical Satellite Uplinks"
+msgstr[0] "战术卫星上行链"
+
+#: heart.lua
+msgid "Scouting VII"
+msgstr "侦察 VII"
+
+#: heart.lua
+msgid "Reveal 19x19 area on landing"
+msgstr "着陆时揭示 19x19 区域"
+
+#: heart.lua items.json
+msgid "Horizon Seeker Array"
+msgid_plural "Horizon Seeker Arrays"
+msgstr[0] "地平线探测阵列"
+
+#: heart.lua
+msgid "Scouting VIII"
+msgstr "侦察 VIII"
+
+#: heart.lua
+msgid "Reveal 25x25 area on landing (MAX)"
+msgstr "着陆时揭示 25x25 区域（已满级）"
+
+#: heart.lua items.json
+msgid "Omniscient Orrery"
+msgid_plural "Omniscient Orreries"
+msgstr[0] "全知天球仪"
+
+#: heart.lua
+msgid "Landing I"
+msgstr "着陆 I"
+
+#: heart.lua
+msgid "70s arrival warpcloak"
+msgstr "着陆扭曲披风持续 70 秒"
+
+#: heart.lua items.json
+msgid "Soft-Step Talisman"
+msgid_plural "Soft-Step Talismans"
+msgstr[0] "轻步护符"
+
+#: heart.lua
+msgid "Landing II"
+msgstr "着陆 II"
+
+#: heart.lua
+msgid "80s warpcloak + bonus reveal"
+msgstr "80 秒扭曲披风 + 额外着陆开图"
+
+#: heart.lua items.json
+msgid "Phantom Cushion"
+msgid_plural "Phantom Cushions"
+msgstr[0] "幽影软垫"
+
+#: heart.lua
+msgid "Landing III"
+msgstr "着陆 III"
+
+#: heart.lua
+msgid "90s arrival warpcloak"
+msgstr "着陆扭曲披风持续 90 秒"
+
+#: heart.lua items.json
+msgid "Veil of Quiet Arrival"
+msgid_plural "Veils of Quiet Arrival"
+msgstr[0] "静谧降临面纱"
+
+#: heart.lua
+msgid "Landing IV"
+msgstr "着陆 IV"
+
+#: heart.lua
+msgid "100s warpcloak + bonus reveal"
+msgstr "100 秒扭曲披风 + 额外着陆开图"
+
+#: heart.lua items.json
+msgid "Ghostwind Shroud"
+msgid_plural "Ghostwind Shrouds"
+msgstr[0] "幽风裹布"
+
+#: heart.lua
+msgid "Landing V"
+msgstr "着陆 V"
+
+#: heart.lua
+msgid "110s arrival warpcloak"
+msgstr "着陆扭曲披风持续 110 秒"
+
+#: heart.lua items.json
+msgid "Aether Glider Core"
+msgid_plural "Aether Glider Cores"
+msgstr[0] "以太滑翔核心"
+
+#: heart.lua
+msgid "Landing VI"
+msgstr "着陆 VI"
+
+#: heart.lua
+msgid "120s warpcloak + bonus reveal"
+msgstr "120 秒扭曲披风 + 额外着陆开图"
+
+#: heart.lua items.json
+msgid "Shadowdrop Mantle"
+msgid_plural "Shadowdrop Mantles"
+msgstr[0] "影降斗篷"
+
+#: heart.lua
+msgid "Landing VII"
+msgstr "着陆 VII"
+
+#: heart.lua
+msgid "150s arrival warpcloak"
+msgstr "着陆扭曲披风持续 150 秒"
+
+#: heart.lua items.json
+msgid "Astral Descent Beacon"
+msgid_plural "Astral Descent Beacons"
+msgstr[0] "星界降落信标"
+
+#: heart.lua
+msgid "Landing VIII"
+msgstr "着陆 VIII"
+
+#: heart.lua
+msgid "180s warpcloak + max reveal (MAX)"
+msgstr "180 秒扭曲披风 + 最大着陆开图（已满级）"
+
+#: heart.lua items.json
+msgid "Sovereign Warpcloak"
+msgid_plural "Sovereign Warpcloaks"
+msgstr[0] "统御扭曲披风"
+
+#: heart.lua
+msgid "Two Exits"
+msgstr "双撤离点"
+
+#: heart.lua
+msgid "Three Exits"
+msgstr "三撤离点"
+
+#: heart.lua
+msgid "3 return obelisks per expedition"
+msgstr "每次远征生成 3 座回归方尖碑"
+
+#: heart.lua items.json
+msgid "Blindfold of Egress"
+msgid_plural "Blindfolds of Egress"
+msgstr[0] "脱身眼罩"
+
+#: heart.lua
+msgid "Four Exits"
+msgstr "四撤离点"
+
+#: heart.lua
+msgid "4 return obelisks per expedition"
+msgstr "每次远征生成 4 座回归方尖碑"
+
+#: heart.lua items.json
+msgid "Crossroads Key"
+msgid_plural "Crossroads Keys"
+msgstr[0] "岔路之钥"
+
+#: heart.lua
+msgid "Five Exits"
+msgstr "五撤离点"
+
+#: heart.lua
+msgid "5 return obelisks per expedition (MAX)"
+msgstr "每次远征生成 5 座回归方尖碑（已满级）"
+
+#: heart.lua items.json
+msgid "Labyrinth Master's Compass"
+msgid_plural "Labyrinth Master's Compasses"
+msgstr[0] "迷宫主宰罗盘"
+
+#: heart.lua
+msgid "Scouting: MAX (25x25 reveal)"
+msgstr "侦察：已满级（揭示 25x25 区域）"
+
+#: heart.lua
+msgid "Landing: Level %d - Next: %s (craft %s)"
+msgstr "着陆：等级 %d - 下一阶：%s（需制作 %s）"
+
+#: heart.lua
+msgid "Landing: MAX (180s warpcloak)"
+msgstr "着陆：已满级（180 秒扭曲披风）"
+
+#: heart.lua
+msgid "Exits: 1 per expedition - Next: %s (craft %s)"
+msgstr "撤离点：每次远征 1 个 - 下一阶：%s（需制作 %s）"
+
+#: heart.lua
+msgid "Exits: %d per expedition - Next: %s (craft %s)"
+msgstr "撤离点：每次远征 %d 个 - 下一阶：%s（需制作 %s）"
+
+#: heart.lua
+msgid "Exits: MAX (5 per expedition)"
+msgstr "撤离点：已满级（每次远征 5 个）"
+
+#: heart.lua
+msgid "Flight"
+msgstr "飞行"
+
+#: heart.lua
+msgid "Water Walking"
+msgstr "水上行走"
+
+#: heart.lua
+msgid "Wall Phasing"
+msgstr "穿墙相位"
+
+#: heart.lua
+msgid "None"
+msgstr "无"
+
+#: heart.lua
+msgid "Landing Abilities: %s"
+msgstr "着陆特技：%s"
+
+#: heart.lua
+msgid "Stability is at maximum level (+7 bonus grace pulses, 15 total)."
+msgstr "稳定性已达最高等级（+7 次额外安全脉冲，总计 15 次）。"
+
+#: heart.lua
+msgid "Scouting is at maximum level (25x25 area revealed on landing)."
+msgstr "侦察已达最高等级（着陆时揭示 25x25 区域）。"
+
+#: heart.lua
+msgid "Landing is at maximum level (180s arrival warpcloak)."
+msgstr "着陆升级已达最高等级（着陆扭曲披风持续 180 秒）。"
+
+#: heart.lua
+msgid "Exits is at maximum level (5 return obelisks per expedition)."
+msgstr "撤离点已达最高等级（每次远征 5 座回归方尖碑）。"
+
+#: heart.lua
+msgid ""
+"Landing Abilities (active during arrival warpcloak):\n"
+"- Flight: %s (craft Inverted Gravity Bubble)\n"
+"- Water Walking: %s (craft Waterstrider Sigil)\n"
+"- Wall Phasing: %s (craft Phasewalk Prism)"
+msgstr ""
+"着陆特技（着陆扭曲披风期间生效）：\n"
+"- 飞行：%s（需制作反重力泡）\n"
+"- 水上行走：%s（需制作踏浪印记）\n"
+"- 穿墙相位：%s（需制作虚相棱镜）"
+
+#: heart.lua
+msgid "Unlocked"
+msgstr "已解锁"
+
+#: heart.lua
+msgid "Locked"
+msgstr "未解锁"
+
+#: landing_abilities.lua
+msgid "Warp energy buoys your steps over water!"
+msgstr "扭曲能量托举着你的脚步，令你能踏水而行！"
+
+#: landing_abilities.lua
+msgid "The warp buoyancy beneath your feet fades."
+msgstr "你脚下的扭曲浮力消散了。"
+
+#: landing_abilities.lua
+msgid "Your form shimmers out of phase — you can walk straight through walls while cloaked!"
+msgstr "你的身形泛起相位微光——隐身期间可直接穿墙而过！"
+
+#: landing_abilities.lua
+msgid "You phase straight through the obstacle!"
+msgstr "你径直穿透了障碍物！"
+
+#: upgrades.lua
+msgid "Your resistance to the chaos of the warpstream increases further. You can now endure 12 warp pulses before sickness begins."
+msgstr "你对扭曲流混沌的抗性进一步增强。现在可在扭曲病发作前承受 12 次脉冲。"
+
+#: upgrades.lua
+msgid "Your reality anchor deepens. You can now endure 13 warp pulses before sickness begins."
+msgstr "你的现实锚定更加稳固。现在可在扭曲病发作前承受 13 次脉冲。"
+
+#: upgrades.lua
+msgid "The warpstream flows harmlessly around you. You can now endure 14 warp pulses before sickness begins."
+msgstr "扭曲流在你周身无害地流淌。现在可在扭曲病发作前承受 14 次脉冲。"
+
+#: upgrades.lua
+msgid "You have achieved maximum warp stability! You can now endure 15 warp pulses before sickness begins."
+msgstr "你已达到扭曲稳定性的巅峰！现在可在扭曲病发作前承受 15 次脉冲。"
+
+#: upgrades.lua
+msgid "Scouting III unlocked. A 7x7 area around your landing zone and wider surroundings around mission targets will be revealed."
+msgstr "已解锁侦察 III。着陆时将揭示周围 7x7 区域，并扩大任务目标周边视野。"
+
+#: upgrades.lua
+msgid "Scouting IV unlocked. A 9x9 area around your landing zone and wider surroundings around mission targets will be revealed."
+msgstr "已解锁侦察 IV。着陆时将揭示周围 9x9 区域，并扩大任务目标周边视野。"
+
+#: upgrades.lua
+msgid "Scouting V unlocked. An 11x11 area around your landing zone and wider surroundings around mission targets will be revealed."
+msgstr "已解锁侦察 V。着陆时将揭示周围 11x11 区域，并扩大任务目标周边视野。"
+
+#: upgrades.lua
+msgid "Scouting VI unlocked. A 15x15 area around your landing zone and wide surroundings around mission targets will be revealed."
+msgstr "已解锁侦察 VI。着陆时将揭示周围 15x15 区域，并大幅扩大任务目标周边视野。"
+
+#: upgrades.lua
+msgid "Scouting VII unlocked. A 19x19 area around your landing zone and vast surroundings around mission targets will be revealed."
+msgstr "已解锁侦察 VII。着陆时将揭示周围 19x19 区域，并揭示任务目标大片周边地形。"
+
+#: upgrades.lua
+msgid "Scouting VIII unlocked! A massive 25x25 area around your landing zone and extensive target terrain will be revealed."
+msgstr "已解锁侦察 VIII！着陆时将揭示庞大的 25x25 区域及极广的任务目标周边地形。"
+
+#: upgrades.lua
+msgid "Three return obelisks will now spawn per expedition, expanding your escape network."
+msgstr "此后每次远征将生成三座回归方尖碑，大幅扩展你的撤离网络。"
+
+#: upgrades.lua
+msgid "Four return obelisks will now spawn per expedition, giving you broad coverage across the raid zone."
+msgstr "此后每次远征将生成四座回归方尖碑，广泛覆盖整个远征区域。"
+
+#: upgrades.lua
+msgid "Maximum exit variety unlocked! Five return obelisks will now spawn on every expedition."
+msgstr "已解锁最高级撤离点数量！每次远征都将生成五座回归方尖碑。"
+
+#: upgrades.lua
+msgid "Landing I unlocked. Arrival warpcloak duration increased to 70 seconds."
+msgstr "已解锁着陆 I。着陆扭曲披风时长提升至 70 秒。"
+
+#: upgrades.lua
+msgid "Landing II unlocked. Arrival warpcloak duration increased to 80 seconds, with bonus landing area reveal."
+msgstr "已解锁着陆 II。着陆扭曲披风时长提升至 80 秒，并附带额外着陆点开图。"
+
+#: upgrades.lua
+msgid "Landing III unlocked. Arrival warpcloak duration increased to 90 seconds."
+msgstr "已解锁着陆 III。着陆扭曲披风时长提升至 90 秒。"
+
+#: upgrades.lua
+msgid "Landing IV unlocked. Arrival warpcloak duration increased to 100 seconds, with bonus landing area reveal."
+msgstr "已解锁着陆 IV。着陆扭曲披风时长提升至 100 秒，并附带额外着陆点开图。"
+
+#: upgrades.lua
+msgid "Landing V unlocked. Arrival warpcloak duration increased to 110 seconds."
+msgstr "已解锁着陆 V。着陆扭曲披风时长提升至 110 秒。"
+
+#: upgrades.lua
+msgid "Landing VI unlocked. Arrival warpcloak duration increased to 120 seconds, with bonus landing area reveal."
+msgstr "已解锁着陆 VI。着陆扭曲披风时长提升至 120 秒，并附带额外着陆点开图。"
+
+#: upgrades.lua
+msgid "Landing VII unlocked. Arrival warpcloak duration increased to 150 seconds."
+msgstr "已解锁着陆 VII。着陆扭曲披风时长提升至 150 秒。"
+
+#: upgrades.lua
+msgid "Landing VIII unlocked! Arrival warpcloak duration reaches its maximum of 180 seconds, with maximum landing reveal."
+msgstr "已解锁着陆 VIII！着陆扭曲披风达到最高时长 180 秒，并获得最大着陆点开图加成。"
+
+#: upgrades.lua
+msgid "Landing Flight unlocked. While under the warpcloak effect on landing, you gain the power of flight."
+msgstr "已解锁着陆飞行。着陆时处于扭曲披风效果期间，你将获得飞行能力。"
+
+#: upgrades.lua
+msgid "Landing Water Walking unlocked. While under the warpcloak effect on landing, you can stride effortlessly over water."
+msgstr "已解锁着陆水上行走。着陆时处于扭曲披风效果期间，你可以如履平地般踏水而行。"
+
+#: upgrades.lua
+msgid "Landing Wall Phasing unlocked. While under the warpcloak effect on landing, walking into walls or locked doors phases you cleanly to the other side."
+msgstr "已解锁着陆穿墙相位。着陆时处于扭曲披风效果期间，径直走向墙壁或锁住的门即可穿行到另一侧。"
+
+#: items.json
+msgid "A looped pair of shimmering blue-black straps worn over the shoulders as an aura-bound harness. Grants 15 L of extra hauling capacity with minimal encumbrance, ideal for squeezing bulky loot back through the exit when your bags are already full."
+msgstr "一对闪烁着蓝黑微光的环形光环背带，套在肩上几乎无感。以极低累赘提供 15 L 额外搬运容积，非常适合在背包已满时多带走一批大件战利品。"
+
+#: items.json
+msgid "warped hauler's harness Mk II"
+msgid_plural "warped hauler's harnesses Mk II"
+msgstr[0] "扭曲搬运背带 Mk II"
+
+#: items.json
+msgid "An upgraded warp-woven hauler's harness reinforced with spatial anchors. Grants 30 L of extra carrying capacity with virtually no encumbrance, making heavy salvage runs effortless."
+msgstr "经过空间锚定强化的升级版扭曲织造搬运背带。以近乎为零的累赘提供 30 L 额外携带容积，让满载而归轻而易举。"
+
+#: items.json
+msgid "warped hauler's harness Mk III"
+msgid_plural "warped hauler's harnesses Mk III"
+msgstr[0] "扭曲搬运背带 Mk III"
+
+#: items.json
+msgid "The pinnacle of warp hauling gear. Shimmering extradimensional straps fold space around your shoulders, granting an astonishing 50 L of carrying capacity at zero encumbrance."
+msgstr "扭曲搬运装备的巅峰杰作。闪烁的异次元背带在你肩周折叠空间，以零累赘提供惊人的 50 L 携带容积。"
+
+#: items.json
+msgid "Waterstrider Sigil"
+msgid_plural "Waterstrider Sigils"
+msgstr[0] "踏浪印记"
+
+#: items.json
+msgid "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Landing Water Walking: While under the warpcloak effect on landing, you can stride effortlessly across water."
+msgstr "这件奇异的形而上神器将为空岛赋能并解锁一项永久升级。在岛屿之心附近激活以解锁着陆水上行走：着陆扭曲披风期间可如履平地般踏水而行。"
+
+#: items.json
+msgid "Phasewalk Prism"
+msgid_plural "Phasewalk Prisms"
+msgstr[0] "虚相棱镜"
+
+#: items.json
+msgid "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Landing Wall Phasing: While under the warpcloak effect on landing, walking into walls or locked doors phases you cleanly to the other side."
+msgstr "这件奇异的形而上神器将为空岛赋能并解锁一项永久升级。在岛屿之心附近激活以解锁着陆穿墙相位：着陆扭曲披风期间走向墙壁或锁门即可直接穿到另一侧。"
+
+#: items.json
+msgid "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Stability IV: +4 total bonus grace pulses (12 total)."
+msgstr "这件奇异的形而上神器将为空岛赋能并解锁一项永久升级。在岛屿之心附近激活以解锁稳定性 IV：总计 +4 次额外安全脉冲（总计 12 次）。"
+
+#: items.json
+msgid "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Stability V: +5 total bonus grace pulses (13 total)."
+msgstr "这件奇异的形而上神器将为空岛赋能并解锁一项永久升级。在岛屿之心附近激活以解锁稳定性 V：总计 +5 次额外安全脉冲（总计 13 次）。"
+
+#: items.json
+msgid "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Stability VI: +6 total bonus grace pulses (14 total)."
+msgstr "这件奇异的形而上神器将为空岛赋能并解锁一项永久升级。在岛屿之心附近激活以解锁稳定性 VI：总计 +6 次额外安全脉冲（总计 14 次）。"
+
+#: items.json
+msgid "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Stability VII: +7 total bonus grace pulses (15 total)."
+msgstr "这件奇异的形而上神器将为空岛赋能并解锁一项永久升级。在岛屿之心附近激活以解锁稳定性 VII：总计 +7 次额外安全脉冲（总计 15 次）。"
+
+#: items.json
+msgid "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Scouting III: Reveals a 7x7 area around your landing zone and widens mission scouting."
+msgstr "这件奇异的形而上神器将为空岛赋能并解锁一项永久升级。在岛屿之心附近激活以解锁侦察 III：着陆时揭示 7x7 区域并扩大任务目标侦察范围。"
+
+#: items.json
+msgid "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Scouting IV: Reveals a 9x9 area around your landing zone and widens mission scouting."
+msgstr "这件奇异的形而上神器将为空岛赋能并解锁一项永久升级。在岛屿之心附近激活以解锁侦察 IV：着陆时揭示 9x9 区域并扩大任务目标侦察范围。"
+
+#: items.json
+msgid "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Scouting V: Reveals an 11x11 area around your landing zone and widens mission scouting."
+msgstr "这件奇异的形而上神器将为空岛赋能并解锁一项永久升级。在岛屿之心附近激活以解锁侦察 V：着陆时揭示 11x11 区域并扩大任务目标侦察范围。"
+
+#: items.json
+msgid "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Scouting VI: Reveals a 15x15 area around your landing zone and widens mission scouting."
+msgstr "这件奇异的形而上神器将为空岛赋能并解锁一项永久升级。在岛屿之心附近激活以解锁侦察 VI：着陆时揭示 15x15 区域并扩大任务目标侦察范围。"
+
+#: items.json
+msgid "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Scouting VII: Reveals a 19x19 area around your landing zone and widens mission scouting."
+msgstr "这件奇异的形而上神器将为空岛赋能并解锁一项永久升级。在岛屿之心附近激活以解锁侦察 VII：着陆时揭示 19x19 区域并扩大任务目标侦察范围。"
+
+#: items.json
+msgid "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Scouting VIII: Reveals a massive 25x25 area around your landing zone and maximizes mission scouting."
+msgstr "这件奇异的形而上神器将为空岛赋能并解锁一项永久升级。在岛屿之心附近激活以解锁侦察 VIII：着陆时揭示 25x25 庞大区域并将任务目标侦察范围提至最大。"
+
+#: items.json
+msgid "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Three Exits: Three return obelisks will spawn per expedition."
+msgstr "这件奇异的形而上神器将为空岛赋能并解锁一项永久升级。在岛屿之心附近激活以解锁三撤离点：每次远征生成三座回归方尖碑。"
+
+#: items.json
+msgid "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Four Exits: Four return obelisks will spawn per expedition."
+msgstr "这件奇异的形而上神器将为空岛赋能并解锁一项永久升级。在岛屿之心附近激活以解锁四撤离点：每次远征生成四座回归方尖碑。"
+
+#: items.json
+msgid "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Five Exits: Five return obelisks will spawn per expedition."
+msgstr "这件奇异的形而上神器将为空岛赋能并解锁一项永久升级。在岛屿之心附近激活以解锁五撤离点：每次远征生成五座回归方尖碑。"
+
+#: items.json
+msgid "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Landing I: Extends arrival warpcloak to 70 seconds."
+msgstr "这件奇异的形而上神器将为空岛赋能并解锁一项永久升级。在岛屿之心附近激活以解锁着陆 I：着陆扭曲披风延长至 70 秒。"
+
+#: items.json
+msgid "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Landing II: Extends arrival warpcloak to 80 seconds and slightly widens landing reveal."
+msgstr "这件奇异的形而上神器将为空岛赋能并解锁一项永久升级。在岛屿之心附近激活以解锁着陆 II：着陆扭曲披风延长至 80 秒并略微扩大着陆点开图。"
+
+#: items.json
+msgid "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Landing III: Extends arrival warpcloak to 90 seconds."
+msgstr "这件奇异的形而上神器将为空岛赋能并解锁一项永久升级。在岛屿之心附近激活以解锁着陆 III：着陆扭曲披风延长至 90 秒。"
+
+#: items.json
+msgid "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Landing IV: Extends arrival warpcloak to 100 seconds and widens landing reveal."
+msgstr "这件奇异的形而上神器将为空岛赋能并解锁一项永久升级。在岛屿之心附近激活以解锁着陆 IV：着陆扭曲披风延长至 100 秒并扩大着陆点开图。"
+
+#: items.json
+msgid "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Landing V: Extends arrival warpcloak to 110 seconds."
+msgstr "这件奇异的形而上神器将为空岛赋能并解锁一项永久升级。在岛屿之心附近激活以解锁着陆 V：着陆扭曲披风延长至 110 秒。"
+
+#: items.json
+msgid "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Landing VI: Extends arrival warpcloak to 120 seconds and widens landing reveal."
+msgstr "这件奇异的形而上神器将为空岛赋能并解锁一项永久升级。在岛屿之心附近激活以解锁着陆 VI：着陆扭曲披风延长至 120 秒并扩大着陆点开图。"
+
+#: items.json
+msgid "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Landing VII: Extends arrival warpcloak to 150 seconds."
+msgstr "这件奇异的形而上神器将为空岛赋能并解锁一项永久升级。在岛屿之心附近激活以解锁着陆 VII：着陆扭曲披风延长至 150 秒。"
+
+#: items.json
+msgid "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Landing VIII: Extends arrival warpcloak to 180 seconds and maximizes landing reveal."
+msgstr "这件奇异的形而上神器将为空岛赋能并解锁一项永久升级。在岛屿之心附近激活以解锁着陆 VIII：着陆扭曲披风延长至 180 秒并将着陆点开图提至最大。"
+
+#: iuse.json
+msgid "Unlock Landing Water Walking"
+msgstr "解锁着陆水上行走"
+
+#: iuse.json
+msgid "Unlock Landing Wall Phasing"
+msgstr "解锁着陆穿墙相位"
+
+#: iuse.json
+msgid "Unlock Stability IV"
+msgstr "解锁稳定性 IV"
+
+#: iuse.json
+msgid "Unlock Stability V"
+msgstr "解锁稳定性 V"
+
+#: iuse.json
+msgid "Unlock Stability VI"
+msgstr "解锁稳定性 VI"
+
+#: iuse.json
+msgid "Unlock Stability VII"
+msgstr "解锁稳定性 VII"
+
+#: iuse.json
+msgid "Unlock Scouting III"
+msgstr "解锁侦察 III"
+
+#: iuse.json
+msgid "Unlock Scouting IV"
+msgstr "解锁侦察 IV"
+
+#: iuse.json
+msgid "Unlock Scouting V"
+msgstr "解锁侦察 V"
+
+#: iuse.json
+msgid "Unlock Scouting VI"
+msgstr "解锁侦察 VI"
+
+#: iuse.json
+msgid "Unlock Scouting VII"
+msgstr "解锁侦察 VII"
+
+#: iuse.json
+msgid "Unlock Scouting VIII"
+msgstr "解锁侦察 VIII"
+
+#: iuse.json
+msgid "Unlock Three Exits"
+msgstr "解锁三撤离点"
+
+#: iuse.json
+msgid "Unlock Four Exits"
+msgstr "解锁四撤离点"
+
+#: iuse.json
+msgid "Unlock Five Exits"
+msgstr "解锁五撤离点"
+
+#: iuse.json
+msgid "Unlock Landing I"
+msgstr "解锁着陆 I"
+
+#: iuse.json
+msgid "Unlock Landing II"
+msgstr "解锁着陆 II"
+
+#: iuse.json
+msgid "Unlock Landing III"
+msgstr "解锁着陆 III"
+
+#: iuse.json
+msgid "Unlock Landing IV"
+msgstr "解锁着陆 IV"
+
+#: iuse.json
+msgid "Unlock Landing V"
+msgstr "解锁着陆 V"
+
+#: iuse.json
+msgid "Unlock Landing VI"
+msgstr "解锁着陆 VI"
+
+#: iuse.json
+msgid "Unlock Landing VII"
+msgstr "解锁着陆 VII"
+
+#: iuse.json
+msgid "Unlock Landing VIII"
+msgstr "解锁着陆 VIII"
