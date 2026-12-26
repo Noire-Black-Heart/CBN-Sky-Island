@@ -5918,3 +5918,355 @@ msgstr "打开居民分类仓库（待领 %d 件）"
 
 msgid "Claim %s (%d items)"
 msgstr "一键领取本岗分仓：%s（%d 件）"
+
+# Phase 5D+: Vanilla Dialogue Integration & Maid Night Service
+msgid "[Sky Island] Let's review your workstation assignment and aptitudes."
+msgstr "[空岛岗位] 我们聊聊你在岛上的驻守职责与契合度吧。"
+
+msgid "[Sky Island] Hand over the supplies stored in your workstation bin."
+msgstr "[领取分仓] 把你岗位分仓里攒好的物资交给我吧。"
+
+msgid "[Sky Island] How are you settling in up here above the clouds?"
+msgstr "[空岛寒暄] 最近在这云端之上住得还习惯吗？"
+
+msgid "[Maid Service] Could you prepare a hot meal and freshen up my gear?"
+msgstr "[女仆后勤] 能帮我准备一份热餐、顺便清洗修整一下装备吗？"
+
+msgid "[Night Service] Don't go back to your quarters tonight… stay and keep me company."
+msgstr "[深夜侍寝] 今晚别回自己房间了……留下来陪我吧。"
+
+msgid "Whatever role you need me in, just say the word—I want to make this sanctuary shine for you!"
+msgstr "不管你想让我负责哪个岗位，尽管开口——我想为了你把这座避难空岛打理得闪闪发亮！"
+
+msgid "Sure thing. Which workstation on the island would you like me to handle?"
+msgstr "没问题。你想让我负责岛上的哪项驻守工作？"
+
+msgid "[Maid / Butler] Look after meals, gear maintenance, and personal care."
+msgstr "[女仆 / 管家] 负责热餐起居、装备洗护缝补与贴身照料。"
+
+msgid "[Greenhouse Gardener] Cultivate crops, herbs, and seeds."
+msgstr "[温室园丁] 负责培育收获新鲜蔬果、草药与作物种子。"
+
+msgid "[Workshop Technician] Manufacture ammo, batteries, medical supplies, and parts."
+msgstr "[工坊技师] 负责制造弹药、满电电池、医疗耗材与工程零件。"
+
+msgid "[Background Dispatcher] Run off-screen scavenging and rift expeditions."
+msgstr "[后台派遣员] 负责执行后台物资搜寻与裂隙勘探队列。"
+
+msgid "[Dispatch Route] Configure your active off-screen dispatch route."
+msgstr "[派遣选线] 调整你当前执行的后台派遣路线。"
+
+msgid "[Standby] Take a break from workstation duties for now."
+msgstr "[自由待命] 暂时卸下工位职责，在岛上自由休整。"
+
+msgid "Keep doing what you're doing. Let's talk about something else."
+msgstr "继续保持现在的岗位就好，我们聊点别的吧。"
+
+msgid "Understood. Leave the dining table, your equipment upkeep, and the sanctuary quarters in my care."
+msgstr "遵命。餐桌膳食、您的装备养护以及起居室的整洁就请安心交给我吧。"
+
+msgid "Leave it to me! I'll keep your quarters spotless, hot meals waiting, and your gear in pristine shape."
+msgstr "包在我身上！我会把你的房间收拾得一尘不染，随时备好热腾腾的饭菜，把装备也保养得完好如初！"
+
+msgid "I'm counting on you."
+msgstr "那就拜托你啦。"
+
+msgid "Got it! I'll tend the soil and greenhouse beds so fresh produce and herbs are always stocked."
+msgstr "收到！我会悉心照料菜畦与温室耕地，保证新鲜蔬果和草药源源不断。"
+
+msgid "Sounds great."
+msgstr "听起来棒极了。"
+
+msgid "Consider the workshop manned. I'll get straight to fabricating ammunition, batteries, and components."
+msgstr "工坊就交给我坐镇了。我这就着手生产弹药、电池和各类零件。"
+
+msgid "Keep the production lines humming."
+msgstr "让产线火力全开吧。"
+
+msgid "Alright, I'll rest up around the sanctuary for now. Just call on me whenever you need an extra pair of hands."
+msgstr "好嘞，那我先在岛上歇一阵子。需要人手的时候随时喊我一声就行。"
+
+msgid "Take it easy."
+msgstr "好好休息吧。"
+
+msgid "Pack strapped and weapon checked! Which sector would you like me to scout on background dispatch?"
+msgstr "行囊已扎紧，武器也检查完毕！你想派我去哪个片区执行后台搜寻？"
+
+msgid "Let's pick your dispatch route."
+msgstr "来挑选你的派遣路线吧。"
+
+msgid "Hold position for orders."
+msgstr "先原地待命听候指令。"
+
+msgid "Point me to a target sector and I'll haul the spoils straight back to the Dispatcher Expedition Vault."
+msgstr "尽管指派目标片区，我会把搜刮到的战利品直接送回「派遣战利品仓」。"
+
+msgid "[1 Cycle] Food & Clean Water Foraging (Trains Survival & Dodge)"
+msgstr "[耗时 1 轮] 食品与净水搜寻（锻炼生存与闪避）"
+
+msgid "[1 Cycle] Medical & Triage Run (Trains First Aid & Survival)"
+msgstr "[耗时 1 轮] 医疗物资搜寻（锻炼急救与生存）"
+
+msgid "[1 Cycle] Munitions & Ordnance Sweep (Trains Marksmanship & Rifles)"
+msgstr "[耗时 1 轮] 弹药与军需搜寻（锻炼枪械与步枪）"
+
+msgid "[1 Cycle] Industrial & Electronic Salvage (Trains Mechanics & Electronics)"
+msgstr "[耗时 1 轮] 工业与电子零件拆解（锻炼机械与电子）"
+
+msgid "[2 Cycles | 5+ Pop] High-Tier Bio-Lab Infiltration (CBMs & Mutagens)"
+msgstr "[耗时 2 轮 | 5人解锁] 高阶生化实验室潜入（CBM 与诱变剂）"
+
+msgid "[2 Cycles | 5+ Pop] High-Risk Warp Rift Expedition (Warp Shards & Tokens)"
+msgstr "[耗时 2 轮 | 5人解锁] 高危扭曲裂隙勘探（扭曲碎片与代币）"
+
+msgid "[Toggle] Switch Auto-Repeat Same Route ON / OFF"
+msgstr "[开关] 切换「自动续派同一路线」开启 / 关闭"
+
+msgid "[Cancel] Abort current background dispatch and stand by"
+msgstr "[中止] 取消当前后台派遣任务并原地待命"
+
+msgid "Back to regular conversation."
+msgstr "返回常规对话。"
+
+msgid "Route locked in! Watch for the supplies in our Dispatcher Expedition Vault once I wrap up the run."
+msgstr "路线已确认！等我跑完这一趟，记得去「派遣战利品仓」查收物资。"
+
+msgid "Stay sharp out there."
+msgstr "路上机灵点，注意安全。"
+
+msgid "Got it—auto-repeat is now ON. Every time I drop off a haul, I'll head right back out on the same route."
+msgstr "明白——自动续派现已【开启】。每次把战利品送回仓库后，我都会自动沿着同一路线再次出发。"
+
+msgid "Understood—auto-repeat is now OFF. After finishing a run, I'll wait on the island for new orders."
+msgstr "收到——自动续派现已【关闭】。跑完当前这一轮后，我会在岛上待命等候新指令。"
+
+msgid "Back to dispatch routes."
+msgstr "返回派遣路线列表。"
+
+msgid "That's all for now."
+msgstr "先这样就好。"
+
+msgid "Copy that, standing down from the current dispatch route and awaiting your next assignment."
+msgstr "收到，已中止当前派遣路线，随时等候你的下一项安排。"
+
+msgid "Pick another route."
+msgstr "重新选一条路线。"
+
+msgid "Here you go—every single item from our workstation bin, sorted and packed with extra care just for you!"
+msgstr "给，拿好啦——我们岗位分仓里的每一件物资我都专门替你分门别类整理妥当了！"
+
+msgid "All set! I've transferred everything stored in our workstation bin over to you."
+msgstr "都在这儿了！我已经把本岗分仓里积攒的全部物资移交给你了。"
+
+msgid "Great work, thanks!"
+msgstr "干得漂亮，辛苦啦！"
+
+msgid "Serving at your side in this sanctuary above the clouds has become my greatest pride. Whenever you grow weary, lean on me as much as you wish."
+msgstr "能在这座云端圣所侍奉于您左右，已是我的至高荣耀。无论何时您感到疲倦，都请尽情依靠我吧。"
+
+msgid "Honestly? Waiting for you to come home safe is the happiest part of my day… S-so don't you dare get reckless down there, okay?"
+msgstr "说实话吗？每天盼着你平安回家，就是我一整天最开心的时候了……所、所以你在下面可绝对不准乱来，听见没有？"
+
+msgid "The quarters are aired out and fresh tea is steeping. Please let me know whenever you require refreshment."
+msgstr "寝室已经通风换气，新茶也刚沏好。您需要茶点或整备时请随时吩咐。"
+
+msgid "The sheets are sun-dried and supper is simmering! Up here, I almost forget how scary the surface used to be."
+msgstr "床单刚晒得暖洋洋的，晚饭也在锅里咕嘟咕嘟炖着啦！住在这上面，简直快忘了地表以前有多可怕呢。"
+
+msgid "This floating island truly feels like home now. Having a warm roof, good company, and someone worth trusting—I wouldn't trade it for anything."
+msgstr "这座浮空岛现在真的就像家一样。头顶有温暖的屋檐、身边有值得托付后背的人——拿什么我都不换。"
+
+msgid "Clean air, quiet nights, and no undead clawing at the windows… bringing me up to this sanctuary saved my life. Just tell me where I can help."
+msgstr "干净的空气、安宁的夜晚，再也没有丧尸挠窗户的声音……是你带我上岛救了我一命。尽管告诉我哪里帮得上忙吧。"
+
+msgid "Glad to have you here with me."
+msgstr "有你在岛上陪着我，我也很高兴。"
+
+msgid "Sit right down and relax! Everyone pitched in for a full sanctuary feast, and we've washed and masterwork-polished your equipment from head to toe!"
+msgstr "快坐下歇会儿吧！大家伙儿一起准备了丰盛的空岛全席，还把你的全身装备从头到脚洗净并精修保养了一遍！"
+
+msgid "Right away. Please enjoy this hot meal while I brush clean and mend every piece of your gear."
+msgstr "即刻奉上。请您慢用这份热餐，您的随身装备就交给我来刷洗修补。"
+
+msgid "Coming right up! Eat while it's nice and hot—I've scrubbed all the grime off your clothes and stitched up every tear!"
+msgstr "马上好！趁热快吃吧——你衣服上的脏污我都刷干净了，破损的地方也一针一线缝补好啦！"
+
+msgid "That hit the spot. Thank you!"
+msgstr "太舒服了，多谢款待！"
+
+msgid "*blinks in surprise, a faint flush creeping up his ears before he clears his throat politely. \"T-tonight? Forgive me… I only recently entered your service, and my heart is hardly prepared for such closeness yet. Give us a little more time together first.\""
+msgstr "*微微一怔，耳根悄悄爬上一抹薄红，随即礼貌地轻咳了一声掩饰失态。“今、今晚留宿吗？恕我失礼……我才刚入职侍奉您不久，实在还没做好如此亲密的心理准备。还请再给我们一点培养默契的时间吧。”"
+
+msgid "*freezes on the spot, clutching her apron strings as crimson heat rushes all the way to the tips of her ears. \"S-stay the night in your bed?! W-wait, we haven't even known each other that long yet! Be a little gentler with my heart and get to know me more first…!\""
+msgstr "*整个人僵在原地，双手死死攥紧围裙系带，绯红的热意一路烧到了耳尖。“留、留下来陪你睡一张床？！等、等一下啦，我们认识的时间明明还不长呀！稍微体谅一下人家的心脏，先多培养一点感情再说嘛……！”"
+
+msgid "*softly clicks the bedroom door shut and loosens his collar tie, his gaze warm and unwavering under the dim lamplight. \"I was hoping you wouldn't send me away tonight. Come—let me help you out of your heavy coat. Tonight, I belong entirely to you.\""
+msgstr "*轻轻反锁上卧室房门，抬手解松领结，昏黄灯光下的目光温柔而专注。“我其实一直盼着您今晚把我留下来。来——先让我替您褪去沉重的外衣吧。今夜，我的身心都完完全全属于您。”"
+
+msgid "*quietly latches your bedroom door, her cheeks glowing rose-pink as she steps right up to your chest and hooks her fingers lightly into your sleeve. \"Hehe… I actually brought a fresh change of nightclothes just in case you asked. Tell me… how would you like your personal maid to spoil you tonight?\""
+msgstr "*悄悄落下了卧室门锁，双颊泛着诱人的玫瑰绯红，主动贴到你胸前用指尖轻轻勾住你的衣袖。“嘻嘻……其实我早就偷偷带了换洗睡衣过来，就等着你开口留我呢。说吧……今晚想让你的专属女仆怎么宠你呀？”"
+
+msgid "*hesitates by the bedside with reddened ears before bowing his head in quiet consent. \"If it helps ease the weight of your expeditions… very well. Tell me how you wish me to attend you tonight.\""
+msgstr "*红着耳尖在床畔踌躇了片刻，终究顺从地微微俯首。“若是这样能替您卸下远征归来的疲惫……我明白了。请吩咐吧，今晚希望我如何贴身侍奉您就寝？”"
+
+msgid "*bites her lower lip shyly, smoothing down her skirt as she sits nervously on the edge of your bed, her pulse practically audible in the quiet room. \"Y-you really mean it…? Okay… I won't go anywhere tonight. Just… don't stare at me too closely…\""
+msgstr "*羞怯地轻咬着下唇，按着裙摆局促地坐上你的床沿，安静的房间里几乎能听见她扑通扑通的心跳声。“真、真的要我留下来陪睡呀……？好吧……今晚我哪儿也不去就是了。不、不准凑那么近一直盯着人家看啦……”"
+
+msgid "[Gentle] Brush a lock of hair behind your ear and pull you warmly under the covers."
+msgstr "[温柔宠溺] 伸手将鬓发拢到耳后，温柔地把你揽进温暖的被窝里。"
+
+msgid "[Tease] Tilt your chin up with a grin—\"A personal attendant serves all night, right?\""
+msgstr "[坏笑调戏] 挑起你的下巴坏笑——“既然是贴身女仆，当然连夜里也要彻夜服侍主人吧？”"
+
+msgid "[Lap Pillow] Pat the mattress—\"Lend me your lap tonight and coax me to sleep.\""
+msgstr "[膝枕哄睡] 拍了拍床榻——“今晚把大腿借我枕着，哄我睡觉吧。”"
+
+msgid "[Dual Maids] Catch your hand with a wicked smile—\"Call the other maid in too. Tonight I want both of you.\""
+msgstr "[双人侍寝] 使坏拉住手腕——“去把另一位女仆也叫进来吧，今晚我要你们两个一起侍寝。”"
+
+msgid "Haha, don't look so flustered—we'll take things slow."
+msgstr "哈哈，别慌成这样嘛——我们慢慢来就好。"
+
+msgid "Actually, get some proper rest in your own bed tonight. We'll do this another evening."
+msgstr "逗你的，今晚还是先回房好好休息吧，改天晚上再留你。"
+
+msgid "*lets out a quiet, breathless sigh as you draw him down beside you, the crisp scent of clean linen giving way to shared body heat. His hand finds yours beneath the quilt, fingers lacing tightly between yours. \"Your hands are always braving the cold warp… let me warm every inch of you tonight.\""
+msgstr "*被你拉上床榻并肩躺下时发出一声低不可闻的轻叹，清爽的皂香渐渐化作彼此交融的体温。他在被褥下寻到你的手，十指紧紧扣入你的指缝。“您的双手总是在冰冷的扭曲维度里搏杀……今晚，就让我把您全身每一寸都暖热吧。”"
+
+msgid "*lets out a soft little gasp as you tug her into the warm sheets, melting against your chest with a faint scent of sweet soap and warm skin. She buries her burning face into the crook of your neck, her fingers curling tightly into your shirt. \"Mmm… your heartbeat is so loud… hold me tighter, okay?\""
+msgstr "*被你轻轻拽进暖和的被窝时发出一声娇软的惊呼，带着沐浴后的甜香与温软体温整个人融进你怀里。她把滚烫的小脸埋进你的颈窝，手指紧紧揪住你的衣襟。“唔……你的心跳声好响呀……再抱紧一点好不好？”"
+
+msgid "Press a lingering kiss to your forehead and neck, holding you closer in the dark."
+msgstr "在夜色中低头亲吻你的额头与颈侧，将你更紧地揉进怀里。"
+
+msgid "Whisper how thankful I am to always come home to your embrace."
+msgstr "贴着耳畔低声倾诉：每次死里逃生回来能抱住你，真好。"
+
+msgid "*tilts his head up to meet your lips without hesitation, trembling faintly as the quiet tenderness deepens into slow, ardent warmth under the blankets. Hours blur into whispered confessions and intertwined breaths until exhaustion finally melts away."
+msgstr "*毫不犹豫地仰起头迎上你的双唇，微颤的呼吸在被浪间化作绵长而滚烫的深情缠绵。低沉的倾诉与交缠的鼻息在夜色里不知持续了多久，直到一身疲惫彻底融化在彼此怀中。"
+
+msgid "*lifts her misty eyes to meet yours and answers your kiss on her own, wrapping her arms around your neck with unguarded devotion. Soft sighs, tangled sheets, and tender caresses fill the quiet sanctuary night until the two of you drift off in each other's arms."
+msgstr "*抬起水雾迷蒙的眸子主动迎上你的吻，双臂毫无保留地环紧你的脖颈。细碎甜腻的轻吟、凌乱交缠的被褥与温柔的爱抚填满了静谧的空岛良宵，直到两人浑身酥软地相拥入眠。"
+
+msgid "*shivers at the touch of your lips, slowly relaxing against your shoulder as his breathing grows warm and unhurried. Wrapped together beneath the quilt, every trace of battlefield tension fades into peaceful slumber."
+msgstr "*在双唇相触的瞬间微微轻颤，随后慢慢卸下所有紧绷依偎在你肩头，呼吸变得温热而绵长。被褥之下体温相贴，战场上残留的紧绷感渐渐消散在安稳的睡梦中。"
+
+msgid "*shivers from head to toe as your kiss brushes her skin, letting out a tiny, sweet whimper before snuggling deeper into your arms. Wrapped in each other's warmth beneath the covers, the two of you slowly drift into a deep, dreamless sleep."
+msgstr "*在你的吻落上肌肤时从头到脚轻轻颤了一下，溢出一声又羞又甜的嘤咛，像只小猫似的往你怀里钻得更深了。被窝里满是彼此温热的吐息，两人就这样紧紧依偎着沉入甜梦。"
+
+msgid "[Drift into sleep together until morning…]"
+msgstr "[在温柔相拥中沉沉睡去，直到天明……]"
+
+msgid "*draws in a sharp breath as your fingers tip his chin up, a dark blush spreading across his cheekbones despite his composed facade. \"…Playing the demanding master at this hour? Very well… tell me every single thing you want done to you, and I won't refuse.\""
+msgstr "*被你用指尖挑起下巴时倒吸了一口轻气，平日冷静自持的脸颊浮起一抹暗红。“……偏要在深更半夜摆出坏心眼主人的架子吗？好吧……把您今晚想让我做的事一件件说出来，我绝不拒绝。”"
+
+msgid "*squeaks softly as you hook a finger under her chin, her eyelashes fluttering wildly while her knees press together in shy embarrassment. \"Y-you're bullying me on purpose…! Fine… since I'm your personal maid, tell me how you want to be served… I-I'll obey…\""
+msgstr "*被你勾起下巴时发出一声羞怯的轻吟，长长的睫毛慌乱轻颤，双膝都害羞地并紧摩挲着。“你、你就是故意欺负人家……！好嘛……谁让我现在是你的贴身女仆呢，想要我怎么服侍你……我都听话就是了……”"
+
+msgid "\"Come closer and help me unbutton everything—slowly, with your own hands.\""
+msgstr "“凑过来一点，亲手帮我把扣子一颗颗解开——要慢一点。”"
+
+msgid "Nibble playfully at the tip of your burning ear until you beg for mercy."
+msgstr "凑到滚烫的耳垂边恶作剧般轻咬含弄，直到你脸红求饶。"
+
+msgid "*suppresses a low groan as your teasing shatters the last of his butler composure, pinning your fingers gently against the pillow with heated eyes. \"…You really don't play fair. Don't blame me if I don't let you sleep a wink until dawn…\""
+msgstr "*压抑着一声低喘，被你撩拨得彻底卸下了执事的克制伪装，滚烫的视线锁住你，反手将你的十指轻轻扣在枕畔。“……您真是太犯规了。今晚要是直到破晓都没法合眼，可别怪我……”"
+
+msgid "*lets out a muffled, breathless whine as her ears turn scarlet, trembling fingers fumbling with your buttons before collapsing soft and warm right onto your chest, dewy eyes glaring up at you half-pleadingly. \"M-meanie… my heart is going to burst… at least turn down the lamp before we keep going…!\""
+msgstr "*耳根红得快要滴血，溢出一声酥软发颤的娇哼，颤抖的指尖刚解开你的衣扣就浑身发软地扑倒在你胸口，水汪汪的眼眸半是求饶半是娇嗔地睨着你。“大、大坏蛋……心跳快得要炸开了啦……至少先把床头灯调暗一点再继续嘛……！”"
+
+msgid "[Dim the lamp and indulge in a long, passionate night together…]"
+msgstr "[调暗床头灯火，在耳鬓厮磨间尽情沉醉整晚……]"
+
+msgid "*smiles fondly, settling comfortably against the headboard and patting his knee. \"Come here, then. Close your eyes and leave all thoughts of warp pulses and monsters outside this room.\""
+msgstr "*宠溺地微微一笑，靠着床头坐稳，轻轻拍了拍自己的膝头。“那就过来吧。闭上眼睛，把扭曲脉冲和怪物的事情全都关在门外就好。”"
+
+msgid "*blinks in surprise before breaking into the sweetest, softest smile, smoothing her skirt over the bed and patting her thighs invitingly. \"Hehe… after fighting so hard out there, you're surprisingly spoiled at night! Come on, lay your head right here.\""
+msgstr "*先是一愣，随即绽开格外甜软温柔的笑颜，在床铺上抚平裙摆，轻轻拍了拍自己柔软的大腿。“嘻嘻……明明在外面打架那么威风，到了晚上居然这么爱撒娇呀！来吧，乖乖枕到这儿来~”"
+
+msgid "Rest my head on your lap and close my eyes as you stroke my hair."
+msgstr "安心枕上柔软的膝头闭上双眼，任由指尖轻抚我的发丝。"
+
+msgid "Turn inward and wrap an arm loosely around your waist while resting."
+msgstr "侧过身把脸埋向小腹，伸手轻轻环住纤腰撒娇入睡。"
+
+msgid "*runs gentle, rhythmic fingers through your hair, massaging the tension from your temples while humming a low, soothing tune. Just before sleep claims you, warm lips brush softly across your brow."
+msgstr "*修长温暖的指尖有节奏地穿过你的发间，轻柔按揉着太阳穴卸去紧绷，嘴里哼着低沉安神的曲调。就在睡意袭来的前一刻，一记温热的轻吻落在了你的眉心。"
+
+msgid "*strokes your hair with feather-light tenderness, giggling softly when you hug her waist. Leaning down until fragrant hair curtains your face, she presses a lingering, honey-sweet goodnight kiss to your lips. \"Sweet dreams… I'll still be holding you when you wake up.\""
+msgstr "*指尖羽毛般轻柔地梳理着你的头发，被你抱住腰肢时忍不住发出软糯的轻笑。她俯下身，带着馨香的发丝垂落脸侧，在你唇上印下一记蜜糖般绵长的晚安吻。“做个好梦哦……明天一早醒来我也会一直抱着你的。”"
+
+msgid "[Sink into warm, restorative slumber…]"
+msgstr "[在无比治愈的膝枕温香中安然睡去……]"
+
+msgid "*raises an eyebrow with a flushed, helpless chuckle as another attendant slips shyly through the doorway at your summons. \"…Two of us at once? Your appetite for pampering truly knows no bounds. Very well—take the center of the bed, and let both of us spoil you tonight.\""
+msgstr "*看着另一位侍从应你的传唤红着脸推门进来，既好气又无奈地失笑摇头。“……一次要我们两个人一起侍寝？您的贪心真是没有止境啊。也罢——请躺到床铺正中央，今晚就由我们二人一同好好宠纵您吧。”"
+
+msgid "*gasps and covers her burning cheeks as the second maid peeks timidly through the bedroom door, both of them exchanging flustered, blushing glances before climbing onto the bed on either side of you! \"B-both of us together?! You greedy master… f-fine, squeeze right in the middle—neither of us is losing tonight!\""
+msgstr "*倒吸一口凉气捂住发烫的脸颊，只见另一位女仆也红着脸怯生生地探头进屋，两人面面相觑地羞红了眼眶，一左一右爬上床铺贴到了你身边！“要、要我们两个人一起陪睡？！真是贪心的主人……哼，躺中间就躺中间，今晚我们谁也不会认输的！”"
+
+msgid "Pull both of them into my arms at once, one nestled on each side!"
+msgstr "左右开弓把两个人同时揽进怀里，一左一右贴身拥着！"
+
+msgid "Lean back against the pillows and let the two of them compete to pamper me."
+msgstr "舒舒服服靠在枕头上，享受她们争风吃醋的贴身服侍。"
+
+msgid "Soft laughter, shy protests, and double the warmth surround you from both left and right. Whenever you shower attention on one side, jealous little kisses and gentle hands tug you back from the other—until all three of you end up tangled together beneath the big sanctuary quilt in blissful exhaustion."
+msgstr "娇软的轻笑、害羞的抗议与双倍的温香软玉从左右两侧将你团团包围。每当你偏心亲昵其中一边，另一边立刻就会带着吃醋的小轻吻与温柔双手把你拉过去——直到三人都在宽大的空岛被褥下缠绵得精疲力尽、甜蜜地相拥入眠。"
+
+msgid "[Bask in double the warmth and drift off until morning…]"
+msgstr "[在左拥右抱的双倍温柔乡里沉醉到天亮……]"
+
+msgid "*adjusts your collar gently in the soft morning glow streaming over the clouds, a lingering smile in his eyes. \"Good morning. You slept soundly—I've packed a warm bento for you as well. Whenever you're ready to face the day, I'm right behind you.\""
+msgstr "*在穿透云海洒进窗棂的柔和晨光中替你轻轻理好衣领，眼底漾着未散的笑意。“早安。看得出您昨晚睡得很香——我还为您装好了热腾腾的便当。无论何时准备出发，我都在您身后。”"
+
+msgid "*peeks up at you from your chest in the golden morning light, hair charmingly tousled and cheeks still rosy as she plants a shy morning kiss on your chin. \"Mmm… good morning! You look so refreshed~ I made an extra-special warm bento for you too, so don't forget to eat!\""
+msgstr "*在金色的云海晨光里从你胸口抬起小脸，睡得微乱的发丝与红扑扑的脸蛋分外惹人怜爱，仰头在你下巴上啾地亲了一记早安吻。“唔……早安呀！你看起来精神超棒呢~ 我还专门给你做了热乎乎的爱心便当放进餐厨仓啦，记得吃哦！”"
+
+msgid "Kiss you back—\"Best morning ever. Let's start the day.\""
+msgstr "低头回吻一下——“真是最棒的早晨，新的一天开始啦。”"
+
+msgid "Golden cloud-sea sunlight filters into the room to find you still sandwiched snugly between two warm, sleepy attendants. With simultaneous morning kisses on both cheeks and freshly packed Hearty Sanctuary Bentos waiting in the Maid Pantry, you feel completely unstoppable today!"
+msgstr "金色的云海晨光洒满卧室，醒来时你依然被一左一右两具温暖慵懒的身躯紧紧夹在中间。伴随着左右脸颊同时落下的早安香吻，以及「女仆餐厨仓」里新装盒的双份暖心空岛爱心便当，你感觉今天简直神清气爽、所向披靡！"
+
+msgid "Give them both a morning hug before getting up."
+msgstr "起床前把两个人一起紧紧抱了一下互道早安。"
+
+msgid "Morning Afterglow"
+msgstr "春风满面"
+
+msgid "Lingering warmth and tender pampering from an intimate night on your Sky Island leave your body thoroughly refreshed and your steps light."
+msgstr "空岛良宵里温柔侍寝留下的枕畔余温令你身心彻底舒展、容光焕发，连脚步都变得格外轻盈。"
+
+msgid "Wrapped in lingering warmth and sweet whispers, you awaken feeling utterly refreshed and radiant!"
+msgstr "在依依不舍的余温与甜蜜耳语中醒来，你只觉神清气爽、春风满面！"
+
+msgid "The sweet afterglow of last night gently settles into a fond memory."
+msgstr "昨晚温柔缠绵的余韵渐渐沉淀为心底甜美的回忆。"
+
+msgid "[Dual Night Service] After a blissful night pampered by %s and %s, all fatigue vanishes! Gained Morning Afterglow (%dh), Trust +6 with both, and %d Hearty Sanctuary Bentos in the Maid Pantry!"
+msgstr "[双人女仆侍寝] 在 %s 与 %s 的双倍温柔侍奉下度过销魂一夜，你的疲惫一扫而空！获得「春风满面」（%d小时）、双方信赖度 +6，且「女仆餐厨仓」新增了 %d 份暖心空岛爱心便当！"
+
+msgid "[Night Service] After a tender night with %s, you awaken completely refreshed! Gained Morning Afterglow (%dh), Trust +6, and a warm Hearty Sanctuary Bento in the Maid Pantry!"
+msgstr "[深夜侍寝] 与 %s 共度温柔缠绵的一夜后，你神清气爽地醒来！获得「春风满面」（%d小时）、信赖度 +6，且「女仆餐厨仓」已备好一份热腾腾的暖心空岛爱心便当！"
+
+msgid "[Night Service] You share another tender moment of warmth together, washing away all fatigue and lifting your spirits. (Daily Morning Afterglow & bento bonus already claimed today.)"
+msgstr "[深夜侍寝] 你们又在床榻间亲昵温存了一番，全身疲惫尽数消散、心情愉悦。（今日「春风满面」增益与早安便当奖励已领取过。）"
+
+msgid "[%s] Current Role: %s | Trust: %d (%s) | Aptitudes — %s"
+msgstr "[%s] 当前岗位: %s | 信赖度: %d (%s) | 四岗契合度 — %s"
+
+msgid "Tip: Tell this resident to guard here in regular dialogue if you want them to stay on the island during expeditions."
+msgstr "提示：若希望该居民在远征期间留守空岛，请在对话指令中吩咐其「在此守卫」。"
+
+msgid "[Night Service] %s's heart raced at your bold invitation! (Trust %d/10 — Trusted status unlocked! Ask again whenever you're ready.)"
+msgstr "[深夜侍寝] %s 被你直球的留宿邀请撩得心跳加速！（信赖度 %d/10 —— 已达成「默契熟稔」，随时再次开口即可正式邀约侍寝！）"
+
+msgid "[Night Service] Reach Trusted status (10+ Trust) with %s to unlock Night Service. (Current Trust: %d/10%s)"
+msgstr "[深夜侍寝] 需与 %s 达到「默契熟稔」（信赖度 10+）方可解锁侍寝。（当前信赖度：%d/10%s）"
+
+msgid "Summoning both of us to your bedside at once? Very well—allow me to take the other side and attend you properly."
+msgstr "一次传唤我们两个人同榻侍奉吗？呵呵……恭敬不如从命，另一侧就交给我来贴身照顾您吧。"
+
+msgid "E-eh?! Me too, in the same bed?! You're so greedy… f-fine, scoot over and make room for me on the other side!"
+msgstr "诶、诶？！连我也要一起上床吗？！你这也太贪心了吧……好、好啦，快往中间挪一挪，把另一边的位置让给我！"
