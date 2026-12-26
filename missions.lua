@@ -50,6 +50,8 @@ add_mission_reward("RAID: Kill zombie leader + swarm", 20)
 add_mission_reward("RAID: Kill horde lord", 30)
 add_mission_reward("RAID: Clear mi-go threat", 20)
 add_mission_reward("RAID: Kill mi-go overlord", 30)
+add_mission_reward("RAID: Purge warped bio-squad", 18)
+add_mission_reward("RAID: Destroy warp juggernaut", 28)
 
 -- Names of GO_TO style raid missions (survival success)
 local RAID_GO_TO_MISSIONS = {}
@@ -205,6 +207,7 @@ function missions.create_bonus_mission(center_omt, storage)
     table.insert(mission_pool, { id = "MISSION_BONUS_KILL_MIGO", weight = 5, name = locale.gettext("Clear mi-go threat"), has_target = true })
     table.insert(mission_pool, { id = "MISSION_BONUS_KILL_MID", weight = 15, name = locale.gettext("Clear evolved zombies"), has_target = true })
     table.insert(mission_pool, { id = "MISSION_BONUS_KILL_MID_HORDE", weight = 10, name = locale.gettext("Clear evolved horde"), has_target = true })
+    table.insert(mission_pool, { id = "MISSION_BONUS_BIO_CRASH", weight = 10, name = locale.gettext("Purge warped bio-squad"), has_target = true })
   end
 
   -- Hardest missions (hard_missions_tier >= 2)
@@ -213,6 +216,7 @@ function missions.create_bonus_mission(center_omt, storage)
     table.insert(mission_pool, { id = "MISSION_BONUS_KILL_BOSS_HORDE", weight = 10, name = locale.gettext("Kill horde lord"), has_target = true })
     table.insert(mission_pool, { id = "MISSION_BONUS_KILL_BOSS_MULTI", weight = 10, name = locale.gettext("Kill zombie superteam"), has_target = true })
     table.insert(mission_pool, { id = "MISSION_BONUS_KILL_MIGO_ELITE", weight = 10, name = locale.gettext("Kill mi-go overlord"), has_target = true })
+    table.insert(mission_pool, { id = "MISSION_BONUS_WARP_JUGGERNAUT", weight = 12, name = locale.gettext("Destroy warp juggernaut"), has_target = true })
   end
 
   -- Calculate total weight
