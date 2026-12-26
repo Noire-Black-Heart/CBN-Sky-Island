@@ -12,6 +12,7 @@ local heart = require("heart")
 local upgrades = require("upgrades")
 local util = require("util")
 local iuse = require("iuse")
+local merchants = require("merchants")
 
 -- Initialize storage defaults (only for new games)
 -- These will be overwritten by saved data on load
@@ -613,6 +614,11 @@ mod.on_character_death = function(params)
 
   util.debug_log("Sky Islands: Death handled, returning true to prevent normal death")
   return true  -- Tell the game we handled the death
+end
+
+-- NPC interaction hook - open custom Sky Island merchant hub for resident traders
+mod.on_try_npc_interaction = function(params)
+  return merchants.on_try_npc_interaction(params, storage)
 end
 
 util.debug_log("Sky Islands PoC main.lua loaded")

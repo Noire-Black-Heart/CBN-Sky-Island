@@ -190,4 +190,8 @@ game.add_hook("on_character_death", function(...)
   return mod.on_character_death(...)
 end)
 
+game.add_hook("on_try_npc_interaction", function(...)
+  return mod.on_try_npc_interaction(...)
+end)
+
 util.debug_log("Sky Islands PoC preload complete")

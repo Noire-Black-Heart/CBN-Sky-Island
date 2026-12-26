@@ -2,6 +2,18 @@
 -- Interactive menu system for services, upgrades, and information
 
 local heart = {}
+local merchants = require("merchants")
+
+local function resolve_home_omt(player, storage)
+  if storage and storage.home_omt then
+    return TripointAbsOmt.new(storage.home_omt.x, storage.home_omt.y, storage.home_omt.z)
+  end
+  local game_map = gapi.get_map()
+  if game_map and player then
+    return game_map:bub_to_abs(player:get_pos_ms()):to_omt()
+  end
+  return nil
+end
 
 -- Rank thresholds
 local RANK_THRESHOLDS = {
@@ -202,7 +214,8 @@ local function show_services_menu(player, storage)
   end
 
   ui:add(2, locale.gettext("View expedition statistics"))
-  ui:add(3, locale.gettext("Back"))
+  ui:add(3, locale.gettext("Merchant Stalls & Residents"))
+  ui:add(4, locale.gettext("Back"))
 
   local choice = ui:query()
 
@@ -224,6 +237,9 @@ local function show_services_menu(player, storage)
       locale.gettext("Success Rate: %d%%"),
       rank_name, rank_num, raids_total, raids_won, raids_lost, success_rate
     ))
+    return "services"
+  elseif choice == 3 then
+    merchants.show_stall_construction_menu(player, storage, resolve_home_omt(player, storage))
     return "services"
   else
     return "main"
