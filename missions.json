@@ -574,5 +574,43 @@
         ]
       }
     }
+  },
+  {
+    "id": "MISSION_BONUS_BIO_CRASH",
+    "type": "mission_definition",
+    "name": { "str": "RAID: Purge warped bio-squad" },
+    "goal": "MGOAL_KILL_MONSTERS",
+    "description": "A warped bio-tech tactical squad has materialized around a high-resonance crash zone. Eliminate the stalkers and bio-sentinels for a generous warp shard bounty and bionic salvage.",
+    "difficulty": 0,
+    "value": 0,
+    "origins": [ "ORIGIN_GAME_START" ],
+    "start": {
+      "assign_mission_target": { "om_terrain": "field", "reveal_radius": 0, "random": true, "search_range": 25, "min_distance": 5, "z": 0 },
+      "update_mapgen": {
+        "place_monster": [
+          { "monster": "mon_skyisland_warp_stalker", "x": [ 4, 20 ], "y": [ 4, 20 ], "target": true, "name": "Marked", "repeat": [ 2, 3 ] },
+          { "monster": "mon_skyisland_bio_sentinel", "x": [ 6, 18 ], "y": [ 6, 18 ], "target": true, "name": "Marked", "repeat": [ 1, 2 ] }
+        ]
+      }
+    }
+  },
+  {
+    "id": "MISSION_BONUS_WARP_JUGGERNAUT",
+    "type": "mission_definition",
+    "name": { "str": "RAID: Destroy warp juggernaut" },
+    "goal": "MGOAL_KILL_MONSTERS",
+    "description": "A massive armored warp juggernaut and its bio-sentinel escorts are destabilizing the local warp field. Bring them down for a huge warp shard bounty and military bionics.",
+    "difficulty": 0,
+    "value": 0,
+    "origins": [ "ORIGIN_GAME_START" ],
+    "start": {
+      "assign_mission_target": { "om_terrain": "field", "reveal_radius": 0, "random": true, "search_range": 25, "min_distance": 5, "z": 0 },
+      "update_mapgen": {
+        "place_monster": [
+          { "monster": "mon_skyisland_warp_juggernaut", "x": [ 8, 16 ], "y": [ 8, 16 ], "target": true, "name": "Marked" },
+          { "monster": "mon_skyisland_bio_sentinel", "x": [ 5, 19 ], "y": [ 5, 19 ], "target": true, "name": "Marked", "repeat": [ 1, 2 ] }
+        ]
+      }
+    }
   }
 ]

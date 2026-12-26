@@ -1,0 +1,91 @@
+[
+  {
+    "type": "item_group",
+    "id": "skyisland_warp_stalker_drops",
+    "subtype": "collection",
+    "entries": [
+      { "item": "skyisland_warp_shard", "count": [ 1, 2 ], "prob": 100 },
+      { "group": "military", "prob": 40 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "skyisland_bio_sentinel_drops",
+    "subtype": "collection",
+    "entries": [
+      { "item": "skyisland_warp_shard", "count": [ 2, 3 ], "prob": 100 },
+      { "group": "bionics_op", "prob": 55 },
+      { "item": "anesthetic_kit", "prob": 25 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "skyisland_warp_juggernaut_drops",
+    "subtype": "collection",
+    "entries": [
+      { "item": "skyisland_warp_shard", "count": [ 4, 6 ], "prob": 100 },
+      { "group": "bionics_mil", "prob": 85 },
+      { "group": "military", "count": [ 1, 2 ], "prob": 100 }
+    ]
+  },
+  {
+    "id": "mon_skyisland_warp_stalker",
+    "type": "MONSTER",
+    "copy-from": "mon_zombie_soldier_blackops_1",
+    "looks_like": "mon_zombie_soldier_blackops_1",
+    "name": { "str": "warp stalker" },
+    "description": "A shadow-veiled combat zombie suffused with violet warp energy. Reality flickers faintly around its limbs as it closes the distance with unsettling speed.",
+    "color": "magenta",
+    "hp": 145,
+    "speed": 115,
+    "melee_skill": 7,
+    "melee_dice": 3,
+    "melee_dice_sides": 7,
+    "dodge": 4,
+    "armor_bash": 12,
+    "armor_cut": 22,
+    "armor_bullet": 30,
+    "upgrades": false,
+    "death_drops": "skyisland_warp_stalker_drops"
+  },
+  {
+    "id": "mon_skyisland_bio_sentinel",
+    "type": "MONSTER",
+    "copy-from": "mon_zombie_bio_op",
+    "looks_like": "mon_zombie_bio_op",
+    "name": { "str": "warped bio-sentinel" },
+    "description": "An augmented tactical operator twisted by warp radiation. Exposed bionic conduits arc with cyan sparks beneath its battered composite armor.",
+    "color": "light_cyan",
+    "hp": 220,
+    "speed": 100,
+    "melee_skill": 7,
+    "melee_dice": 4,
+    "melee_dice_sides": 6,
+    "dodge": 3,
+    "armor_bash": 18,
+    "armor_cut": 30,
+    "armor_bullet": 45,
+    "upgrades": false,
+    "death_drops": "skyisland_bio_sentinel_drops"
+  },
+  {
+    "id": "mon_skyisland_warp_juggernaut",
+    "type": "MONSTER",
+    "copy-from": "mon_zombie_hulk",
+    "looks_like": "mon_zombie_hulk",
+    "name": { "str": "warp juggernaut" },
+    "description": "A towering monstrosity fused with slabs of military hull plating and pulsing warp crystals. Every footstep shakes the earth and sends static rippling through the air.",
+    "color": "pink",
+    "hp": 620,
+    "speed": 115,
+    "melee_skill": 7,
+    "melee_dice": 5,
+    "melee_dice_sides": 8,
+    "dodge": 1,
+    "armor_bash": 22,
+    "armor_cut": 34,
+    "armor_bullet": 50,
+    "upgrades": false,
+    "death_drops": "skyisland_warp_juggernaut_drops"
+  }
+]
