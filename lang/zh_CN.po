@@ -5445,3 +5445,401 @@ msgstr "失控的幽灵安保无人机与哨兵-lx 战斗单位封锁了一片�
 
 msgid "Alien mi-go brain blaster turrets have been deployed around a high-resonance anomaly. Destroy every unit for a huge warp shard bounty."
 msgstr "外星米-戈脑波炮塔被部署在了一处高共振异常点周围。摧毁所有单位即可赢得巨额扭曲碎片赏金。"
+
+# Phase 5D: Sky Island Residents, Workstations & Population Prosperity
+msgid "hearty sanctuary bento"
+msgid_plural "hearty sanctuary bentos"
+msgstr[0] "暖心空岛爱心便当"
+
+msgid "A lovingly packed multi-compartment lunchbox prepared jointly by your sanctuary island's maid and butler staff. Nutritious, comforting, and infused with subtle island preservation energy so it stays fresh on expeditions."
+msgstr "由避难空岛的女仆与管家团队精心烹制并分格装盒的丰盛爱心便当。营养均衡、暖胃舒心，还萦绕着空岛微弱的保鲜能量，带去远征也能长久保持新鲜。"
+
+msgid "Sanctuary Parting Blessing"
+msgstr "空岛临别祝福"
+
+msgid "The warm cheers and resonant prayers of your thriving Sky Island community bolster your body and spirit on this expedition."
+msgstr "繁荣空岛上居民们温暖的声援与共鸣祈愿正加持着你的体魄与精神，伴你踏上本次远征。"
+
+msgid "The resonant blessing of your Sky Island residents fills you with vigor!"
+msgstr "空岛居民们的共鸣祝福令你浑身充满了活力！"
+
+msgid "The parting blessing from your Sky Island gently fades."
+msgstr "来自空岛的临别祝福缓缓消散了。"
+
+msgid "Unassigned (Free / Standby)"
+msgstr "未分配岗位（自由待命）"
+
+msgid "Standby"
+msgstr "待命"
+
+msgid "Rests on the island with no workstation duties. Still counts toward Sky Island population prosperity milestones."
+msgstr "在空岛上自由休整，不承担工位职责，但依然计入空岛常驻人口与繁荣度里程碑。"
+
+msgid "Maid / Butler"
+msgstr "女仆 / 管家"
+
+msgid "Maid/Butler"
+msgstr "女仆/管家"
+
+msgid "Welcomes you home with hot meals and morale boosts, washes filthy gear, and mends damaged equipment. Assigning 2 or more unlocks Maid Corps Grand Hospitality (full gear masterwork repair + Hearty Sanctuary Bento)!"
+msgstr "为你奉上迎宾热餐与士气加成、清洗污秽衣物并缝补受损装备。指派 2 人及以上时解锁「女仆团盛情款待」（全身装备大师级精修 + 暖心空岛爱心便当）！"
+
+msgid "Greenhouse Gardener"
+msgstr "温室园丁"
+
+msgid "Gardener"
+msgstr "园丁"
+
+msgid "Automatically cultivates and harvests fresh vegetables, fruits, herbs, and seeds each cycle. Scales directly with your South Greenhouse tier (Lv 0-4) and Climate Control!"
+msgstr "每轮结算自动培育并收获新鲜蔬果、草药与作物种子。产量随南侧大温室等级（0-4 级）与恒温核心直接倍增！"
+
+msgid "Workshop Technician"
+msgstr "工坊技师"
+
+msgid "Technician"
+msgstr "技师"
+
+msgid "Manufactures ammunition, charged batteries, medical supplies, and crafting parts. Assigning 2 or more triggers collaborative R&D for bonus Material Tokens and Warp Shards!"
+msgstr "独立制造弹药、满电电池、医疗耗材与工程零件。指派 2 人及以上时触发「工坊联合研发」，额外产出物资代币并概率合成扭曲碎片！"
+
+msgid "Background Dispatcher"
+msgstr "后台派遣员"
+
+msgid "Dispatcher"
+msgstr "派遣员"
+
+msgid "Undertakes safe off-screen scavenging and rift expeditions on an independent queue, bringing back loot and steadily training native combat and survival skills without friendly-fire risks."
+msgstr "占用独立队列在后台安全执行物资搜寻与裂隙勘探，带回丰厚战利品并稳步提升原生战斗与生存技能，彻底告别实战误伤烦恼。"
+
+msgid "Food & Clean Water Foraging (1 Cycle)"
+msgstr "食品与净水搜寻（1 轮）"
+
+msgid "Food Foraging"
+msgstr "食品搜寻"
+
+msgid "Scavenges non-perishable rations, dried meat, protein drinks, and clean water. Trains Survival & Dodge."
+msgstr "搜寻耐储存口粮、肉干、蛋白饮品与干净饮水。锻炼生存与闪避技能。"
+
+msgid "Medical & Triage Run (1 Cycle)"
+msgstr "医疗物资搜寻（1 轮）"
+
+msgid "Medical Run"
+msgstr "医疗搜寻"
+
+msgid "Recovers bandages, disinfectant, painkillers, antibiotics, and first aid kits. Trains First Aid & Survival."
+msgstr "搜集绷带、消毒液、止痛药、抗生素与急救包。锻炼急救与生存技能。"
+
+msgid "Munitions & Ordnance Sweep (1 Cycle)"
+msgstr "弹药与军需搜寻（1 轮）"
+
+msgid "Munitions Sweep"
+msgstr "军需搜寻"
+
+msgid "Secures common and military-grade ammunition along with gunpowder. Trains Marksmanship & Rifles."
+msgstr "搜刮常规及军用制式弹药与火药。锻炼枪械与步枪技能。"
+
+msgid "Industrial & Electronic Salvage (1 Cycle)"
+msgstr "工业与电子零件拆解（1 轮）"
+
+msgid "Parts Salvage"
+msgstr "零件拆解"
+
+msgid "Strips machinery for scrap metal, electronic components, duct tape, and circuit modules. Trains Mechanics & Electronics."
+msgstr "拆解机械获取废金属、电子废料、强力胶带与高阶电路模块。锻炼机械与电子技能。"
+
+msgid "[5+ Pop] High-Tier Bio-Lab Infiltration (2 Cycles)"
+msgstr "[5人解锁] 高阶生化实验室潜入（2 轮）"
+
+msgid "Bio-Lab Infiltration"
+msgstr "生化实验室潜入"
+
+msgid "Delves into sealed BN bio-tech vaults for anesthetic kits, mutagens, purifiers, and rare CBMs. Trains Electronics, First Aid & Melee."
+msgstr "深入封存的生化科技密库，带回麻醉套件、诱变剂、净化剂与稀有 CBM 插件。锻炼电子、急救与近战技能。"
+
+msgid "[5+ Pop] High-Risk Warp Rift Expedition (2 Cycles)"
+msgstr "[5人解锁] 高危扭曲裂隙勘探（2 轮）"
+
+msgid "Warp Rift Expedition"
+msgstr "扭曲裂隙勘探"
+
+msgid "Braves unstable dimensional fractures to harvest Warp Shards, Material Tokens, and occasional Vortex Tokens. Trains Melee, Dodge & Marksmanship."
+msgstr "勇闯不稳定的维度裂隙，采集扭曲碎片、大量物资代币并小概率带回漩涡代币。锻炼近战、闪避与枪械技能。"
+
+msgid "Sworn Bond"
+msgstr "生死挚友"
+
+msgid "Devoted"
+msgstr "深切信赖"
+
+msgid "Trusted"
+msgstr "默契熟稔"
+
+msgid "Acquaintance"
+msgstr "初来乍到"
+
+msgid "Maid:%s | Gardener:%s | Tech:%s | Dispatch:%s"
+msgstr "女仆:%s | 园丁:%s | 技师:%s | 派遣:%s"
+
+msgid "Island Resident"
+msgstr "空岛居民"
+
+msgid "Welcome back to the sanctuary! Hot dishes are served and your equipment has been thoroughly polished!"
+msgstr "欢迎回到避难空岛！热腾腾的餐点已经备好，您的全身装备也已为您擦拭精修完毕！"
+
+msgid "Welcome home! Thank goodness you're safe—come warm up while I mend your gear."
+msgstr "欢迎回家！太好了您平安回来了——快先暖和一下，装备交给我来缝补吧。"
+
+msgid "Welcome back from your expedition. A warm meal and clean gear are ready for you."
+msgstr "远征辛苦了，欢迎归来。热餐和干净整洁的装备都为您准备好了。"
+
+msgid "Leave all the cooking and maintenance to me. Just promise you'll always come back in one piece!"
+msgstr "下厨和装备整备全都包在我身上。只要答应我，每次远征都一定要平安回来哦！"
+
+msgid "The quarters are spotless and the pantry is stocked. Let me know whenever you need care."
+msgstr "房间已经打扫得一尘不染，储藏室也整理妥当了。需要照料时随时吩咐我。"
+
+msgid "Look how lush these crops are! Living up here above the clouds almost makes you forget the apocalypse below."
+msgstr "快看这些作物长得多茂盛！住在这云端之上，简直快让人忘掉地下的末日了呢。"
+
+msgid "The soil and light up here are wonderful. Fresh produce will be waiting in storage for you."
+msgstr "空岛上的土壤和光照棒极了。新鲜收成的蔬果都会帮您存进居民仓库里。"
+
+msgid "I tuned the workbench tolerances twice over—our ammo and warp research output has never been better!"
+msgstr "我把工坊台面的精度重新校准了两遍——现在的弹药产能和扭曲研发效率前所未有地高！"
+
+msgid "Tools are calibrated. Keep bringing back materials and I'll keep the ammunition and batteries flowing."
+msgstr "工具都已校准完毕。尽管放心去搜集物资，弹药和满电电池就包在我身上。"
+
+msgid "I know the safe routes in and out of the rifts now. You focus on the big fights—I've got the supply runs covered!"
+msgstr "进出裂隙的安全路线我已经摸透了。硬仗尽管交给你，外围的物资补给线我全包了！"
+
+msgid "Gear checked and routes mapped. Assign me a sector anytime and I'll haul the loot straight back."
+msgstr "装备已检查，路线也标好了。随时给我指派片区，我保证把战利品稳稳带回来。"
+
+msgid "This floating island really feels like home now. Give the word whenever you have a job for me!"
+msgstr "这座浮空岛现在真的有家的感觉了。有什么活儿尽管开口交给我吧！"
+
+msgid "It's peaceful up here. Let me know if you'd like me assigned to a workstation."
+msgstr "上面真是安宁啊。如果想让我去哪个工位帮忙，随时告诉我一声。"
+
+msgid "You don't have any residents assigned as Maid / Butler yet."
+msgstr "你目前还没有指派任何居民担任「女仆 / 管家」。"
+
+msgid "[Maid Corps Grand Hospitality] %d staff served a lavish banquet, boosted morale, washed %d item(s), and masterwork-serviced %d piece(s) of gear!"
+msgstr "[女仆团盛情款待] %d 名女仆/管家为你奉上了丰盛晚宴、大幅提振士气，洗净了 %d 件污秽物品，并精修保养了 %d 件装备！"
+
+msgid "[Sanctuary Hospitality] %s served a hot meal, washed %d filthy item(s), and mended %d piece(s) of gear."
+msgstr "[空岛后勤款待] %s 为你端上了热腾腾的餐点，洗净了 %d 件污秽物品，并修补了 %d 件装备。"
+
+msgid "[Workshop R&D] Your technicians synthesized %d Warp Shard(s) and %d Material Tokens!"
+msgstr "[工坊联合研发] 你的技师团队成功合成了 %d 块扭曲碎片与 %d 枚物资代币！"
+
+msgid "[Trust Gift] %s slipped a special %s into the sanctuary storage box for you!"
+msgstr "[信赖心意回礼] %s 悄悄往居民仓库里为你多塞了一份 %s！"
+
+msgid "[Daily Sanctuary Production]"
+msgstr "[空岛每日驻守产出]"
+
+msgid "[Expedition Sanctuary Production]"
+msgstr "[远征归来驻守结算]"
+
+msgid "%s Residents completed their shifts (Dispatches finished: %d). Pending items in Resident Storage: %d. Collect them at the Heart of the Island!"
+msgstr "%s 居民们已完成本轮班次（完成派遣队列: %d 条）。居民仓库现有 %d 件待领物资，可前往岛屿之心一键领取！"
+
+msgid "Note: %d assigned island staff member(s) are currently set to Follow. Tell them to Guard on the island via standard dialogue if you want them to stay behind."
+msgstr "提示：当前有 %d 名已分配驻守岗位的居民仍处于「跟随」状态。若希望他们留守空岛，请在原版对话中吩咐其在此守卫。"
+
+msgid "[Prosperity 8+ Milestone] Your %d sanctuary residents send you off with a Sanctuary Parting Blessing (+1 STR/DEX/PER, +10 Speed for 60m)!"
+msgstr "[8人繁荣度里程碑] 岛上的 %d 名常驻居民为你献上「空岛临别祝福」（力量/敏捷/感知 +1，速度 +10，持续 60 分钟）！"
+
+msgid "[Prosperity 8+ Resonance] Your thriving island community resonates with your return, crystallizing %d bonus Warp Shard(s)!"
+msgstr "[8人繁荣度共鸣] 热闹繁荣的空岛社区与你的凯旋产生共鸣，额外凝结出了 %d 块扭曲碎片！"
+
+msgid "[Sanctuary Residents] Daily shift storage backlog is full (3/3 days). Claim pending items at the Heart of the Island or complete an expedition to resume daily auto-shifts."
+msgstr "[空岛居民] 每日自动班次存货已达积压上限（3/3 天）。请前往岛屿之心领取待领物资，或完成一次远征以恢复每日自动结算。"
+
+msgid "Resident Storage is currently empty."
+msgstr "居民仓库目前是空的。"
+
+msgid "Claimed %d item stack(s) from Resident Storage: %s"
+msgstr "已从居民仓库一键领取 %d 组物资：%s"
+
+msgid "Dispatch Assignment: %s (Aptitude: %s)"
+msgstr "后台派遣指派：%s（岗位契合度: %s）"
+
+msgid "Current Mission: %s (%d/%d cycle(s) remaining) | Auto-Repeat: %s"
+msgstr "当前派遣任务：%s（剩余 %d/%d 轮）| 自动续派：%s"
+
+msgid "ON"
+msgstr "开启"
+
+msgid "OFF"
+msgstr "关闭"
+
+msgid "Current Mission: Idle (Awaiting Orders) | Auto-Repeat: %s"
+msgstr "当前派遣任务：空闲（等待指派）| 自动续派：%s"
+
+msgid " [LOCKED: Needs 5 Residents]"
+msgstr " [未解锁：需 5 名常驻居民]"
+
+msgid "Toggle Auto-Repeat Same Route [%s]"
+msgstr "切换自动续派同一路线 [%s]"
+
+msgid "When enabled, this dispatcher automatically embarks on the same route again after delivering loot."
+msgstr "开启后，该派遣员在每次带回战利品后会自动无缝续派同一路线。"
+
+msgid "Cancel Current Dispatch"
+msgstr "取消当前派遣任务"
+
+msgid "Aborts the active off-screen mission immediately."
+msgstr "立即中止正在执行的后台派遣任务。"
+
+msgid "You need at least 5 permanent Sky Island residents to unlock High-Tier Bio-Lab and Warp Rift dispatches!"
+msgstr "你需要至少 5 名空岛常驻居民才能解锁「高阶生化实验室」与「高危扭曲裂隙」派遣路线！"
+
+msgid "%s embarked on background dispatch: %s (%d cycle(s))."
+msgstr "%s 已出发执行后台派遣：%s（耗时 %d 轮）。"
+
+msgid "%s is now standing by for new dispatch orders."
+msgstr "%s 已中止任务，正在待命等待新派遣指令。"
+
+msgid "Assign Workstation: %s"
+msgstr "指派驻守岗位：%s"
+
+msgid "%s [Aptitude: %s | %.2fx]%s"
+msgstr "%s [契合度: %s | %.2fx]%s"
+
+msgid "Assigned %s to: %s."
+msgstr "已将 %s 指派为：%s。"
+
+msgid "Tip: This resident is currently following you. Open Standard NPC Dialogue and tell them to guard here so they remain on the island during expeditions."
+msgstr "提示：该居民目前处于跟随状态。你可以通过「原版 NPC 对话」让其在此守卫，这样出征时他们就会安心留守空岛。"
+
+msgid "Resident Roster & Workstations (%d Residents)"
+msgstr "空岛居民名册与岗位调配（共 %d 人）"
+
+msgid "No allied residents are currently on your Sky Island.\nRecruit NPC allies during expeditions and bring them home to unlock workstation production and population prosperity bonuses!"
+msgstr "你的空岛上目前还没有常驻盟友居民。\n在远征中招募盟友 NPC 并将他们带回空岛，即可解锁四大驻守工位产能与人口繁荣度红利！"
+
+msgid " [Following]"
+msgstr " [跟随中]"
+
+msgid " [Guarding]"
+msgstr " [驻守中]"
+
+msgid " -> Idle"
+msgstr " -> 空闲"
+
+msgid "Aptitudes: %s\nCompleted Shifts: %d | Trust: %d (%s)\nSelect to reassign workstation role."
+msgstr "四岗契合度：%s\n累计完成班次：%d | 信赖度：%d（%s）\n选择此项以重新指派驻守岗位。"
+
+msgid "Background Dispatch Control (%d Dispatcher(s))"
+msgstr "后台派遣调度台（%d 名派遣员）"
+
+msgid "No residents are currently assigned as Background Dispatchers.\nAssign one or more allies to the Background Dispatcher role in the Resident Roster first!"
+msgstr "当前没有指派任何居民担任「后台派遣员」。\n请先在居民名册中将一名或多名盟友指派为后台派遣员！"
+
+msgid "Each Dispatcher operates an independent off-screen scavenging queue and trains native skills upon completion.\nHigh-Tier Bio-Lab & Warp Rift routes: %s"
+msgstr "每名派遣员独立运行一条后台搜寻队列，并在完成任务时自动提升原生技能经验。\n高阶生化实验室与扭曲裂隙路线：%s"
+
+msgid "UNLOCKED (5+ Population)"
+msgstr "已解锁（常驻人口 5+）"
+
+msgid "LOCKED (Requires 5 Island Residents)"
+msgstr "未解锁（需 5 名空岛常驻居民）"
+
+msgid "%s (%d/%d cycle(s) left, Repeat:%s)"
+msgstr "%s（剩余 %d/%d 轮，续派:%s）"
+
+msgid "Idle — Select to assign route"
+msgstr "空闲 — 点击指派路线"
+
+msgid "Permanent Resident Population: %d (Excludes 3 specialist merchants)"
+msgstr "空岛常驻居民人口：%d 人（不含 3 位专家商人）"
+
+msgid "Current Island Output Multiplier: %.2fx (+%d%%)"
+msgstr "当前全岛工位产出倍率：%.2fx（+%d%%）"
+
+msgid "Pending Storage Box Items: %d stack(s) (%d total items)"
+msgstr "居民仓库待领物资：%d 组（合计 %d 件）"
+
+msgid "=== Population Prosperity Milestones ==="
+msgstr "=== 空岛人口繁荣度里程碑 ==="
+
+msgid "1+ Resident: Unlocks Sanctuary Resident Manager & 4 Workstation Roles"
+msgstr "1+ 居民：开启「空岛居民总管」与四大驻守工位系统"
+
+msgid "3+ Residents: +25% Island Workstation Output & Homecoming Long Morale Boost"
+msgstr "3+ 居民：全岛工位产出 +25%，远征归来自动获得长效高士气"
+
+msgid "5+ Residents: +20% Expedition Extraction Material Tokens & Unlocks Bio-Lab / Warp Rift Dispatches"
+msgstr "5+ 居民：远征撤离物资代币 +20%，并解锁高阶生化实验室与扭曲裂隙派遣"
+
+msgid "8+ Residents: +50% Island Output, 1-2 Bonus Warp Shards per Expedition Win & 60m Parting Blessing"
+msgstr "8+ 居民：全岛产出 +50%、每次凯旋额外共鸣产出 1~2 扭曲碎片，并获 60 分钟出征临别祝福"
+
+msgid "9+ Residents: +10% Additional Island Workstation Output per extra resident (Linear Scaling)"
+msgstr "9+ 居民：每超出 1 人额外线性叠加 +10% 全岛工位产出倍率"
+
+msgid "=== Pending Items in Resident Storage ==="
+msgstr "=== 居民仓库待领物资明细 ==="
+
+msgid "Prosperity Milestones & Storage Preview"
+msgstr "繁荣度里程碑与待领仓库预览"
+
+msgid "Residents: %d | Prosperity Output: +%d%% | Extraction Tokens: +%d%%\nWorkstations — Maid/Butler: %d | Gardener: %d (Greenhouse Lv.%d) | Technician: %d | Dispatcher: %d (Active: %d)\nPending Storage Items: %d (%d stacks)"
+msgstr "常驻居民: %d 人 | 繁荣度产出加成: +%d%% | 撤离代币加成: +%d%%\n驻守工位 — 女仆/管家: %d | 温室园丁: %d (南温室 Lv.%d) | 工坊技师: %d | 后台派遣: %d (执行中: %d)\n仓库待领物资: %d 件 (%d 组)"
+
+msgid "Sky Island Resident Manager"
+msgstr "空岛居民总管"
+
+msgid "Claim All Pending Production & Dispatch Loot (%d items)"
+msgstr "一键领取全部驻守产出与派遣战利品（%d 件）"
+
+msgid "Assign Resident Workstations & View Aptitudes (%d residents)"
+msgstr "调配居民驻守岗位与查看契合度（%d 名居民）"
+
+msgid "Background Dispatch Control Board (%d active / %d dispatchers)"
+msgstr "后台派遣调度台（%d 进行中 / %d 名派遣员）"
+
+msgid "Enjoy Maid Corps Grand Hospitality (Banquet + Masterwork Gear Service)"
+msgstr "享用「女仆团盛情款待」（丰盛晚宴 + 全身装备大师级精修）"
+
+msgid "Request Maid / Butler Hospitality (Hot Meal + Wash & Mend Gear)"
+msgstr "请求女仆 / 管家后勤照料（迎宾热餐 + 装备清洗缝补）"
+
+msgid "View Prosperity Milestones & Pending Storage Details"
+msgstr "查看繁荣度里程碑与仓库待领明细"
+
+msgid "%s — Sky Island Resident"
+msgstr "%s — 空岛常驻居民"
+
+msgid "Role: %s\nTrust: %d (%s) | Shifts Completed: %d\nAptitudes: %s"
+msgstr "当前岗位：%s\n信赖度：%d（%s）| 累计班次：%d\n四岗契合度：%s"
+
+msgid "Change Workstation Role"
+msgstr "切换驻守岗位"
+
+msgid "Configure Background Dispatch Route"
+msgstr "配置后台派遣路线"
+
+msgid "Receive Hospitality & Equipment Care"
+msgstr "接受餐饮款待与装备洗护修整"
+
+msgid "Claim All Pending Island Production (%d items)"
+msgstr "一键领取全岛待领产出（%d 件）"
+
+msgid "Chat & Check In"
+msgstr "日常寒暄与问候"
+
+msgid "Standard NPC Dialogue (Orders / Follow / Guard / Trade)"
+msgstr "原版 NPC 对话（指令 / 跟随 / 在此守卫 / 交易）"
+
+msgid "You spend a warm moment chatting with %s. (Trust +2)"
+msgstr "你与 %s 温馨地聊了一会儿家常。（信赖度 +2）"
+
+msgid "You've returned home safely! Earned %d material tokens (%.1fx Challenge + 20%% Prosperity Bonus!)."
+msgstr "你已安全返回空岛！获得 %d 枚物资代币（%.1fx 挑战奖励 + 20%% 繁荣度加成！）。"
+
+msgid "You've returned home safely! Earned %d material tokens (+20%% Prosperity Bonus!)."
+msgstr "你已安全返回空岛！获得 %d 枚物资代币（+20%% 繁荣度加成！）。"
