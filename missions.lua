@@ -118,14 +118,30 @@ local function get_scout_suffix(storage)
   end
 end
 
+-- Reveal extra overmap tiles around a mission/exit target for Scouting 1-8
+local function reveal_mission_target(target, storage)
+  if not target or not overmapbuffer or type(overmapbuffer.set_seen) ~= "function" then
+    return
+  end
+  local scouting_level = math.max(0, math.min(8, storage.scouting_unlocked or 0))
+  if scouting_level <= 0 then return end
+  local radius = scouting_level
+  for dx = -radius, radius do
+    for dy = -radius, radius do
+      local pos = TripointAbsOmt.new(target.x + dx, target.y + dy, target.z)
+      overmapbuffer.set_seen(pos, true)
+    end
+  end
+end
+
 -- Create extraction mission(s)
--- With multiple_exits upgrade, spawns 2 exit portals
+-- Base: 1 exit portal; exits upgrades 1-4 unlock up to 5 exit portals
 function missions.create_extraction_mission(center_omt, storage)
   local player = gapi.get_avatar()
   if not player then return end
 
-  local multiple_exits = storage.multiple_exits_unlocked or 0
-  local num_exits = multiple_exits >= 1 and 2 or 1
+  local multiple_exits = math.max(0, math.min(4, storage.multiple_exits_unlocked or 0))
+  local num_exits = 1 + multiple_exits
 
   -- Select mission type based on raid length and scouting level
   local raid_suffix = get_raid_suffix(storage)
@@ -148,6 +164,7 @@ function missions.create_extraction_mission(center_omt, storage)
       end
       -- Get actual target location from mission
       local target = new_mission:get_target_point()
+      reveal_mission_target(target, storage)
       util.debug_log(string.format("Created extraction mission %d at: %d, %d, %d", i, target.x, target.y, target.z))
 
       -- Store first exit location for tracking
@@ -232,6 +249,7 @@ function missions.create_bonus_mission(center_omt, storage)
     gapi.add_msg(string.format(locale.gettext("Bonus Mission: %s!"), selected.name))
     if selected.has_target then
       local target = new_mission:get_target_point()
+      reveal_mission_target(target, storage)
       util.debug_log(string.format("Created bonus mission at: %d, %d, %d", target.x, target.y, target.z))
     end
   else

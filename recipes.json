@@ -10,9 +10,25 @@
     "time": "1 s",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_infinitree", -1 ] ] ],
-    "components": [ [ [ "skyisland_material_token", 6 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_infinitree",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_material_token",
+          6
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "2x4",
@@ -25,10 +41,26 @@
     "time": "1 s",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_infinitree", -1 ] ] ],
-    "components": [ [ [ "skyisland_material_token", 1 ] ] ],
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_infinitree",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_material_token",
+          1
+        ]
+      ]
+    ],
     "result_mult": 2,
-    "flags": [ "BLIND_EASY" ]
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "stick_long",
@@ -41,9 +73,25 @@
     "time": "1 s",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_infinitree", -1 ] ] ],
-    "components": [ [ [ "skyisland_material_token", 1 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_infinitree",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_material_token",
+          1
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "wood_panel",
@@ -56,10 +104,26 @@
     "time": "1 s",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_infinitree", -1 ] ] ],
-    "components": [ [ [ "skyisland_material_token", 5 ] ] ],
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_infinitree",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_material_token",
+          5
+        ]
+      ]
+    ],
     "result_mult": 2,
-    "flags": [ "BLIND_EASY" ]
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "wood_beam",
@@ -72,9 +136,25 @@
     "time": "1 s",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_infinitree", -1 ] ] ],
-    "components": [ [ [ "skyisland_material_token", 10 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_infinitree",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_material_token",
+          10
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "scrap_copper",
@@ -87,9 +167,25 @@
     "time": "1 s",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_infinityore", -1 ] ] ],
-    "components": [ [ [ "skyisland_material_token", 6 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_infinityore",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_material_token",
+          6
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "pipe",
@@ -102,9 +198,25 @@
     "time": "1 s",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_infinityore", -1 ] ] ],
-    "components": [ [ [ "skyisland_material_token", 3 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_infinityore",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_material_token",
+          3
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "nail",
@@ -117,9 +229,25 @@
     "time": "1 s",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_infinityore", -1 ] ] ],
-    "components": [ [ [ "skyisland_material_token", 5 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_infinityore",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_material_token",
+          5
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "wire",
@@ -132,9 +260,25 @@
     "time": "1 s",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_infinityore", -1 ] ] ],
-    "components": [ [ [ "skyisland_material_token", 1 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_infinityore",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_material_token",
+          1
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "adobe_brick",
@@ -147,9 +291,25 @@
     "time": "1 s",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_infinitystone", -1 ] ] ],
-    "components": [ [ [ "skyisland_material_token", 1 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_infinitystone",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_material_token",
+          1
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "brick",
@@ -162,9 +322,25 @@
     "time": "1 s",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_infinitystone", -1 ] ] ],
-    "components": [ [ [ "skyisland_material_token", 1 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_infinitystone",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_material_token",
+          1
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "material_cement",
@@ -177,9 +353,25 @@
     "time": "1 s",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_infinitystone", -1 ] ] ],
-    "components": [ [ [ "skyisland_material_token", 3 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_infinitystone",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_material_token",
+          3
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "material_sand",
@@ -192,10 +384,26 @@
     "time": "1 s",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_infinitystone", -1 ] ] ],
-    "components": [ [ [ "skyisland_material_token", 1 ] ] ],
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_infinitystone",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_material_token",
+          1
+        ]
+      ]
+    ],
     "result_mult": 5,
-    "flags": [ "BLIND_EASY" ]
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "clay_lump",
@@ -208,9 +416,25 @@
     "time": "1 s",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_infinitystone", -1 ] ] ],
-    "components": [ [ [ "skyisland_material_token", 1 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_infinitystone",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_material_token",
+          1
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "material_soil",
@@ -223,10 +447,26 @@
     "time": "1 s",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_infinitystone", -1 ] ] ],
-    "components": [ [ [ "skyisland_material_token", 1 ] ] ],
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_infinitystone",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_material_token",
+          1
+        ]
+      ]
+    ],
     "result_mult": 5,
-    "flags": [ "BLIND_EASY" ]
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "material_limestone",
@@ -239,9 +479,25 @@
     "time": "1 s",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_infinitystone", -1 ] ] ],
-    "components": [ [ [ "skyisland_material_token", 5 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_infinitystone",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_material_token",
+          5
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "rock",
@@ -254,9 +510,25 @@
     "time": "1 s",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_infinitystone", -1 ] ] ],
-    "components": [ [ [ "skyisland_material_token", 2 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_infinitystone",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_material_token",
+          2
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "scrap",
@@ -269,10 +541,26 @@
     "time": "1 s",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_infinityore", -1 ] ] ],
-    "components": [ [ [ "skyisland_material_token", 1 ] ] ],
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_infinityore",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_material_token",
+          1
+        ]
+      ]
+    ],
     "result_mult": 5,
-    "flags": [ "BLIND_EASY" ]
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "steel_chunk",
@@ -285,9 +573,25 @@
     "time": "1 s",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_infinityore", -1 ] ] ],
-    "components": [ [ [ "skyisland_material_token", 1 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_infinityore",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_material_token",
+          1
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "steel_lump",
@@ -300,9 +604,25 @@
     "time": "1 s",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_infinityore", -1 ] ] ],
-    "components": [ [ [ "skyisland_material_token", 4 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_infinityore",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_material_token",
+          4
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "sheet_metal",
@@ -315,9 +635,25 @@
     "time": "1 s",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_infinityore", -1 ] ] ],
-    "components": [ [ [ "skyisland_material_token", 20 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_infinityore",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_material_token",
+          20
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "frame",
@@ -330,9 +666,25 @@
     "time": "1 s",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_infinityore", -1 ] ] ],
-    "components": [ [ [ "skyisland_material_token", 100 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_infinityore",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_material_token",
+          100
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "hdframe",
@@ -345,9 +697,25 @@
     "time": "1 s",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_infinityore", -1 ] ] ],
-    "components": [ [ [ "skyisland_material_token", 250 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_infinityore",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_material_token",
+          250
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_folded_infinitree",
@@ -360,13 +728,44 @@
     "autolearn": true,
     "reversible": false,
     "components": [
-      [ [ "skyisland_warp_shard", 3 ] ],
-      [ [ "2x4", 2 ] ],
-      [ [ "stick_long", 1 ], [ "stick", 2 ] ],
-      [ [ "ash", 100 ] ],
-      [ [ "splinter", 4 ] ]
+      [
+        [
+          "skyisland_warp_shard",
+          3
+        ]
+      ],
+      [
+        [
+          "2x4",
+          2
+        ]
+      ],
+      [
+        [
+          "stick_long",
+          1
+        ],
+        [
+          "stick",
+          2
+        ]
+      ],
+      [
+        [
+          "ash",
+          100
+        ]
+      ],
+      [
+        [
+          "splinter",
+          4
+        ]
+      ]
     ],
-    "flags": [ "BLIND_EASY" ]
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_folded_infinitystone",
@@ -379,13 +778,44 @@
     "autolearn": true,
     "reversible": false,
     "components": [
-      [ [ "skyisland_warp_shard", 3 ] ],
-      [ [ "rock", 10 ] ],
-      [ [ "clay_lump", 5 ], [ "material_sand", 20 ] ],
-      [ [ "sharp_rock", 4 ] ],
-      [ [ "material_soil", 2 ] ]
+      [
+        [
+          "skyisland_warp_shard",
+          3
+        ]
+      ],
+      [
+        [
+          "rock",
+          10
+        ]
+      ],
+      [
+        [
+          "clay_lump",
+          5
+        ],
+        [
+          "material_sand",
+          20
+        ]
+      ],
+      [
+        [
+          "sharp_rock",
+          4
+        ]
+      ],
+      [
+        [
+          "material_soil",
+          2
+        ]
+      ]
     ],
-    "flags": [ "BLIND_EASY" ]
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_folded_infinityore",
@@ -398,13 +828,52 @@
     "autolearn": true,
     "reversible": false,
     "components": [
-      [ [ "skyisland_warp_shard", 3 ] ],
-      [ [ "scrap", 20 ], [ "steel_chunk", 4 ], [ "steel_lump", 1 ] ],
-      [ [ "pipe", 2 ], [ "wire", 6 ] ],
-      [ [ "sheet_metal_small", 10 ] ],
-      [ [ "nail", 40 ] ]
+      [
+        [
+          "skyisland_warp_shard",
+          3
+        ]
+      ],
+      [
+        [
+          "scrap",
+          20
+        ],
+        [
+          "steel_chunk",
+          4
+        ],
+        [
+          "steel_lump",
+          1
+        ]
+      ],
+      [
+        [
+          "pipe",
+          2
+        ],
+        [
+          "wire",
+          6
+        ]
+      ],
+      [
+        [
+          "sheet_metal_small",
+          10
+        ]
+      ],
+      [
+        [
+          "nail",
+          40
+        ]
+      ]
     ],
-    "flags": [ "BLIND_EASY" ]
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_proof_determination",
@@ -415,12 +884,41 @@
     "difficulty": 3,
     "time": "15 m",
     "autolearn": true,
-    "book_learn": [  ],
+    "book_learn": [],
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
-    "qualities": [ { "id": "HAMMER", "level": 2 }, { "id": "SAW_W", "level": 2 }, { "id": "WRENCH", "level": 2 } ],
-    "components": [ [ [ "skyisland_warp_shard", 2 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "HAMMER",
+        "level": 2
+      },
+      {
+        "id": "SAW_W",
+        "level": 2
+      },
+      {
+        "id": "WRENCH",
+        "level": 2
+      }
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          2
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_proof_mastery",
@@ -431,12 +929,41 @@
     "difficulty": 5,
     "time": "15 m",
     "autolearn": true,
-    "book_learn": [  ],
+    "book_learn": [],
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
-    "qualities": [ { "id": "BUTCHER", "level": 16 }, { "id": "CUT_FINE", "level": 2 }, { "id": "PRY", "level": 2 } ],
-    "components": [ [ [ "skyisland_warp_shard", 4 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "qualities": [
+      {
+        "id": "BUTCHER",
+        "level": 16
+      },
+      {
+        "id": "CUT_FINE",
+        "level": 2
+      },
+      {
+        "id": "PRY",
+        "level": 2
+      }
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          4
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_upgradekey_stability1",
@@ -448,15 +975,69 @@
     "time": "15 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
-    "components": [
-      [ [ "antibiotics", 4 ], [ "weak_antibiotic", 8 ], [ "strong_antibiotic", 2 ] ],
-      [ [ "skyisland_warp_shard", 3 ] ],
-      [ [ "antifungal", 4 ] ],
-      [ [ "weed", 10 ], [ "poppy_pain", 10 ], [ "poppy_sleep", 10 ] ],
-      [ [ "amplifier", 5 ], [ "e_scrap", 20 ] ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
     ],
-    "flags": [ "BLIND_EASY" ]
+    "components": [
+      [
+        [
+          "antibiotics",
+          4
+        ],
+        [
+          "weak_antibiotic",
+          8
+        ],
+        [
+          "strong_antibiotic",
+          2
+        ]
+      ],
+      [
+        [
+          "skyisland_warp_shard",
+          3
+        ]
+      ],
+      [
+        [
+          "antifungal",
+          4
+        ]
+      ],
+      [
+        [
+          "weed",
+          10
+        ],
+        [
+          "poppy_pain",
+          10
+        ],
+        [
+          "poppy_sleep",
+          10
+        ]
+      ],
+      [
+        [
+          "amplifier",
+          5
+        ],
+        [
+          "e_scrap",
+          20
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_upgradekey_stability2",
@@ -468,15 +1049,61 @@
     "time": "15 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
-    "components": [
-      [ [ "water_clean", 20 ] ],
-      [ [ "skyisland_warp_shard", 5 ] ],
-      [ [ "bleach", 4 ], [ "lye_powder", 8 ] ],
-      [ [ "royal_jelly", 2 ], [ "chem_ethanol", 10 ] ],
-      [ [ "aspirin", 20 ], [ "codeine", 10 ] ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
     ],
-    "flags": [ "BLIND_EASY" ]
+    "components": [
+      [
+        [
+          "water_clean",
+          20
+        ]
+      ],
+      [
+        [
+          "skyisland_warp_shard",
+          5
+        ]
+      ],
+      [
+        [
+          "bleach",
+          4
+        ],
+        [
+          "lye_powder",
+          8
+        ]
+      ],
+      [
+        [
+          "royal_jelly",
+          2
+        ],
+        [
+          "chem_ethanol",
+          10
+        ]
+      ],
+      [
+        [
+          "aspirin",
+          20
+        ],
+        [
+          "codeine",
+          10
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_upgradekey_stability3",
@@ -488,15 +1115,61 @@
     "time": "15 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
-    "components": [
-      [ [ "mutagen", 1 ], [ "purifier", 1 ] ],
-      [ [ "skyisland_warp_shard", 8 ] ],
-      [ [ "chem_hydrogen_peroxide", 4 ], [ "oxy_powder", 4 ] ],
-      [ [ "morphine", 5 ], [ "oxycodone", 5 ] ],
-      [ [ "blood", 8 ] ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
     ],
-    "flags": [ "BLIND_EASY" ]
+    "components": [
+      [
+        [
+          "mutagen",
+          1
+        ],
+        [
+          "purifier",
+          1
+        ]
+      ],
+      [
+        [
+          "skyisland_warp_shard",
+          8
+        ]
+      ],
+      [
+        [
+          "chem_hydrogen_peroxide",
+          4
+        ],
+        [
+          "oxy_powder",
+          4
+        ]
+      ],
+      [
+        [
+          "morphine",
+          5
+        ],
+        [
+          "oxycodone",
+          5
+        ]
+      ],
+      [
+        [
+          "blood",
+          8
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_upgradekey_scouting1",
@@ -508,15 +1181,65 @@
     "time": "15 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
-    "components": [
-      [ [ "glasses_eye", 1 ], [ "glasses_bifocal", 1 ], [ "glasses_reading", 1 ] ],
-      [ [ "pipe", 1 ] ],
-      [ [ "wire", 5 ] ],
-      [ [ "tinder", 5 ], [ "paper", 20 ] ],
-      [ [ "string_36", 1 ], [ "cordage_6", 2 ] ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
     ],
-    "flags": [ "BLIND_EASY" ]
+    "components": [
+      [
+        [
+          "glasses_eye",
+          1
+        ],
+        [
+          "glasses_bifocal",
+          1
+        ],
+        [
+          "glasses_reading",
+          1
+        ]
+      ],
+      [
+        [
+          "pipe",
+          1
+        ]
+      ],
+      [
+        [
+          "wire",
+          5
+        ]
+      ],
+      [
+        [
+          "tinder",
+          5
+        ],
+        [
+          "paper",
+          20
+        ]
+      ],
+      [
+        [
+          "string_36",
+          1
+        ],
+        [
+          "cordage_6",
+          2
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_upgradekey_scouting2",
@@ -528,15 +1251,61 @@
     "time": "15 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
-    "components": [
-      [ [ "binoculars", 1 ], [ "survivor_scope", 1 ] ],
-      [ [ "skyisland_warp_shard", 4 ] ],
-      [ [ "lens", 2 ], [ "lens_small", 4 ] ],
-      [ [ "canteen", 1 ], [ "bottle_plastic", 4 ] ],
-      [ [ "duct_tape", 50 ] ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
     ],
-    "flags": [ "BLIND_EASY" ]
+    "components": [
+      [
+        [
+          "binoculars",
+          1
+        ],
+        [
+          "survivor_scope",
+          1
+        ]
+      ],
+      [
+        [
+          "skyisland_warp_shard",
+          4
+        ]
+      ],
+      [
+        [
+          "lens",
+          2
+        ],
+        [
+          "lens_small",
+          4
+        ]
+      ],
+      [
+        [
+          "canteen",
+          1
+        ],
+        [
+          "bottle_plastic",
+          4
+        ]
+      ],
+      [
+        [
+          "duct_tape",
+          50
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_upgradekey_exits1",
@@ -548,14 +1317,71 @@
     "time": "15 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
-    "components": [
-      [ [ "roller_blades", 1 ], [ "rollerskates", 1 ], [ "roller_shoes_on", 1 ] ],
-      [ [ "jacket_windbreaker", 1 ], [ "jacket_light", 1 ], [ "trenchcoat", 1 ] ],
-      [ [ "crowbar", 1 ], [ "makeshift_crowbar", 1 ] ],
-      [ [ "shorts", 1 ], [ "shorts_cargo", 1 ], [ "pants_cargo", 1 ] ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
     ],
-    "flags": [ "BLIND_EASY" ]
+    "components": [
+      [
+        [
+          "roller_blades",
+          1
+        ],
+        [
+          "rollerskates",
+          1
+        ],
+        [
+          "roller_shoes_on",
+          1
+        ]
+      ],
+      [
+        [
+          "jacket_windbreaker",
+          1
+        ],
+        [
+          "jacket_light",
+          1
+        ],
+        [
+          "trenchcoat",
+          1
+        ]
+      ],
+      [
+        [
+          "crowbar",
+          1
+        ],
+        [
+          "makeshift_crowbar",
+          1
+        ]
+      ],
+      [
+        [
+          "shorts",
+          1
+        ],
+        [
+          "shorts_cargo",
+          1
+        ],
+        [
+          "pants_cargo",
+          1
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_upgradekey_raidlength1",
@@ -567,15 +1393,77 @@
     "time": "15 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
-    "components": [
-      [ [ "mask_gas", 1 ], [ "mask_filter", 1 ], [ "rebreather_xl", 1 ] ],
-      [ [ "skyisland_warp_shard", 1 ] ],
-      [ [ "backpack", 4 ], [ "backpack_leather", 4 ], [ "rucksack", 2 ] ],
-      [ [ "granola", 6 ], [ "protein_bar_evac", 6 ], [ "mre_beef_box", 2 ] ],
-      [ [ "water_clean", 10 ], [ "water_mineral", 5 ] ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
     ],
-    "flags": [ "BLIND_EASY" ]
+    "components": [
+      [
+        [
+          "mask_gas",
+          1
+        ],
+        [
+          "mask_filter",
+          1
+        ],
+        [
+          "rebreather_xl",
+          1
+        ]
+      ],
+      [
+        [
+          "skyisland_warp_shard",
+          1
+        ]
+      ],
+      [
+        [
+          "backpack",
+          4
+        ],
+        [
+          "backpack_leather",
+          4
+        ],
+        [
+          "rucksack",
+          2
+        ]
+      ],
+      [
+        [
+          "granola",
+          6
+        ],
+        [
+          "protein_bar_evac",
+          6
+        ],
+        [
+          "mre_beef_box",
+          2
+        ]
+      ],
+      [
+        [
+          "water_clean",
+          10
+        ],
+        [
+          "water_mineral",
+          5
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_upgradekey_raidlength2",
@@ -587,15 +1475,57 @@
     "time": "15 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
-    "components": [
-      [ [ "rebreather_xl", 1 ], [ "mask_gas", 2 ] ],
-      [ [ "skyisland_warp_shard", 3 ] ],
-      [ [ "sleeping_bag", 1 ] ],
-      [ [ "tent_kit", 1 ], [ "shelter_kit", 1 ] ],
-      [ [ "water_purifier", 1 ] ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
     ],
-    "flags": [ "BLIND_EASY" ]
+    "components": [
+      [
+        [
+          "rebreather_xl",
+          1
+        ],
+        [
+          "mask_gas",
+          2
+        ]
+      ],
+      [
+        [
+          "skyisland_warp_shard",
+          3
+        ]
+      ],
+      [
+        [
+          "sleeping_bag",
+          1
+        ]
+      ],
+      [
+        [
+          "tent_kit",
+          1
+        ],
+        [
+          "shelter_kit",
+          1
+        ]
+      ],
+      [
+        [
+          "water_purifier",
+          1
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_upgradekey_basements",
@@ -607,16 +1537,78 @@
     "time": "15 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
     "//": "Basement items: plushies, board games, cards - things found in home basements",
     "components": [
-      [ [ "skyisland_warp_shard", 1 ] ],
-      [ [ "bodypillow", 2 ], [ "teddy_bear", 4 ], [ "shark_plush", 4 ] ],
-      [ [ "chess", 1 ], [ "checkers", 1 ], [ "monopoly", 1 ] ],
-      [ [ "cards_magic", 1 ], [ "deck_of_cards", 2 ] ],
-      [ [ "catan", 1 ], [ "dnd", 1 ], [ "battleship", 1 ] ]
+      [
+        [
+          "skyisland_warp_shard",
+          1
+        ]
+      ],
+      [
+        [
+          "bodypillow",
+          2
+        ],
+        [
+          "teddy_bear",
+          4
+        ],
+        [
+          "shark_plush",
+          4
+        ]
+      ],
+      [
+        [
+          "chess",
+          1
+        ],
+        [
+          "checkers",
+          1
+        ],
+        [
+          "monopoly",
+          1
+        ]
+      ],
+      [
+        [
+          "cards_magic",
+          1
+        ],
+        [
+          "deck_of_cards",
+          2
+        ]
+      ],
+      [
+        [
+          "catan",
+          1
+        ],
+        [
+          "dnd",
+          1
+        ],
+        [
+          "battleship",
+          1
+        ]
+      ]
     ],
-    "flags": [ "BLIND_EASY" ]
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_upgradekey_roofs",
@@ -628,17 +1620,72 @@
     "time": "15 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
     "//": "Rooftop items: scopes, bird-related items, climbing gear",
     "components": [
-      [ [ "skyisland_warp_shard", 1 ] ],
-      [ [ "survivor_scope", 1 ], [ "rifle_scope", 1 ], [ "binoculars", 1 ] ],
-      [ [ "golf_club", 1 ], [ "golf_bag", 1 ] ],
-      [ [ "feather", 40 ], [ "down_feather", 40 ] ],
-      [ [ "stepladder", 1 ] ],
-      [ [ "camp_chair", 1 ] ]
+      [
+        [
+          "skyisland_warp_shard",
+          1
+        ]
+      ],
+      [
+        [
+          "survivor_scope",
+          1
+        ],
+        [
+          "rifle_scope",
+          1
+        ],
+        [
+          "binoculars",
+          1
+        ]
+      ],
+      [
+        [
+          "golf_club",
+          1
+        ],
+        [
+          "golf_bag",
+          1
+        ]
+      ],
+      [
+        [
+          "feather",
+          40
+        ],
+        [
+          "down_feather",
+          40
+        ]
+      ],
+      [
+        [
+          "stepladder",
+          1
+        ]
+      ],
+      [
+        [
+          "camp_chair",
+          1
+        ]
+      ]
     ],
-    "flags": [ "BLIND_EASY" ]
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_upgradekey_labs",
@@ -650,17 +1697,68 @@
     "time": "15 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
     "//": "Lab items: science ID, plutonium, cutting tools, mutagens - dangerous lab equipment",
     "components": [
-      [ [ "skyisland_warp_shard", 2 ] ],
-      [ [ "id_science", 1 ] ],
-      [ [ "plut_cell", 3 ] ],
-      [ [ "oxy_torch", 1 ] ],
-      [ [ "mutagen", 2 ], [ "iv_mutagen", 1 ] ],
-      [ [ "jackhammer", 1 ], [ "elec_jackhammer", 1 ], [ "pickaxe", 1 ] ]
+      [
+        [
+          "skyisland_warp_shard",
+          2
+        ]
+      ],
+      [
+        [
+          "id_science",
+          1
+        ]
+      ],
+      [
+        [
+          "plut_cell",
+          3
+        ]
+      ],
+      [
+        [
+          "oxy_torch",
+          1
+        ]
+      ],
+      [
+        [
+          "mutagen",
+          2
+        ],
+        [
+          "iv_mutagen",
+          1
+        ]
+      ],
+      [
+        [
+          "jackhammer",
+          1
+        ],
+        [
+          "elec_jackhammer",
+          1
+        ],
+        [
+          "pickaxe",
+          1
+        ]
+      ]
     ],
-    "flags": [ "BLIND_EASY" ]
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_upgradekey_scouting_clairvoyance1",
@@ -672,15 +1770,60 @@
     "time": "15 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
     "//": "Psychic and death items: notes, corpse parts, candles",
     "components": [
-      [ [ "skyisland_warp_shard", 2 ] ],
-      [ [ "novel_drama", 2 ], [ "novel_mystery", 1 ], [ "deck_of_cards", 2 ] ],
-      [ [ "bone_human", 5 ], [ "cured_pelt", 2 ], [ "etched_skull", 1 ] ],
-      [ [ "candle", 10 ] ]
+      [
+        [
+          "skyisland_warp_shard",
+          2
+        ]
+      ],
+      [
+        [
+          "novel_drama",
+          2
+        ],
+        [
+          "novel_mystery",
+          1
+        ],
+        [
+          "deck_of_cards",
+          2
+        ]
+      ],
+      [
+        [
+          "bone_human",
+          5
+        ],
+        [
+          "cured_pelt",
+          2
+        ],
+        [
+          "etched_skull",
+          1
+        ]
+      ],
+      [
+        [
+          "candle",
+          10
+        ]
+      ]
     ],
-    "flags": [ "BLIND_EASY" ]
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_upgradekey_scouting_clairvoyance2",
@@ -692,15 +1835,60 @@
     "time": "15 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
     "//": "Observer items: camera, optics, detection tools",
     "components": [
-      [ [ "skyisland_warp_shard", 3 ] ],
-      [ [ "camera_pro", 1 ], [ "camera", 1 ], [ "cell_phone", 1 ] ],
-      [ [ "binoculars", 1 ], [ "survivor_scope", 1 ] ],
-      [ [ "geiger_off", 1 ], [ "electrohack", 1 ] ]
+      [
+        [
+          "skyisland_warp_shard",
+          3
+        ]
+      ],
+      [
+        [
+          "camera_pro",
+          1
+        ],
+        [
+          "camera",
+          1
+        ],
+        [
+          "cell_phone",
+          1
+        ]
+      ],
+      [
+        [
+          "binoculars",
+          1
+        ],
+        [
+          "survivor_scope",
+          1
+        ]
+      ],
+      [
+        [
+          "geiger_off",
+          1
+        ],
+        [
+          "electrohack",
+          1
+        ]
+      ]
     ],
-    "flags": [ "BLIND_EASY" ]
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_upgradekey_bonusmissions1",
@@ -712,9 +1900,39 @@
     "time": "15 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ], [ [ "pen", -1 ], [ "permanent_marker", 10 ], [ "survival_marker", 10 ] ] ],
-    "components": [ [ [ "paper", 1 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ],
+      [
+        [
+          "pen",
+          -1
+        ],
+        [
+          "permanent_marker",
+          10
+        ],
+        [
+          "survival_marker",
+          10
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "paper",
+          1
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_upgradekey_bonusmissions2",
@@ -726,14 +1944,57 @@
     "time": "15 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ], [ [ "pen", -1 ], [ "permanent_marker", 10 ], [ "survival_marker", 10 ] ] ],
-    "components": [
-      [ [ "skyisland_warp_shard", 3 ] ],
-      [ [ "paper", 1 ] ],
-      [ [ "blood_tainted_concentrate", 1 ] ],
-      [ [ "survnote", 1 ] ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ],
+      [
+        [
+          "pen",
+          -1
+        ],
+        [
+          "permanent_marker",
+          10
+        ],
+        [
+          "survival_marker",
+          10
+        ]
+      ]
     ],
-    "flags": [ "BLIND_EASY" ]
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          3
+        ]
+      ],
+      [
+        [
+          "paper",
+          1
+        ]
+      ],
+      [
+        [
+          "blood_tainted_concentrate",
+          1
+        ]
+      ],
+      [
+        [
+          "survnote",
+          1
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_upgradekey_bonusmissions3",
@@ -745,14 +2006,57 @@
     "time": "15 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ], [ [ "pen", -1 ], [ "permanent_marker", 10 ], [ "survival_marker", 10 ] ] ],
-    "components": [
-      [ [ "skyisland_warp_shard", 6 ] ],
-      [ [ "paper", 1 ] ],
-      [ [ "gold_small", 20 ] ],
-      [ [ "gunpowder", 100 ] ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ],
+      [
+        [
+          "pen",
+          -1
+        ],
+        [
+          "permanent_marker",
+          10
+        ],
+        [
+          "survival_marker",
+          10
+        ]
+      ]
     ],
-    "flags": [ "BLIND_EASY" ]
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          6
+        ]
+      ],
+      [
+        [
+          "paper",
+          1
+        ]
+      ],
+      [
+        [
+          "gold_small",
+          20
+        ]
+      ],
+      [
+        [
+          "gunpowder",
+          100
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_upgradekey_bonusmissions4",
@@ -764,15 +2068,57 @@
     "time": "15 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ], [ [ "pen", -1 ], [ "permanent_marker", 10 ], [ "survival_marker", 10 ] ] ],
-    "components": [ [ [ "skyisland_warp_shard", 9 ] ] ],
-    "using": [
-      [ "blacksmithing_standard", 1 ],
-      [ "sewing_standard", 1 ],
-      [ "mutagen_production_standard", 1 ],
-      [ "soldering_standard", 1 ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ],
+      [
+        [
+          "pen",
+          -1
+        ],
+        [
+          "permanent_marker",
+          10
+        ],
+        [
+          "survival_marker",
+          10
+        ]
+      ]
     ],
-    "flags": [ "BLIND_EASY" ]
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          9
+        ]
+      ]
+    ],
+    "using": [
+      [
+        "blacksmithing_standard",
+        1
+      ],
+      [
+        "sewing_standard",
+        1
+      ],
+      [
+        "mutagen_production_standard",
+        1
+      ],
+      [
+        "soldering_standard",
+        1
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_upgradekey_bonusmissions5",
@@ -785,19 +2131,78 @@
     "autolearn": true,
     "reversible": false,
     "tools": [
-      [ [ "skyisland_fakeitem_heart", -1 ] ],
-      [ [ "pen", -1 ], [ "permanent_marker", 10 ], [ "survival_marker", 10 ] ],
-      [ [ "bio_power_storage", -1 ] ]
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ],
+      [
+        [
+          "pen",
+          -1
+        ],
+        [
+          "permanent_marker",
+          10
+        ],
+        [
+          "survival_marker",
+          10
+        ]
+      ],
+      [
+        [
+          "bio_power_storage",
+          -1
+        ]
+      ]
     ],
     "components": [
-      [ [ "skyisland_warp_shard", 12 ] ],
-      [ [ "alloy_sheet", 1 ] ],
-      [ [ "mutagen", 2 ], [ "iv_mutagen", 1 ] ],
-      [ [ "plut_cell", 1 ] ],
-      [ [ "ai_module", 1 ] ]
+      [
+        [
+          "skyisland_warp_shard",
+          12
+        ]
+      ],
+      [
+        [
+          "alloy_sheet",
+          1
+        ]
+      ],
+      [
+        [
+          "mutagen",
+          2
+        ],
+        [
+          "iv_mutagen",
+          1
+        ]
+      ],
+      [
+        [
+          "plut_cell",
+          1
+        ]
+      ],
+      [
+        [
+          "ai_module",
+          1
+        ]
+      ]
     ],
-    "using": [ [ "advanced_electronics_low_voltage", 2 ] ],
-    "flags": [ "BLIND_EASY" ]
+    "using": [
+      [
+        "advanced_electronics_low_voltage",
+        2
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_upgradekey_hardmissions1",
@@ -810,18 +2215,87 @@
     "autolearn": true,
     "reversible": false,
     "tools": [
-      [ [ "skyisland_fakeitem_heart", -1 ] ],
-      [ [ "glock_17", -1 ], [ "glock_19", -1 ], [ "m1911", -1 ], [ "sig_p230", -1 ] ]
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ],
+      [
+        [
+          "glock_17",
+          -1
+        ],
+        [
+          "glock_19",
+          -1
+        ],
+        [
+          "m1911",
+          -1
+        ],
+        [
+          "sig_p230",
+          -1
+        ]
+      ]
     ],
     "//": "DDA: bat + warp shards + medical + 9mm ammo",
     "components": [
-      [ [ "bat", 1 ], [ "bwirebat", 1 ], [ "nailbat", 1 ] ],
-      [ [ "skyisland_warp_shard", 2 ] ],
-      [ [ "bandages", 10 ] ],
-      [ [ "chem_hydrogen_peroxide", 10 ] ],
-      [ [ "9mm", 50 ], [ "9mmfmj", 50 ], [ "9mmP", 30 ], [ "9mmP2", 20 ] ]
+      [
+        [
+          "bat",
+          1
+        ],
+        [
+          "bwirebat",
+          1
+        ],
+        [
+          "nailbat",
+          1
+        ]
+      ],
+      [
+        [
+          "skyisland_warp_shard",
+          2
+        ]
+      ],
+      [
+        [
+          "bandages",
+          10
+        ]
+      ],
+      [
+        [
+          "chem_hydrogen_peroxide",
+          10
+        ]
+      ],
+      [
+        [
+          "9mm",
+          50
+        ],
+        [
+          "9mmfmj",
+          50
+        ],
+        [
+          "9mmP",
+          30
+        ],
+        [
+          "9mmP2",
+          20
+        ]
+      ]
     ],
-    "flags": [ "BLIND_EASY" ]
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_upgradekey_hardmissions2",
@@ -833,17 +2307,78 @@
     "time": "15 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ], [ [ "shotgun_s", -1 ], [ "shotgun_d", -1 ] ] ],
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ],
+      [
+        [
+          "shotgun_s",
+          -1
+        ],
+        [
+          "shotgun_d",
+          -1
+        ]
+      ]
+    ],
     "//": "DDA: sledgehammer + warp shards + medical + shotgun shells + grenade",
     "components": [
-      [ [ "hammer_sledge", 1 ], [ "hammer_sledge_short", 1 ], [ "hammer_sledge_heavy", 1 ], [ "hammer_sledge_engineer", 1 ] ],
-      [ [ "skyisland_warp_shard", 2 ] ],
-      [ [ "quikclot", 8 ] ],
-      [ [ "bfipowder", 10 ] ],
-      [ [ "shot_00", 40 ] ],
-      [ [ "grenade", 1 ] ]
+      [
+        [
+          "hammer_sledge",
+          1
+        ],
+        [
+          "hammer_sledge_short",
+          1
+        ],
+        [
+          "hammer_sledge_heavy",
+          1
+        ],
+        [
+          "hammer_sledge_engineer",
+          1
+        ]
+      ],
+      [
+        [
+          "skyisland_warp_shard",
+          2
+        ]
+      ],
+      [
+        [
+          "quikclot",
+          8
+        ]
+      ],
+      [
+        [
+          "bfipowder",
+          10
+        ]
+      ],
+      [
+        [
+          "shot_00",
+          40
+        ]
+      ],
+      [
+        [
+          "grenade",
+          1
+        ]
+      ]
     ],
-    "flags": [ "BLIND_EASY" ]
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_upgradekey_slaughter",
@@ -855,10 +2390,32 @@
     "time": "15 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
     "//": "DDA: 5 corpses. Requires proof of kills.",
-    "components": [ [ [ "skyisland_warp_shard", 2 ] ], [ [ "corpse", 5 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          2
+        ]
+      ],
+      [
+        [
+          "corpse",
+          5
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_labs_catalyst",
@@ -870,9 +2427,37 @@
     "time": "15 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ], [ [ "oxy_torch", 5 ] ] ],
-    "components": [ [ [ "skyisland_warp_shard", 1 ] ], [ [ "id_science", 1 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ],
+      [
+        [
+          "oxy_torch",
+          5
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          1
+        ]
+      ],
+      [
+        [
+          "id_science",
+          1
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_skyward_beacon",
@@ -884,10 +2469,26 @@
     "time": "1 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
     "//": "Emergency warp home - consumed on use (5 shards)",
-    "components": [ [ [ "skyisland_warp_shard", 5 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          5
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_warp_focus",
@@ -899,7 +2500,14 @@
     "time": "1 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
     "//": "Reusable warp home - FREE to craft, works in free/shard difficulty modes (shard mode costs 1 shard per USE)"
   },
   {
@@ -912,10 +2520,26 @@
     "time": "1 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
     "//": "Life insurance - saves you from death and warps you home with items",
-    "components": [ [ [ "skyisland_warp_shard", 20 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          20
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_warp_carrier",
@@ -927,10 +2551,26 @@
     "time": "1 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
     "//": "Capture and bring animals home",
-    "components": [ [ [ "skyisland_warp_shard", 12 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          12
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_warp_crystal",
@@ -942,10 +2582,26 @@
     "time": "1 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
     "//": "Check detailed warp status during expeditions",
-    "components": [ [ [ "skyisland_warp_shard", 3 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          3
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_animal_teleporter",
@@ -957,10 +2613,26 @@
     "time": "1 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
     "//": "Warp animals directly to island, bypassing weight limits",
-    "components": [ [ [ "skyisland_warp_shard", 20 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          20
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_healing_salve",
@@ -972,10 +2644,36 @@
     "time": "1 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
     "//": "Mid-raid healing item",
-    "components": [ [ [ "skyisland_warp_shard", 1 ] ], [ [ "bandages", 1 ], [ "rag", 2 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          1
+        ]
+      ],
+      [
+        [
+          "bandages",
+          1
+        ],
+        [
+          "rag",
+          2
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_warp_raft_token",
@@ -987,10 +2685,19 @@
     "time": "1 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [  ],
+    "tools": [],
     "//": "Spawns a temporary 1-tile raft for crossing water",
-    "components": [ [ [ "skyisland_warp_shard", 1 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          1
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_wood_floor_tokens",
@@ -1002,10 +2709,32 @@
     "time": "1 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
     "//": "Transform floor to wooden planks",
-    "components": [ [ [ "skyisland_warp_shard", 1 ] ], [ [ "2x4", 25 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          1
+        ]
+      ],
+      [
+        [
+          "2x4",
+          25
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_flagstone_floor_tokens",
@@ -1017,10 +2746,32 @@
     "time": "1 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
     "//": "Transform floor to flagstones",
-    "components": [ [ [ "skyisland_warp_shard", 1 ] ], [ [ "rock", 25 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          1
+        ]
+      ],
+      [
+        [
+          "rock",
+          25
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_sand_floor_tokens",
@@ -1032,10 +2783,32 @@
     "time": "1 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
     "//": "Transform floor to sand",
-    "components": [ [ [ "skyisland_warp_shard", 1 ] ], [ [ "material_sand", 100 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          1
+        ]
+      ],
+      [
+        [
+          "material_sand",
+          100
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_upgradekey_landing_flight",
@@ -1047,16 +2820,66 @@
     "time": "15 m",
     "autolearn": true,
     "reversible": false,
-    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
     "//": "DDA: hydrogen sacs, bird mutagen, feathers, meth - adapted for BN",
     "components": [
-      [ [ "skyisland_warp_shard", 16 ] ],
-      [ [ "feather", 100 ], [ "down_feather", 100 ] ],
-      [ [ "iv_mutagen_bird", 2 ], [ "mutagen_bird", 4 ] ],
-      [ [ "bio_wings", 1 ], [ "avgas", 100000 ] ],
-      [ [ "adderall", 20 ], [ "meth", 10 ] ]
+      [
+        [
+          "skyisland_warp_shard",
+          16
+        ]
+      ],
+      [
+        [
+          "feather",
+          100
+        ],
+        [
+          "down_feather",
+          100
+        ]
+      ],
+      [
+        [
+          "iv_mutagen_bird",
+          2
+        ],
+        [
+          "mutagen_bird",
+          4
+        ]
+      ],
+      [
+        [
+          "bio_wings",
+          1
+        ],
+        [
+          "avgas",
+          100000
+        ]
+      ],
+      [
+        [
+          "adderall",
+          20
+        ],
+        [
+          "meth",
+          10
+        ]
+      ]
     ],
-    "flags": [ "BLIND_EASY" ]
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_autodoc_inert",
@@ -1069,8 +2892,17 @@
     "autolearn": true,
     "reversible": false,
     "//": "Imprint on a real Autodoc during expedition",
-    "components": [ [ [ "skyisland_warp_shard", 10 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          10
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_autodoc_couch_inert",
@@ -1083,8 +2915,17 @@
     "autolearn": true,
     "reversible": false,
     "//": "Imprint on a real Autodoc Couch during expedition",
-    "components": [ [ [ "skyisland_warp_shard", 10 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          10
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_nanofab_body_inert",
@@ -1097,8 +2938,17 @@
     "autolearn": true,
     "reversible": false,
     "//": "Imprint on a real Nanofabricator body during expedition",
-    "components": [ [ [ "skyisland_warp_shard", 10 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          10
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_nanofab_panel_inert",
@@ -1111,8 +2961,17 @@
     "autolearn": true,
     "reversible": false,
     "//": "Imprint on a real Nanofabricator control panel during expedition",
-    "components": [ [ [ "skyisland_warp_shard", 10 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          10
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_cvd_body_inert",
@@ -1125,8 +2984,17 @@
     "autolearn": true,
     "reversible": false,
     "//": "Imprint on a real CVD Machine body during expedition",
-    "components": [ [ [ "skyisland_warp_shard", 10 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          10
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   },
   {
     "result": "skyisland_cvd_panel_inert",
@@ -1139,7 +3007,1200 @@
     "autolearn": true,
     "reversible": false,
     "//": "Imprint on a real CVD control panel during expedition",
-    "components": [ [ [ "skyisland_warp_shard", 10 ] ] ],
-    "flags": [ "BLIND_EASY" ]
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          10
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_stability4",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          12
+        ]
+      ],
+      [
+        [
+          "mutagen",
+          2
+        ],
+        [
+          "purifier",
+          2
+        ]
+      ],
+      [
+        [
+          "1st_aid",
+          2
+        ],
+        [
+          "bandages",
+          20
+        ]
+      ],
+      [
+        [
+          "power_supply",
+          2
+        ],
+        [
+          "amplifier",
+          8
+        ]
+      ],
+      [
+        [
+          "chem_ethanol",
+          20
+        ],
+        [
+          "chem_methanol",
+          20
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_stability5",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          16
+        ]
+      ],
+      [
+        [
+          "alloy_sheet",
+          1
+        ],
+        [
+          "steel_plate",
+          2
+        ]
+      ],
+      [
+        [
+          "plut_cell",
+          1
+        ]
+      ],
+      [
+        [
+          "purifier",
+          2
+        ],
+        [
+          "iv_purifier",
+          1
+        ]
+      ],
+      [
+        [
+          "processor",
+          2
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_stability6",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          20
+        ]
+      ],
+      [
+        [
+          "alloy_sheet",
+          2
+        ]
+      ],
+      [
+        [
+          "plut_cell",
+          2
+        ]
+      ],
+      [
+        [
+          "iv_mutagen",
+          1
+        ],
+        [
+          "mutagen",
+          4
+        ]
+      ],
+      [
+        [
+          "ai_module",
+          1
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_stability7",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          25
+        ]
+      ],
+      [
+        [
+          "alloy_sheet",
+          3
+        ]
+      ],
+      [
+        [
+          "plut_cell",
+          3
+        ]
+      ],
+      [
+        [
+          "ai_module",
+          1
+        ]
+      ],
+      [
+        [
+          "iv_purifier",
+          1
+        ],
+        [
+          "panacea",
+          1
+        ],
+        [
+          "royal_jelly",
+          4
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_scouting3",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          5
+        ]
+      ],
+      [
+        [
+          "roadmap",
+          2
+        ],
+        [
+          "survivormap",
+          1
+        ],
+        [
+          "touristmap",
+          2
+        ]
+      ],
+      [
+        [
+          "wristwatch",
+          1
+        ],
+        [
+          "sf_watch",
+          1
+        ]
+      ],
+      [
+        [
+          "radio",
+          1
+        ],
+        [
+          "two_way_radio",
+          1
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_scouting4",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          7
+        ]
+      ],
+      [
+        [
+          "binoculars",
+          1
+        ],
+        [
+          "rifle_scope",
+          1
+        ]
+      ],
+      [
+        [
+          "cell_phone",
+          2
+        ],
+        [
+          "smart_phone",
+          1
+        ]
+      ],
+      [
+        [
+          "e_scrap",
+          10
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_scouting5",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          10
+        ]
+      ],
+      [
+        [
+          "camera_pro",
+          1
+        ],
+        [
+          "camera",
+          2
+        ]
+      ],
+      [
+        [
+          "laptop",
+          1
+        ],
+        [
+          "smart_phone",
+          1
+        ],
+        [
+          "eink_tablet_pc",
+          1
+        ]
+      ],
+      [
+        [
+          "antenna",
+          4
+        ],
+        [
+          "wire",
+          10
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_scouting6",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          12
+        ]
+      ],
+      [
+        [
+          "militarymap",
+          1
+        ],
+        [
+          "survivormap",
+          2
+        ]
+      ],
+      [
+        [
+          "processor",
+          2
+        ]
+      ],
+      [
+        [
+          "power_supply",
+          2
+        ]
+      ],
+      [
+        [
+          "cable",
+          20
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_scouting7",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          16
+        ]
+      ],
+      [
+        [
+          "electrohack",
+          1
+        ],
+        [
+          "geiger_off",
+          1
+        ]
+      ],
+      [
+        [
+          "processor",
+          4
+        ]
+      ],
+      [
+        [
+          "plut_cell",
+          1
+        ]
+      ],
+      [
+        [
+          "alloy_sheet",
+          1
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_scouting8",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          20
+        ]
+      ],
+      [
+        [
+          "ai_module",
+          1
+        ]
+      ],
+      [
+        [
+          "plut_cell",
+          2
+        ]
+      ],
+      [
+        [
+          "alloy_sheet",
+          2
+        ]
+      ],
+      [
+        [
+          "goggles_nv",
+          1
+        ],
+        [
+          "survivor_scope",
+          2
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_exits2",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          4
+        ]
+      ],
+      [
+        [
+          "blindfold",
+          1
+        ],
+        [
+          "bandana",
+          2
+        ]
+      ],
+      [
+        [
+          "wristwatch",
+          1
+        ],
+        [
+          "sf_watch",
+          1
+        ]
+      ],
+      [
+        [
+          "sneakers",
+          1
+        ],
+        [
+          "boots_combat",
+          1
+        ],
+        [
+          "boots_hiking",
+          1
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_exits3",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          8
+        ]
+      ],
+      [
+        [
+          "halligan",
+          1
+        ],
+        [
+          "boltcutters",
+          1
+        ],
+        [
+          "crowbar",
+          2
+        ]
+      ],
+      [
+        [
+          "grapnel",
+          1
+        ],
+        [
+          "rope_30",
+          1
+        ]
+      ],
+      [
+        [
+          "e_scrap",
+          8
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_exits4",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          15
+        ]
+      ],
+      [
+        [
+          "id_military",
+          1
+        ],
+        [
+          "id_science",
+          1
+        ]
+      ],
+      [
+        [
+          "processor",
+          2
+        ]
+      ],
+      [
+        [
+          "plut_cell",
+          1
+        ]
+      ],
+      [
+        [
+          "alloy_sheet",
+          1
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_landing1",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          2
+        ]
+      ],
+      [
+        [
+          "feather",
+          20
+        ],
+        [
+          "down_feather",
+          20
+        ]
+      ],
+      [
+        [
+          "rag",
+          10
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_landing2",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          4
+        ]
+      ],
+      [
+        [
+          "pillow",
+          2
+        ],
+        [
+          "blanket",
+          2
+        ]
+      ],
+      [
+        [
+          "string_36",
+          2
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_landing3",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          6
+        ]
+      ],
+      [
+        [
+          "cloak",
+          1
+        ],
+        [
+          "trenchcoat",
+          1
+        ],
+        [
+          "poncho",
+          2
+        ]
+      ],
+      [
+        [
+          "smokebomb",
+          2
+        ],
+        [
+          "matches",
+          20
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_landing4",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          8
+        ]
+      ],
+      [
+        [
+          "kevlar_plate",
+          2
+        ],
+        [
+          "nomex",
+          6
+        ]
+      ],
+      [
+        [
+          "e_scrap",
+          8
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_landing5",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          10
+        ]
+      ],
+      [
+        [
+          "kevlar",
+          6
+        ],
+        [
+          "leather",
+          12
+        ]
+      ],
+      [
+        [
+          "power_supply",
+          1
+        ]
+      ],
+      [
+        [
+          "amplifier",
+          4
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_landing6",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          13
+        ]
+      ],
+      [
+        [
+          "processor",
+          2
+        ]
+      ],
+      [
+        [
+          "alloy_sheet",
+          1
+        ]
+      ],
+      [
+        [
+          "flashbang",
+          2
+        ],
+        [
+          "grenade_emp",
+          1
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_landing7",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          16
+        ]
+      ],
+      [
+        [
+          "plut_cell",
+          1
+        ]
+      ],
+      [
+        [
+          "alloy_sheet",
+          1
+        ]
+      ],
+      [
+        [
+          "processor",
+          3
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
+  },
+  {
+    "result": "skyisland_upgradekey_landing8",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          22
+        ]
+      ],
+      [
+        [
+          "plut_cell",
+          2
+        ]
+      ],
+      [
+        [
+          "alloy_sheet",
+          2
+        ]
+      ],
+      [
+        [
+          "ai_module",
+          1
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   }
 ]

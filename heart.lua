@@ -54,16 +54,39 @@ local DIFFICULTY_SETTINGS = {
 -- Upgrade info (for display purposes - actual unlocking is via crafting)
 local UPGRADE_INFO = {
   stability = {
-    { level = 1, name = locale.gettext("Stability I"), effect = locale.gettext("+2 bonus grace pulses"), item = locale.gettext("Warped Tincture") },
-    { level = 2, name = locale.gettext("Stability II"), effect = locale.gettext("+4 total bonus grace pulses"), item = locale.gettext("Warped Elixir") },
-    { level = 3, name = locale.gettext("Stability III"), effect = locale.gettext("+6 total bonus grace pulses (MAX)"), item = locale.gettext("Warped Panacea") }
+    { level = 1, name = locale.gettext("Stability I"), effect = locale.gettext("+1 bonus grace pulse (9 total)"), item = locale.gettext("Warped Tincture") },
+    { level = 2, name = locale.gettext("Stability II"), effect = locale.gettext("+2 total bonus grace pulses (10 total)"), item = locale.gettext("Surreal Shield") },
+    { level = 3, name = locale.gettext("Stability III"), effect = locale.gettext("+3 total bonus grace pulses (11 total)"), item = locale.gettext("Warpstream Plating") },
+    { level = 4, name = locale.gettext("Stability IV"), effect = locale.gettext("+4 total bonus grace pulses (12 total)"), item = locale.gettext("Phase Stabilizer") },
+    { level = 5, name = locale.gettext("Stability V"), effect = locale.gettext("+5 total bonus grace pulses (13 total)"), item = locale.gettext("Reality Anchor") },
+    { level = 6, name = locale.gettext("Stability VI"), effect = locale.gettext("+6 total bonus grace pulses (14 total)"), item = locale.gettext("Warp Neutralizer Core") },
+    { level = 7, name = locale.gettext("Stability VII"), effect = locale.gettext("+7 total bonus grace pulses (15 total, MAX)"), item = locale.gettext("Absolute Equilibrium Crystal") }
   },
   scouting = {
     { level = 1, name = locale.gettext("Scouting I"), effect = locale.gettext("Reveal 3x3 area on landing"), item = locale.gettext("Scouting Lens") },
-    { level = 2, name = locale.gettext("Scouting II"), effect = locale.gettext("Reveal 5x5 area on landing (MAX)"), item = locale.gettext("Scouting Scope") }
+    { level = 2, name = locale.gettext("Scouting II"), effect = locale.gettext("Reveal 5x5 area on landing"), item = locale.gettext("Scouting Scope") },
+    { level = 3, name = locale.gettext("Scouting III"), effect = locale.gettext("Reveal 7x7 area on landing"), item = locale.gettext("Surveyor's Compass") },
+    { level = 4, name = locale.gettext("Scouting IV"), effect = locale.gettext("Reveal 9x9 area on landing"), item = locale.gettext("Cartographer's Astrolabe") },
+    { level = 5, name = locale.gettext("Scouting V"), effect = locale.gettext("Reveal 11x11 area on landing"), item = locale.gettext("Reconnaissance Relay") },
+    { level = 6, name = locale.gettext("Scouting VI"), effect = locale.gettext("Reveal 15x15 area on landing"), item = locale.gettext("Tactical Satellite Uplink") },
+    { level = 7, name = locale.gettext("Scouting VII"), effect = locale.gettext("Reveal 19x19 area on landing"), item = locale.gettext("Horizon Seeker Array") },
+    { level = 8, name = locale.gettext("Scouting VIII"), effect = locale.gettext("Reveal 25x25 area on landing (MAX)"), item = locale.gettext("Omniscient Orrery") }
+  },
+  landing = {
+    { level = 1, name = locale.gettext("Landing I"), effect = locale.gettext("70s arrival warpcloak"), item = locale.gettext("Soft-Step Talisman") },
+    { level = 2, name = locale.gettext("Landing II"), effect = locale.gettext("80s warpcloak + bonus reveal"), item = locale.gettext("Phantom Cushion") },
+    { level = 3, name = locale.gettext("Landing III"), effect = locale.gettext("90s arrival warpcloak"), item = locale.gettext("Veil of Quiet Arrival") },
+    { level = 4, name = locale.gettext("Landing IV"), effect = locale.gettext("100s warpcloak + bonus reveal"), item = locale.gettext("Ghostwind Shroud") },
+    { level = 5, name = locale.gettext("Landing V"), effect = locale.gettext("110s arrival warpcloak"), item = locale.gettext("Aether Glider Core") },
+    { level = 6, name = locale.gettext("Landing VI"), effect = locale.gettext("120s warpcloak + bonus reveal"), item = locale.gettext("Shadowdrop Mantle") },
+    { level = 7, name = locale.gettext("Landing VII"), effect = locale.gettext("150s arrival warpcloak"), item = locale.gettext("Astral Descent Beacon") },
+    { level = 8, name = locale.gettext("Landing VIII"), effect = locale.gettext("180s warpcloak + max reveal (MAX)"), item = locale.gettext("Sovereign Warpcloak") }
   },
   exits = {
-    { level = 1, name = locale.gettext("Multiple Exits"), effect = locale.gettext("2 return obelisks per expedition"), item = locale.gettext("Escape Charm") }
+    { level = 1, name = locale.gettext("Two Exits"), effect = locale.gettext("2 return obelisks per expedition"), item = locale.gettext("Escape Charm") },
+    { level = 2, name = locale.gettext("Three Exits"), effect = locale.gettext("3 return obelisks per expedition"), item = locale.gettext("Blindfold of Egress") },
+    { level = 3, name = locale.gettext("Four Exits"), effect = locale.gettext("4 return obelisks per expedition"), item = locale.gettext("Crossroads Key") },
+    { level = 4, name = locale.gettext("Five Exits"), effect = locale.gettext("5 return obelisks per expedition (MAX)"), item = locale.gettext("Labyrinth Master's Compass") }
   },
   raidlength = {
     { level = 1, name = locale.gettext("Large Expeditions"), effect = locale.gettext("2x grace period, 125 token reward"), item = locale.gettext("Warped Hourglass") },
@@ -247,6 +270,7 @@ end
 local function show_upgrades_menu(player, storage)
   local stability = storage.stability_unlocked or 0
   local scouting = storage.scouting_unlocked or 0
+  local landing = storage.landing_unlocked or 0
   local exits = storage.multiple_exits_unlocked or 0
   local raidlength = storage.longer_raids_unlocked or 0
   local bonusmissions = storage.bonus_missions_tier or 0
@@ -261,7 +285,7 @@ local function show_upgrades_menu(player, storage)
   if stab_next then
     ui:add(menu_index, string.format(locale.gettext("Stability: Level %d - Next: %s (craft %s)"), stability, stab_next.name, stab_next.item))
   else
-    ui:add(menu_index, string.format(locale.gettext("Stability: MAX (+%d pulses)"), stability * 2))
+    ui:add(menu_index, string.format(locale.gettext("Stability: MAX (+%d pulses)"), stability))
   end
   menu_index = menu_index + 1
 
@@ -270,16 +294,29 @@ local function show_upgrades_menu(player, storage)
   if scout_next then
     ui:add(menu_index, string.format(locale.gettext("Scouting: Level %d - Next: %s (craft %s)"), scouting, scout_next.name, scout_next.item))
   else
-    ui:add(menu_index, locale.gettext("Scouting: MAX (5x5 reveal)"))
+    ui:add(menu_index, locale.gettext("Scouting: MAX (25x25 reveal)"))
+  end
+  menu_index = menu_index + 1
+
+  -- Landing status
+  local landing_next = get_next_upgrade("landing", landing)
+  if landing_next then
+    ui:add(menu_index, string.format(locale.gettext("Landing: Level %d - Next: %s (craft %s)"), landing, landing_next.name, landing_next.item))
+  else
+    ui:add(menu_index, locale.gettext("Landing: MAX (180s warpcloak)"))
   end
   menu_index = menu_index + 1
 
   -- Multiple Exits status
   local exit_next = get_next_upgrade("exits", exits)
   if exit_next then
-    ui:add(menu_index, string.format(locale.gettext("Exits: Not unlocked - craft %s"), exit_next.item))
+    if exits == 0 then
+      ui:add(menu_index, string.format(locale.gettext("Exits: 1 per expedition - Next: %s (craft %s)"), exit_next.name, exit_next.item))
+    else
+      ui:add(menu_index, string.format(locale.gettext("Exits: %d per expedition - Next: %s (craft %s)"), exits + 1, exit_next.name, exit_next.item))
+    end
   else
-    ui:add(menu_index, locale.gettext("Exits: Unlocked (2 per expedition)"))
+    ui:add(menu_index, locale.gettext("Exits: MAX (5 per expedition)"))
   end
   menu_index = menu_index + 1
 
@@ -335,30 +372,37 @@ local function show_upgrades_menu(player, storage)
       if next_up then
         details = string.format(locale.gettext("%s: %s\nCraft: %s"), next_up.name, next_up.effect, next_up.item)
       else
-        details = locale.gettext("Stability is at maximum level (+6 bonus grace pulses).")
+        details = locale.gettext("Stability is at maximum level (+7 bonus grace pulses, 15 total).")
       end
     elseif choice == 2 then
       local next_up = get_next_upgrade("scouting", scouting)
       if next_up then
         details = string.format(locale.gettext("%s: %s\nCraft: %s"), next_up.name, next_up.effect, next_up.item)
       else
-        details = locale.gettext("Scouting is at maximum level (5x5 area revealed on landing).")
+        details = locale.gettext("Scouting is at maximum level (25x25 area revealed on landing).")
       end
     elseif choice == 3 then
+      local next_up = get_next_upgrade("landing", landing)
+      if next_up then
+        details = string.format(locale.gettext("%s: %s\nCraft: %s"), next_up.name, next_up.effect, next_up.item)
+      else
+        details = locale.gettext("Landing is at maximum level (180s arrival warpcloak).")
+      end
+    elseif choice == 4 then
       local next_up = get_next_upgrade("exits", exits)
       if next_up then
         details = string.format(locale.gettext("%s: %s\nCraft: %s"), next_up.name, next_up.effect, next_up.item)
       else
-        details = locale.gettext("Multiple Exits is unlocked (2 return obelisks per expedition).")
+        details = locale.gettext("Exits is at maximum level (5 return obelisks per expedition).")
       end
-    elseif choice == 4 then
+    elseif choice == 5 then
       local next_up = get_next_upgrade("raidlength", raidlength)
       if next_up then
         details = string.format(locale.gettext("%s: %s\nCraft: %s"), next_up.name, next_up.effect, next_up.item)
       else
         details = locale.gettext("Expedition Length is at maximum (Extended Expeditions available).")
       end
-    elseif choice == 5 then
+    elseif choice == 6 then
       local next_up = get_next_upgrade("bonusmissions", bonusmissions)
       if next_up then
         details = string.format(locale.gettext("%s: %s\nCraft: %s"), next_up.name, next_up.effect, next_up.item)

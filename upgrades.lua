@@ -27,6 +27,30 @@ local UPGRADE_DEFS = {
     new_level = 3,
     message = locale.gettext("Your resistance to the chaos of the warpstream increases. In every future expedition, you will be able to endure an additional warp pulse and stay earthside longer. (11 pulses)")
   },
+  stability4 = {
+    field = "stability_unlocked",
+    required = 3,
+    new_level = 4,
+    message = locale.gettext("Your resistance to the chaos of the warpstream increases further. You can now endure 12 warp pulses before sickness begins.")
+  },
+  stability5 = {
+    field = "stability_unlocked",
+    required = 4,
+    new_level = 5,
+    message = locale.gettext("Your reality anchor deepens. You can now endure 13 warp pulses before sickness begins.")
+  },
+  stability6 = {
+    field = "stability_unlocked",
+    required = 5,
+    new_level = 6,
+    message = locale.gettext("The warpstream flows harmlessly around you. You can now endure 14 warp pulses before sickness begins.")
+  },
+  stability7 = {
+    field = "stability_unlocked",
+    required = 6,
+    new_level = 7,
+    message = locale.gettext("You have achieved maximum warp stability! You can now endure 15 warp pulses before sickness begins.")
+  },
   scouting1 = {
     field = "scouting_unlocked",
     required = 0,
@@ -39,11 +63,113 @@ local UPGRADE_DEFS = {
     new_level = 2,
     message = locale.gettext("Your foresight sharpens. A 5x5 area around your landing zone will be revealed on future expeditions.")
   },
+  scouting3 = {
+    field = "scouting_unlocked",
+    required = 2,
+    new_level = 3,
+    message = locale.gettext("Scouting III unlocked. A 7x7 area around your landing zone and wider surroundings around mission targets will be revealed.")
+  },
+  scouting4 = {
+    field = "scouting_unlocked",
+    required = 3,
+    new_level = 4,
+    message = locale.gettext("Scouting IV unlocked. A 9x9 area around your landing zone and wider surroundings around mission targets will be revealed.")
+  },
+  scouting5 = {
+    field = "scouting_unlocked",
+    required = 4,
+    new_level = 5,
+    message = locale.gettext("Scouting V unlocked. An 11x11 area around your landing zone and wider surroundings around mission targets will be revealed.")
+  },
+  scouting6 = {
+    field = "scouting_unlocked",
+    required = 5,
+    new_level = 6,
+    message = locale.gettext("Scouting VI unlocked. A 15x15 area around your landing zone and wide surroundings around mission targets will be revealed.")
+  },
+  scouting7 = {
+    field = "scouting_unlocked",
+    required = 6,
+    new_level = 7,
+    message = locale.gettext("Scouting VII unlocked. A 19x19 area around your landing zone and vast surroundings around mission targets will be revealed.")
+  },
+  scouting8 = {
+    field = "scouting_unlocked",
+    required = 7,
+    new_level = 8,
+    message = locale.gettext("Scouting VIII unlocked! A massive 25x25 area around your landing zone and extensive target terrain will be revealed.")
+  },
   exits1 = {
     field = "multiple_exits_unlocked",
     required = 0,
     new_level = 1,
     message = locale.gettext("The paths multiply. Two return obelisks will now spawn per expedition, giving you more options to escape.")
+  },
+  exits2 = {
+    field = "multiple_exits_unlocked",
+    required = 1,
+    new_level = 2,
+    message = locale.gettext("Three return obelisks will now spawn per expedition, expanding your escape network.")
+  },
+  exits3 = {
+    field = "multiple_exits_unlocked",
+    required = 2,
+    new_level = 3,
+    message = locale.gettext("Four return obelisks will now spawn per expedition, giving you broad coverage across the raid zone.")
+  },
+  exits4 = {
+    field = "multiple_exits_unlocked",
+    required = 3,
+    new_level = 4,
+    message = locale.gettext("Maximum exit variety unlocked! Five return obelisks will now spawn on every expedition.")
+  },
+  landing1 = {
+    field = "landing_unlocked",
+    required = 0,
+    new_level = 1,
+    message = locale.gettext("Landing I unlocked. Arrival warpcloak duration increased to 70 seconds.")
+  },
+  landing2 = {
+    field = "landing_unlocked",
+    required = 1,
+    new_level = 2,
+    message = locale.gettext("Landing II unlocked. Arrival warpcloak duration increased to 80 seconds, with bonus landing area reveal.")
+  },
+  landing3 = {
+    field = "landing_unlocked",
+    required = 2,
+    new_level = 3,
+    message = locale.gettext("Landing III unlocked. Arrival warpcloak duration increased to 90 seconds.")
+  },
+  landing4 = {
+    field = "landing_unlocked",
+    required = 3,
+    new_level = 4,
+    message = locale.gettext("Landing IV unlocked. Arrival warpcloak duration increased to 100 seconds, with bonus landing area reveal.")
+  },
+  landing5 = {
+    field = "landing_unlocked",
+    required = 4,
+    new_level = 5,
+    message = locale.gettext("Landing V unlocked. Arrival warpcloak duration increased to 110 seconds.")
+  },
+  landing6 = {
+    field = "landing_unlocked",
+    required = 5,
+    new_level = 6,
+    message = locale.gettext("Landing VI unlocked. Arrival warpcloak duration increased to 120 seconds, with bonus landing area reveal.")
+  },
+  landing7 = {
+    field = "landing_unlocked",
+    required = 6,
+    new_level = 7,
+    message = locale.gettext("Landing VII unlocked. Arrival warpcloak duration increased to 150 seconds.")
+  },
+  landing8 = {
+    field = "landing_unlocked",
+    required = 7,
+    new_level = 8,
+    message = locale.gettext("Landing VIII unlocked! Arrival warpcloak duration reaches its maximum of 180 seconds, with maximum landing reveal.")
   },
   raidlength1 = {
     field = "longer_raids_unlocked",
@@ -213,6 +339,10 @@ local function activate_upgrade(who, item, pos, storage, upgrade_key)
   gapi.add_msg(def.message)
   util.debug_log(string.format("Upgrade %s activated: %s = %d", upgrade_key, def.field, def.new_level))
   return 1
+end
+
+function upgrades.use_by_key(who, item, pos, storage, upgrade_key)
+  return activate_upgrade(who, item, pos, storage, upgrade_key)
 end
 
 -- Individual upgrade handlers (called by main.lua iuse registrations)
