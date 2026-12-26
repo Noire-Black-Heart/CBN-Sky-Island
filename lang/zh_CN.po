@@ -5108,3 +5108,340 @@ msgstr "一支扭曲生化科技战术小队在高共振坠毁区附近具现化
 
 msgid "A massive armored warp juggernaut and its bio-sentinel escorts are destabilizing the local warp field. Bring them down for a huge warp shard bounty and military bionics."
 msgstr "一头披甲的庞大扭曲重装巨兽及其生化哨兵护卫正在动摇局部扭曲力场。击倒它们以赢取巨额扭曲碎片赏金与军用级生化插件。"
+
+msgid "View active mod integrations"
+msgstr "查看已激活的 Mod 联动"
+
+msgid "Magical Nights"
+msgstr "魔法之夜 (Magical Nights)"
+
+msgid "[Magical Nights] Arcane Mana & Spellcraft Supplies"
+msgstr "[魔法之夜] 奥术魔晶与法术补给"
+
+msgid "Clover has stocked enchanted reagents and grimoires attuned to Magical Nights."
+msgstr "克洛伊筹备了与《魔法之夜》共鸣的魔力试剂、符文与法术典籍。"
+
+msgid "Heart heals restore full Mana; heart recipes for Crystallized Mana & Mana Potions; Clover's Arcane catalog; Demon Spider & Black Dragon bounties."
+msgstr "岛屿之心治疗同步回满法力；解锁结晶魔力与法力药水配方；克洛伊上架魔法补给；新增魔蛛与幼年黑龙悬赏。"
+
+msgid "Crystallized Mana (x3)"
+msgstr "结晶魔力 (x3)"
+
+msgid "Mana Potion (x2)"
+msgstr "法力药水 (x2)"
+
+msgid "Superior Potion Starter (x2)"
+msgstr "优质炼金基底 (x2)"
+
+msgid "Alumentum (x5)"
+msgstr "魔能燃料 (x5)"
+
+msgid "Magus Rune"
+msgstr "大法师符文"
+
+msgid "Druid Rune"
+msgstr "德鲁伊符文"
+
+msgid "Technomancer Rune"
+msgstr "魔导技师符文"
+
+msgid "Biomancer Rune"
+msgstr "生命法师符文"
+
+msgid "A Beginner's Guide to Alchemy"
+msgstr "炼金术入门指南"
+
+msgid "Magitek Illustrated"
+msgstr "魔导科技图解"
+
+msgid "Purge demon spider brood"
+msgstr "剿灭魔蛛巢群"
+
+msgid "Slay young black dragon"
+msgstr "讨伐幼年黑龙"
+
+msgid "Arcana and Magic Items"
+msgstr "奥术与魔法物品 (Arcana)"
+
+msgid "[Arcana] Essence, Elixirs & Occult Tomes"
+msgstr "[奥术] 精华、魔药与秘传典籍"
+
+msgid "Clover gathered rare Arcana essences, potions, and occult study texts."
+msgstr "克洛伊收集了稀有的奥术精华、炼金魔药与秘传典籍。"
+
+msgid "Heart recipes for Dull/Regular/Blood/Pure Essence & Silver Potions; Clover's Arcana catalog; Fire Spirit & Archon bounties."
+msgstr "解锁各类奥术精华与银色魔药配方；克洛伊上架奥术专柜；新增火灵与执政官宿主悬赏。"
+
+msgid "Dull Essence (x30)"
+msgstr "黯淡精华 (x30)"
+
+msgid "Arcane Essence (x10)"
+msgstr "奥术精华 (x10)"
+
+msgid "Blood Essence (x10)"
+msgstr "血之精华 (x10)"
+
+msgid "Crystallized Essence (x3)"
+msgstr "结晶精华 (x3)"
+
+msgid "Silver Potion (Mana)"
+msgstr "银色魔药（回魔）"
+
+msgid "Red Potion (Healing)"
+msgstr "红色魔药（治疗）"
+
+msgid "Yellow Potion (Speed)"
+msgstr "黄色魔药（加速）"
+
+msgid "Apprentice's Notes"
+msgstr "学徒笔记"
+
+msgid "History of Alchemy"
+msgstr "炼金术简史"
+
+msgid "Essence Surge Cell CBM"
+msgstr "精华涌动电池 CBM"
+
+msgid "Banish fire spirits"
+msgstr "驱逐烈焰之灵"
+
+msgid "Slay host of the archon"
+msgstr "斩杀执政官宿主"
+
+msgid "Aftershock"
+msgstr "余波未尽 (Aftershock)"
+
+msgid "[Aftershock] Sci-Fi Bionics & Frontier Gear"
+msgstr "[余波未尽] 科幻义体与前沿装备"
+
+msgid "Dr. Viktor acquired Aftershock frontier cybernetics, titanium gear, and high-tech ordnance."
+msgstr "维克托博士弄到了《余波未尽》的前沿生化义体、钛合金装备与高科技军械。"
+
+msgid "Heart recipes for Titanium, Nutriment Pills, Sundew & Electroshock Grenades; Dr. Viktor's Aftershock catalog; Wraitheon Sentinel & Brain Blaster bounties."
+msgstr "解锁钛锭、营养丸、日露与电击手雷配方；维克托博士上架余波义体与次元袋；新增幽灵哨兵与脑波炮塔悬赏。"
+
+msgid "Titanium Ingots (x5)"
+msgstr "钛合金块 (x5)"
+
+msgid "Nutriment Pills (x6)"
+msgstr "高能营养丸 (x6)"
+
+msgid "Sundew Stimulant (x2)"
+msgstr "日露强化剂 (x2)"
+
+msgid "Electroshock Grenade (x2)"
+msgstr "电击手榴弹 (x2)"
+
+msgid "Wind Turbine CBM"
+msgstr "风力涡轮 CBM"
+
+msgid "Precision Solderers CBM"
+msgstr "精密焊枪 CBM"
+
+msgid "Skullgun CBM"
+msgstr "颅内火炮 CBM"
+
+msgid "Titanium Vest"
+msgstr "钛合金背心"
+
+msgid "Hard-Light Longbow"
+msgstr "硬光长弓"
+
+msgid "Bag of Holding"
+msgstr "次元袋"
+
+msgid "Destroy Wraitheon sentinels"
+msgstr "摧毁幽灵哨兵小队"
+
+msgid "Neutralize brain blasters"
+msgstr "清除米-戈脑波炮塔"
+
+msgid "Cataclysm++"
+msgstr "Cataclysm++ (Cata++)"
+
+msgid "[Cataclysm++] Bio-Weapon CBMs & Super-Soldier Gear"
+msgstr "[Cataclysm++] 生化兵器义体与超兵装备"
+
+msgid "Dr. Viktor decrypted Cataclysm++ bio-weapon schematics and high-grade combat bionics."
+msgstr "维克托博士破译了《Cataclysm++》的生化兵器蓝图与顶级战斗义体。"
+
+msgid "Heart recipes for Bio-Ampoules & Hemoampoules; Dr. Viktor's Cataclysm++ CBM catalog; Augmented Soldier & Abomination bounties."
+msgstr "解锁生化安瓿与血安瓿配方；维克托博士上架生化兵器 CBM 专柜；新增改造超兵与失败兵器憎恶悬赏。"
+
+msgid "Bio-Ampoule (x3)"
+msgstr "生化安瓿 (x3)"
+
+msgid "Mutagenic Hemoampoule"
+msgstr "诱变血安瓿"
+
+msgid "Purified Hemoampoule"
+msgstr "净化血安瓿"
+
+msgid "Nano-Mutagenic Serum"
+msgstr "纳米诱变血清"
+
+msgid "Sentinel Power Storage CBM"
+msgstr "哨兵能量存储 CBM"
+
+msgid "Hazard Stabilizer System CBM"
+msgstr "环境危害稳定系统 CBM"
+
+msgid "Monomolecular Sword CBM"
+msgstr "单分子剑 CBM"
+
+msgid "Dual-Hand Flamethrower CBM"
+msgstr "双手火焰喷射器 CBM"
+
+msgid "Laser Gatling Arm CBM"
+msgstr "激光加特林臂 CBM"
+
+msgid "Survivor's Superalloy Scout Suit"
+msgstr "幸存者超合金侦察服"
+
+msgid "Eliminate augmented soldiers"
+msgstr "歼灭生化改造士兵"
+
+msgid "Destroy augmented abomination"
+msgstr "处决生化改造憎恶"
+
+msgid "Project: Packrat"
+msgstr "囤囤鼠计划 (Project: Packrat)"
+
+msgid "[Project: Packrat] High-Tech Armory & Packrat Gear"
+msgstr "[囤囤鼠计划] 高科技军需与神级背包"
+
+msgid "Carlos sourced Project: Packrat depleted uranium rounds, hardlight cores, and legendary packs."
+msgstr "卡洛斯筹集到了《囤囤鼠计划》的贫铀穿甲弹、硬光/聚变核心以及传奇背包！"
+
+msgid "Heart recipes for Nanopack Bandages, Stimpacks, Stamina Juice, Hardlight Matrices & Fusion Cores; Carlos's Packrat high-tech catalog; Rogue Drone bounties."
+msgstr "解锁纳米绷带、兴奋剂、耐力饮、硬光矩阵与聚变核心配方；卡洛斯上架贫铀弹、Type-Boy、松鼠/次元背包与蓝图；新增失控无人机悬赏。"
+
+msgid "Nanopackaged Bandages (x3)"
+msgstr "纳米封装绷带 (x3)"
+
+msgid "Combat Stimulant (x2)"
+msgstr "战斗兴奋剂 (x2)"
+
+msgid "Healing Factor Injector"
+msgstr "自愈因子注射器"
+
+msgid "5.56x45mm HVP DU Ammo (x40)"
+msgstr "5.56x45mm 高速贫铀弹 (x40)"
+
+msgid "7.62x51mm HVP DU Ammo (x40)"
+msgstr "7.62x51mm 高速贫铀弹 (x40)"
+
+msgid "Depleted Uranium Rails (x20)"
+msgstr "贫铀导轨弹 (x20)"
+
+msgid "Photon Solidification Matrix"
+msgstr "光子固化矩阵（硬光核心）"
+
+msgid "Fusion Core"
+msgstr "聚变核心"
+
+msgid "Type-Boy Smart Wrist Device"
+msgstr "Type-Boy 多功能腕机"
+
+msgid "Rat-Pack (120L Fireproof)"
+msgstr "囤囤鼠背包（120L 防火）"
+
+msgid "Dimensional Stabilizer Pack (300L)"
+msgstr "维度稳定器背包（300L）"
+
+msgid "Lab Journal - Mizuno (Hardlight)"
+msgstr "实验日志 - 水野（硬光武器）"
+
+msgid "Lab Journal - Red (Gauss)"
+msgstr "实验日志 - 雷德（高斯武器）"
+
+msgid "Scrap rogue striker drones"
+msgstr "击毁失控强袭无人机"
+
+msgid "Destroy drone juggernaut"
+msgstr "摧毁重装无人机巨兽"
+
+msgid "%s Specialty Supply (Tokens: %d | Shards: %d)"
+msgstr "%s 特供补给（代币: %d | 碎片: %d）"
+
+msgid "%s — %s"
+msgstr "%s — %s"
+
+msgid "The Heart of the Island also refills your mana pool to full!"
+msgstr "岛屿之心同时也将你的法力池充盈至巅峰！"
+
+msgid "Mod Integrations Status"
+msgstr "Mod 联动状态"
+
+msgid "%s [ACTIVE]"
+msgstr "%s [已激活]"
+
+msgid "%s [Not Loaded]"
+msgstr "%s [未加载]"
+
+msgid ""
+"Detected %d/%d supported major Bright Nights mods.\n"
+"Native mod_interactions recipes, bounties, and merchant specialties activate automatically."
+msgstr ""
+"已检测到 %d/%d 个受支持的大型亮夜版 Mod。\n"
+"原生 mod_interactions 配方、专属赏金任务与商人特供货单将自动生效。"
+
+msgid "RAID: Purge demon spider brood"
+msgstr "远征：剿灭魔蛛巢群"
+
+msgid "RAID: Slay young black dragon"
+msgstr "远征：讨伐幼年黑龙"
+
+msgid "RAID: Banish fire spirits"
+msgstr "远征：驱逐烈焰之灵"
+
+msgid "RAID: Slay host of the archon"
+msgstr "远征：斩杀执政官宿主"
+
+msgid "RAID: Destroy Wraitheon sentinels"
+msgstr "远征：摧毁幽灵哨兵小队"
+
+msgid "RAID: Neutralize brain blasters"
+msgstr "远征：清除米-戈脑波炮塔"
+
+msgid "RAID: Eliminate augmented soldiers"
+msgstr "远征：歼灭生化改造士兵"
+
+msgid "RAID: Destroy augmented abomination"
+msgstr "远征：处决生化改造憎恶"
+
+msgid "RAID: Scrap rogue striker drones"
+msgstr "远征：击毁失控强袭无人机"
+
+msgid "RAID: Destroy drone juggernaut"
+msgstr "远征：摧毁重装无人机巨兽"
+
+msgid "Anomalous arcane resonance has summoned blazing spirits of fire into the surface world. Banish them all for a rich bounty of warp shards."
+msgstr "异常的奥术共振将炽热的烈焰之灵召唤到了地表。将它们全部驱逐即可赢得丰厚的扭曲碎片赏金。"
+
+msgid "A terrifying host of the archon is warping reality at a convergence site below. Strike it down for an immense reward of warp shards."
+msgstr "一具骇人的执政官宿主正在地表的汇聚点扭曲现实。将其斩落即可获得巨额扭曲碎片赏金。"
+
+msgid "A squad of reanimated super-soldiers and bio-prowlers has converged on a warp-charged zone. Take them down for a hefty bounty of warp shards."
+msgstr "一支由复活超级士兵与生化潜伏者组成的小队集结在了扭曲充能区。歼灭它们即可获得丰厚的扭曲碎片赏金。"
+
+msgid "A catastrophic failed bio-weapon abomination is rampaging near a warp convergence point. Put it down permanently for a massive warp shard reward."
+msgstr "一头灾难性的失败生化兵器憎恶正在扭曲汇聚点附近狂暴肆虐。彻底终结它即可赢得巨额扭曲碎片奖赏。"
+
+msgid "High-tech striker MK II and EMP combat drones are swarming a warp-rich field. Dismantle them all for a generous bounty of warp shards."
+msgstr "高科技强袭 MK II 与电磁脉冲战斗无人机正盘踞在一片扭曲富集区。将它们全部拆成废铁即可获得丰厚的扭曲碎片赏金。"
+
+msgid "An apex high-tech drone juggernaut has locked onto a surface warp beacon. Annihilate it to claim a huge warp shard bounty."
+msgstr "一台顶尖高科技重装无人机巨兽锁定了地表的一座扭曲信标。彻底摧毁它即可领取巨额扭曲碎片赏金。"
+
+msgid "A magical warp rift has drawn a brood of demon spiders led by a terrifying queen. Exterminate them for a massive warp shard bounty."
+msgstr "一道魔力扭曲裂隙引来了一窝由恐怖蛛后率领的魔蛛巢群。将它们斩草除根即可获得巨额扭曲碎片赏金。"
+
+msgid "A young black dragon has claimed a warp-saturated clearing below. Bring down this draconic apex predator for a legendary reward of warp shards."
+msgstr "一头幼年黑龙占据了地表一片魔力与扭曲能量饱和的空地。击倒这头龙族顶级掠食者即可赢得传奇级扭曲碎片赏金。"
+
+msgid "Rogue Wraitheon security drones and Sentinel-lx combat units are locking down a warp-active sector. Scrap them all for a rich warp shard bounty."
+msgstr "失控的幽灵安保无人机与哨兵-lx 战斗单位封锁了一片扭曲活跃扇区。将它们全部报废即可赢得丰厚的扭曲碎片赏金。"
+
+msgid "Alien mi-go brain blaster turrets have been deployed around a high-resonance anomaly. Destroy every unit for a huge warp shard bounty."
+msgstr "外星米-戈脑波炮塔被部署在了一处高共振异常点周围。摧毁所有单位即可赢得巨额扭曲碎片赏金。"
