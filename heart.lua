@@ -2,6 +2,7 @@
 -- Interactive menu system for services, upgrades, and information
 
 local heart = {}
+local island_construction = require("island_construction")
 
 -- Rank thresholds
 local RANK_THRESHOLDS = {
@@ -826,7 +827,7 @@ function heart.use_heart(who, item, pos, storage)
     if current_menu == "main" then
       current_menu = show_main_menu(player, storage)
     elseif current_menu == "construction" then
-      current_menu = show_construction_menu(player, storage)
+      current_menu = island_construction.show_menu(player, storage)
     elseif current_menu == "upgrades" then
       current_menu = show_upgrades_menu(player, storage)
     elseif current_menu == "services" then

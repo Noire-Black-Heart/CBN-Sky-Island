@@ -12,6 +12,7 @@ local heart = require("heart")
 local upgrades = require("upgrades")
 local util = require("util")
 local iuse = require("iuse")
+local island_env = require("island_environment")
 
 -- Initialize storage defaults (only for new games)
 -- These will be overwritten by saved data on load
@@ -512,6 +513,7 @@ mod.on_game_load = function()
   teleport.migrate_legacy_storage(storage)
   teleport.restore_pending_animals(storage)
   teleport.retry_staged_room_items(storage)
+  island_env.sync_all(storage)
 
   if storage.is_away_from_home then
     gapi.add_msg(locale.gettext("Resuming expedition..."))
