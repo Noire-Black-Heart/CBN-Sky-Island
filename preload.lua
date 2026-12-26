@@ -190,4 +190,16 @@ game.add_hook("on_character_death", function(...)
   return mod.on_character_death(...)
 end)
 
+game.add_hook("on_dialogue_start", function(...)
+  return mod.on_dialogue_start(...)
+end)
+
+game.add_hook("on_dialogue_option", function(...)
+  return mod.on_dialogue_option(...)
+end)
+
+game.add_hook("on_dialogue_end", function(...)
+  return mod.on_dialogue_end(...)
+end)
+
 util.debug_log("Sky Islands PoC preload complete")

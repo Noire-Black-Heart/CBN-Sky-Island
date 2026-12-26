@@ -100,5 +100,23 @@
       "per_mod": [ 1 ],
       "speed_mod": [ 10 ]
     }
+  },
+  {
+    "type": "effect_type",
+    "id": "skyisland_pillow_afterglow",
+    "name": [ "Morning Afterglow" ],
+    "desc": [ "Lingering warmth and tender pampering from an intimate night on your Sky Island leave your body thoroughly refreshed and your steps light." ],
+    "apply_message": "Wrapped in lingering warmth and sweet whispers, you awaken feeling utterly refreshed and radiant!",
+    "remove_message": "The sweet afterglow of last night gently settles into a fond memory.",
+    "rating": "good",
+    "max_intensity": 1,
+    "max_duration": "24 h",
+    "base_mods": {
+      "str_mod": [ 1 ],
+      "dex_mod": [ 1 ],
+      "int_mod": [ 1 ],
+      "per_mod": [ 1 ],
+      "speed_mod": [ 8 ]
+    }
   }
 ]

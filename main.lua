@@ -616,9 +616,17 @@ mod.on_character_death = function(params)
   return true  -- Tell the game we handled the death
 end
 
--- NPC interaction hook - open Sky Island Resident quick menu for island allies
-mod.on_try_npc_interaction = function(params)
-  return island_residents.on_try_npc_interaction(params, storage)
+-- Native BN dialogue hooks - drive Sky Island resident workstations & Maid Night Service inside vanilla dialogue UI
+mod.on_dialogue_start = function(params)
+  return island_residents.on_dialogue_start(params, storage)
+end
+
+mod.on_dialogue_option = function(params)
+  return island_residents.on_dialogue_option(params, storage)
+end
+
+mod.on_dialogue_end = function(params)
+  return island_residents.on_dialogue_end(params, storage)
 end
 
 util.debug_log("Sky Islands PoC main.lua loaded")
