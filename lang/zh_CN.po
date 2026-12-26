@@ -4538,3 +4538,200 @@ msgstr "基地环境设施（恒温 / 天候护盾 / 辐射净化）"
 #: island_environment.lua
 msgid "The island's radiation scrubber purges all radiation from your body."
 msgstr "空岛辐射净化器清除了你体内的所有辐射。"
+
+#: effects.json
+msgid "Scorching Dimension"
+msgstr "酷热维度"
+
+#: effects.json
+msgid "Blistering heat radiates from this mutated dimension, sapping your stamina and parching your throat."
+msgstr "炙人的热浪从这片变异维度中涌出，不断消耗你的体力并令你口干舌燥。"
+
+#: effects.json
+msgid "Bitter Cold Dimension"
+msgstr "极寒维度"
+
+#: effects.json
+msgid "Biting sub-zero winds howl across this mutated dimension, numbing your extremities."
+msgstr "刺骨的零下寒风在这片变异维度中呼啸，冻僵了你的四肢。"
+
+#: effects.json
+msgid "Crushing dimensional gravity weighs down every step, slowing all actions by 25 speed."
+msgstr "沉重的维度重力压在你的每一步上，令你的所有行动速度降低 25 点。"
+
+#: world_types.json
+msgid "A sprawling, unending urban wasteland created by Sky Island's Challenge Mode."
+msgstr "由空岛挑战模式生成的无边无际的巨型废土都市。"
+
+#: challenge_mode.lua world_types.json
+msgid "Endless Megacity"
+msgstr "无尽巨型城市"
+
+#: challenge_mode.lua
+msgid "Megacity"
+msgstr "巨型城市"
+
+#: challenge_mode.lua
+msgid "Generates an unending urban sprawl dimension packed with buildings and threats."
+msgstr "生成一座绵延不绝、建筑林立且危机四伏的无尽巨型都市维度。"
+
+#: challenge_mode.lua
+msgid "Scorching Heat"
+msgstr "酷热炙烤"
+
+#: challenge_mode.lua
+msgid "Heat"
+msgstr "酷热"
+
+#: challenge_mode.lua
+msgid "Blistering 48C heatwave under relentless sun. Bring cooling gear and plenty of water."
+msgstr "烈日当空的 48°C 极端酷热热浪。务必携带降温装备与充足饮水。"
+
+#: challenge_mode.lua
+msgid "Bitter Cold"
+msgstr "极寒暴雪"
+
+#: challenge_mode.lua
+msgid "Cold"
+msgstr "极寒"
+
+#: challenge_mode.lua
+msgid "Freezing -28C snowstorm. Warm clothing or heat sources are essential to survive."
+msgstr "零下 28°C 的酷寒暴风雪。御寒衣物或热源是活命必需品。"
+
+#: challenge_mode.lua
+msgid "Relentless Horde"
+msgstr "尸潮追击"
+
+#: challenge_mode.lua
+msgid "Horde"
+msgstr "尸潮"
+
+#: challenge_mode.lua
+msgid "Hunting packs of zombies periodically spawn around your perimeter after warpcloak fades."
+msgstr "扭曲披风消散后，每隔一段时间便会在你四周刷出追猎丧尸群。"
+
+#: challenge_mode.lua
+msgid "Accelerated Warp"
+msgstr "脉冲缩短"
+
+#: challenge_mode.lua
+msgid "FastWarp"
+msgstr "急脉冲"
+
+#: challenge_mode.lua
+msgid "Warp pulses strike 35% faster than normal, dramatically tightening your extraction clock."
+msgstr "扭曲脉冲的到来速度加快 35%，大幅压缩你的撤离倒计时。"
+
+#: challenge_mode.lua effects.json
+msgid "Heavy Gravity"
+msgstr "重力迟滞"
+
+#: challenge_mode.lua
+msgid "Slow"
+msgstr "减速"
+
+#: challenge_mode.lua
+msgid "Crushing dimensional gravity reduces your speed by 25 for the entire expedition."
+msgstr "沉重的维度重力在整个远征期间使你的速度降低 25 点。"
+
+#: challenge_mode.lua
+msgid "<color_light_red>=== CHALLENGE MODE ACTIVE (%.1fx Rewards) ===</color>"
+msgstr "<color_light_red>=== 挑战模式已激活（%.1f 倍奖励）===</color>"
+
+#: challenge_mode.lua
+msgid "<color_yellow>Active Dimension Modifiers: %s</color>"
+msgstr "<color_yellow>当前维度词条：%s</color>"
+
+#: challenge_mode.lua
+msgid "<color_light_red>[Challenge: Horde] You hear shambling footsteps closing in from the shadows...</color>"
+msgstr "<color_light_red>[挑战：尸潮] 你听见阴影中传来密集而杂乱的脚步声正向你逼近……</color>"
+
+#: challenge_mode.lua
+msgid "Chal:%s"
+msgstr "挑战:%s"
+
+#: challenge_mode.lua
+msgid "Locked (Craft Challenge Sigil)"
+msgstr "未解锁（需制作挑战印记）"
+
+#: challenge_mode.lua
+msgid "Off (1.0x Rewards)"
+msgstr "关闭（1.0 倍奖励）"
+
+#: challenge_mode.lua
+msgid "Random Modifier (1.5x Rewards)"
+msgstr "随机词条（1.5 倍奖励）"
+
+#: challenge_mode.lua
+msgid "Double Nightmare (2.0x Rewards)"
+msgstr "双重噩梦（2.0 倍奖励）"
+
+#: challenge_mode.lua
+msgid "%s (1.5x Rewards)"
+msgstr "%s（1.5 倍奖励）"
+
+#: challenge_mode.lua
+msgid "Challenge Mode is locked. Craft and activate a Challenge Sigil near the Heart of the Island to unlock mutated high-reward expeditions!"
+msgstr "挑战模式尚未解锁。请在岛屿之心旁制作并激活“挑战印记”，即可开启高风险高回报的变异维度远征！"
+
+#: challenge_mode.lua
+msgid "Configure Challenge Mode"
+msgstr "配置挑战模式"
+
+#: challenge_mode.lua
+msgid "Off (Standard Expeditions)"
+msgstr "关闭（标准远征）"
+
+#: challenge_mode.lua
+msgid "Normal expedition rules and standard 1.0x rewards."
+msgstr "常规远征规则与标准 1.0 倍奖励。"
+
+#: challenge_mode.lua
+msgid "Random Challenge (1.5x Rewards)"
+msgstr "随机挑战（1.5 倍奖励）"
+
+#: challenge_mode.lua
+msgid "Each expedition rolls 1 random mutated dimension modifier for 1.5x tokens & warp shards."
+msgstr "每次远征随机抽取 1 个变异维度词条，获得 1.5 倍材料代币与扭曲碎片奖励。"
+
+#: challenge_mode.lua
+msgid "Each expedition rolls 2 compatible mutated dimension modifiers simultaneously for DOUBLE (2.0x) tokens & warp shards!"
+msgstr "每次远征同时抽取 2 个兼容的变异维度词条，赢取双倍（2.0 倍）材料代币与扭曲碎片奖励！"
+
+#: challenge_mode.lua
+msgid "Fixed: %s (1.5x Rewards)"
+msgstr "指定词条：%s（1.5 倍奖励）"
+
+#: challenge_mode.lua
+msgid " [CURRENT]"
+msgstr " [当前]"
+
+#: challenge_mode.lua
+msgid "Challenge Mode set to: %s"
+msgstr "挑战模式已设为：%s"
+
+#: heart.lua
+msgid "Challenge Mode: %s"
+msgstr "挑战模式：%s"
+
+#: teleport.lua
+msgid "You've returned home safely! Earned %d material tokens (%.1fx Challenge Bonus!)."
+msgstr "你安全回到了家！获得 %d 枚材料代币（%.1f 倍挑战奖励加成！）。"
+
+#: upgrades.lua
+msgid "Challenge Mode unlocked! Configure mutated high-reward dimensions (1.5x to 2.0x rewards) under Difficulty Settings at the Heart of the Island."
+msgstr "挑战模式已解锁！前往岛屿之心的「难度设置」即可配置 1.5 倍至 2.0 倍奖励的变异维度。"
+
+#: items.json
+msgid "Challenge Sigil"
+msgid_plural "Challenge Sigils"
+msgstr[0] "挑战印记"
+
+#: items.json
+msgid "A jagged crimson emblem pulsing with unstable dimensional rifts. Activate near the Heart of the Island to unlock Challenge Mode: high-risk mutated dimensions (Endless Megacity, Scorching Heat, Bitter Cold, Relentless Horde, Accelerated Warp, Heavy Gravity) awarding 1.5x to 2.0x rewards."
+msgstr "一枚锯齿状的猩红徽记，脉动着不稳定的维度裂隙能量。在岛屿之心附近激活以解锁挑战模式：开启高危变异维度（无尽巨型城市、酷热炙烤、极寒暴雪、尸潮追击、脉冲缩短、重力迟滞），赢取 1.5 倍至 2.0 倍丰厚奖励。"
+
+#: iuse.json
+msgid "Unlock Challenge Mode"
+msgstr "解锁挑战模式"
