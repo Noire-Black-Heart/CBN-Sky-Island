@@ -60,6 +60,38 @@ local ROLES = {
 
 local ROLE_KEYS_ORDERED = { "unassigned", "maid", "gardener", "technician", "dispatcher" }
 
+local STORAGE_BINS = {
+  {
+    key = "maid",
+    name = function() return locale.gettext("Maid Pantry (Meals & Bentos)") end,
+    short = function() return locale.gettext("Maid Pantry") end,
+    empty_desc = function() return locale.gettext("Stores drinking water, hot dishes, and Hearty Sanctuary Bentos prepared by your Maid / Butler staff.\n\nCurrently empty.") end,
+  },
+  {
+    key = "gardener",
+    name = function() return locale.gettext("Gardener Harvest Bin (Crops, Herbs & Seeds)") end,
+    short = function() return locale.gettext("Gardener Harvest Bin") end,
+    empty_desc = function() return locale.gettext("Stores fresh vegetables, fruits, herbs, and seeds harvested by your Greenhouse Gardeners.\n\nCurrently empty.") end,
+  },
+  {
+    key = "technician",
+    name = function() return locale.gettext("Technician Workshop Bin (Ammo, Batteries, Meds & Parts)") end,
+    short = function() return locale.gettext("Technician Workshop Bin") end,
+    empty_desc = function() return locale.gettext("Stores ammunition, charged batteries, medical supplies, parts, and R&D tokens/shards crafted by your Workshop Technicians.\n\nCurrently empty.") end,
+  },
+  {
+    key = "dispatcher",
+    name = function() return locale.gettext("Dispatcher Expedition Vault (Scavenged & Rift Loot)") end,
+    short = function() return locale.gettext("Dispatcher Expedition Vault") end,
+    empty_desc = function() return locale.gettext("Stores off-screen scavenging hauls, bio-lab CBMs, and warp rift spoils recovered by your Background Dispatchers.\n\nCurrently empty.") end,
+  },
+}
+
+local BIN_BY_KEY = {}
+for _, b in ipairs(STORAGE_BINS) do
+  BIN_BY_KEY[b.key] = b
+end
+
 local DISPATCH_ROUTES = {
   {
     id = "food",
@@ -198,9 +230,36 @@ local function get_current_day()
   return 0
 end
 
+local function infer_legacy_bin(item_id)
+  if item_id == "skyisland_maid_bento" or item_id == "water_clean" or item_id == "potato_baked" then
+    return "maid"
+  end
+  if item_id:sub(1, 5) == "seed_"
+    or item_id == "tomato" or item_id == "potato" or item_id == "carrot" or item_id == "corn"
+    or item_id == "pumpkin" or item_id == "lettuce" or item_id == "strawberries"
+    or item_id == "blueberries" or item_id == "onion" or item_id == "garlic"
+    or item_id == "wild_herbs" or item_id == "thyme" then
+    return "gardener"
+  end
+  return "technician"
+end
+
 local function ensure_state(storage)
   storage.resident_profiles = storage.resident_profiles or {}
-  storage.resident_inbox = storage.resident_inbox or {}
+  storage.resident_bins = storage.resident_bins or {}
+  for _, b in ipairs(STORAGE_BINS) do
+    storage.resident_bins[b.key] = storage.resident_bins[b.key] or {}
+  end
+  -- Smoothly migrate any flat legacy resident_inbox items into categorized role bins
+  if type(storage.resident_inbox) == "table" then
+    for item_id, qty in pairs(storage.resident_inbox) do
+      if type(qty) == "number" and qty > 0 then
+        local bkey = infer_legacy_bin(item_id)
+        storage.resident_bins[bkey][item_id] = (storage.resident_bins[bkey][item_id] or 0) + qty
+      end
+      storage.resident_inbox[item_id] = nil
+    end
+  end
   storage.resident_next_id = storage.resident_next_id or 1
   storage.resident_daily_backlog = storage.resident_daily_backlog or 0
   if storage.resident_last_day == nil then
@@ -279,25 +338,63 @@ local function grant_items(player, item_id, qty)
   return true
 end
 
-local function add_to_inbox(storage, item_id, qty)
+local function add_to_bin(storage, bin_key, item_id, qty)
   if not item_id or not qty or qty <= 0 then return 0 end
   ensure_state(storage)
+  local target_key = BIN_BY_KEY[bin_key] and bin_key or "dispatcher"
   local clean_qty = math.max(1, math.floor(qty + 0.0001))
-  storage.resident_inbox[item_id] = (storage.resident_inbox[item_id] or 0) + clean_qty
+  local bin = storage.resident_bins[target_key]
+  bin[item_id] = (bin[item_id] or 0) + clean_qty
   return clean_qty
 end
 
-local function count_inbox_entries(storage)
+local function count_bin_entries(storage, bin_key)
   ensure_state(storage)
+  local bin = storage.resident_bins[bin_key] or {}
   local stacks = 0
   local total_units = 0
-  for _, qty in pairs(storage.resident_inbox) do
+  for _, qty in pairs(bin) do
     if qty and qty > 0 then
       stacks = stacks + 1
       total_units = total_units + qty
     end
   end
   return stacks, total_units
+end
+
+local function count_inbox_entries(storage)
+  ensure_state(storage)
+  local stacks = 0
+  local total_units = 0
+  for _, b in ipairs(STORAGE_BINS) do
+    local s, u = count_bin_entries(storage, b.key)
+    stacks = stacks + s
+    total_units = total_units + u
+  end
+  return stacks, total_units
+end
+
+local function format_bin_contents(storage, bin_key)
+  local bdef = BIN_BY_KEY[bin_key]
+  local stacks, units = count_bin_entries(storage, bin_key)
+  if stacks == 0 or units == 0 then
+    return bdef and bdef.empty_desc() or locale.gettext("Currently empty.")
+  end
+  local bin = storage.resident_bins[bin_key] or {}
+  local keys = {}
+  for k, v in pairs(bin) do
+    if v and v > 0 then table.insert(keys, k) end
+  end
+  table.sort(keys)
+  local lines = {
+    string.format(locale.gettext("Stored in %s (%d stacks / %d items):"), bdef and bdef.short() or bin_key, stacks, units),
+    "",
+  }
+  for _, k in ipairs(keys) do
+    local q = bin[k]
+    table.insert(lines, string.format("• %s x%d", get_item_display_name(k, q), q))
+  end
+  return table.concat(lines, "\n")
 end
 
 -- Trust tier helpers
@@ -758,8 +855,8 @@ function residents.process_settlement(storage, reason)
     local _, _, trust_mult = get_trust_tier(entry.profile.trust)
     local mult = apt_mult * trust_mult * pop_mult
 
-    add_to_inbox(storage, "water_clean", math.max(1, math.floor(2 * mult + 0.5)))
-    add_to_inbox(storage, "potato_baked", math.max(1, math.floor(1.5 * mult + 0.5)))
+    add_to_bin(storage, "maid", "water_clean", math.max(1, math.floor(2 * mult + 0.5)))
+    add_to_bin(storage, "maid", "potato_baked", math.max(1, math.floor(1.5 * mult + 0.5)))
     produced_stacks = produced_stacks + 2
 
     entry.profile.shifts = (entry.profile.shifts or 0) + 1
@@ -768,7 +865,7 @@ function residents.process_settlement(storage, reason)
   end
   if #maids >= 2 then
     local bento_qty = math.max(1, math.floor((#maids / 2) * pop_mult + 0.5))
-    add_to_inbox(storage, "skyisland_maid_bento", bento_qty)
+    add_to_bin(storage, "maid", "skyisland_maid_bento", bento_qty)
     produced_stacks = produced_stacks + 1
   end
 
@@ -794,10 +891,10 @@ function residents.process_settlement(storage, reason)
     local herb = herbs_pool[gapi.rng(1, #herbs_pool)]
     local seed = seeds_pool[gapi.rng(1, #seeds_pool)]
 
-    add_to_inbox(storage, crop1, math.max(2, math.floor(3 * mult + 0.5)))
-    add_to_inbox(storage, crop2, math.max(1, math.floor(2 * mult + 0.5)))
-    add_to_inbox(storage, herb, math.max(1, math.floor(2 * mult + 0.5)))
-    add_to_inbox(storage, seed, math.max(1, math.floor(1.5 * mult + 0.5)))
+    add_to_bin(storage, "gardener", crop1, math.max(2, math.floor(3 * mult + 0.5)))
+    add_to_bin(storage, "gardener", crop2, math.max(1, math.floor(2 * mult + 0.5)))
+    add_to_bin(storage, "gardener", herb, math.max(1, math.floor(2 * mult + 0.5)))
+    add_to_bin(storage, "gardener", seed, math.max(1, math.floor(1.5 * mult + 0.5)))
     produced_stacks = produced_stacks + 4
 
     entry.profile.shifts = (entry.profile.shifts or 0) + 1
@@ -835,10 +932,10 @@ function residents.process_settlement(storage, reason)
     local med_id = (grade == "S" and gapi.rng(1, 2) == 1) and "1st_aid" or (gapi.rng(1, 2) == 1 and "bandages" or "disinfectant")
     local med_qty = med_id == "1st_aid" and 1 or math.max(1, math.floor(1.5 * mult + 0.5))
 
-    add_to_inbox(storage, ammo.id, math.max(4, math.floor(ammo.base * mult + 0.5)))
-    add_to_inbox(storage, batt_id, 1)
-    add_to_inbox(storage, med_id, med_qty)
-    add_to_inbox(storage, part.id, math.max(2, math.floor(part.base * mult + 0.5)))
+    add_to_bin(storage, "technician", ammo.id, math.max(4, math.floor(ammo.base * mult + 0.5)))
+    add_to_bin(storage, "technician", batt_id, 1)
+    add_to_bin(storage, "technician", med_id, med_qty)
+    add_to_bin(storage, "technician", part.id, math.max(2, math.floor(part.base * mult + 0.5)))
     produced_stacks = produced_stacks + 4
 
     entry.profile.shifts = (entry.profile.shifts or 0) + 1
@@ -849,13 +946,13 @@ function residents.process_settlement(storage, reason)
   -- Collaborative Technician R&D (2+ Technicians)
   if #technicians >= 2 then
     local bonus_tokens = math.max(8, math.floor(8 * #technicians * pop_mult + 0.5))
-    add_to_inbox(storage, "skyisland_material_token", bonus_tokens)
+    add_to_bin(storage, "technician", "skyisland_material_token", bonus_tokens)
     produced_stacks = produced_stacks + 1
 
     local shard_chance = math.min(95, 30 + (#technicians - 1) * 20 + math.floor((best_tech_mult - 1.0) * 25))
     if gapi.rng(1, 100) <= shard_chance then
       local research_shards = (#technicians >= 4 and gapi.rng(1, 2) == 1) and 2 or 1
-      add_to_inbox(storage, "skyisland_warp_shard", research_shards)
+      add_to_bin(storage, "technician", "skyisland_warp_shard", research_shards)
       gapi.add_msg(string.format(
         locale.gettext("[Workshop R&D] Your technicians synthesized %d Warp Shard(s) and %d Material Tokens!"),
         research_shards, bonus_tokens
@@ -884,7 +981,7 @@ function residents.process_settlement(storage, reason)
             if drop.id == "skyisland_vortex_token" or drop.id == "anesthetic_kit" or drop.id == "1st_aid" then
               scaled_qty = math.min(2, scaled_qty)
             end
-            add_to_inbox(storage, drop.id, scaled_qty)
+            add_to_bin(storage, "dispatcher", drop.id, scaled_qty)
             produced_stacks = produced_stacks + 1
           end
         end
@@ -893,7 +990,7 @@ function residents.process_settlement(storage, reason)
           local cbm_chance = (grade == "S" and 85) or (grade == "A" and 65) or (grade == "B" and 45) or 30
           if gapi.rng(1, 100) <= cbm_chance then
             local pick = route.bonus_pool[gapi.rng(1, #route.bonus_pool)]
-            add_to_inbox(storage, pick, 1)
+            add_to_bin(storage, "dispatcher", pick, 1)
             produced_stacks = produced_stacks + 1
           end
         end
@@ -919,7 +1016,8 @@ function residents.process_settlement(storage, reason)
   -- 5. High-Trust Devoted / Sworn Bond extra keepsake gifts on expedition return
   if reason == "expedition" then
     for _, entry in ipairs(entries) do
-      if entry.profile.role ~= "unassigned" then
+      local r = entry.profile.role
+      if r ~= "unassigned" and BIN_BY_KEY[r] then
         local tier = get_trust_tier(entry.profile.trust)
         local gift_chance = (tier == 4 and 35) or (tier == 3 and 20) or 0
         if gift_chance > 0 and gapi.rng(1, 100) <= gift_chance then
@@ -930,10 +1028,10 @@ function residents.process_settlement(storage, reason)
             { id = "1st_aid", qty = 1 },
           }
           local g = gifts[gapi.rng(1, #gifts)]
-          add_to_inbox(storage, g.id, g.qty)
+          add_to_bin(storage, r, g.id, g.qty)
           gapi.add_msg(string.format(
-            locale.gettext("[Trust Gift] %s slipped a special %s into the sanctuary storage box for you!"),
-            entry.profile.name, get_item_display_name(g.id, g.qty)
+            locale.gettext("[Trust Gift] %s slipped a special %s into the %s for you!"),
+            entry.profile.name, get_item_display_name(g.id, g.qty), BIN_BY_KEY[r].short()
           ))
         end
       end
@@ -1056,17 +1154,21 @@ function residents.on_home_minute_tick(storage)
   end
 end
 
--- Claim all items waiting in Resident Storage Inbox
-function residents.claim_inbox(player, storage)
+-- Claim items from a single workstation role bin
+function residents.claim_bin(player, storage, bin_key)
   ensure_state(storage)
-  local stacks, total_units = count_inbox_entries(storage)
-  if stacks == 0 or total_units == 0 then
-    gapi.add_msg(locale.gettext("Resident Storage is currently empty."))
+  local bdef = BIN_BY_KEY[bin_key]
+  if not bdef then return false end
+
+  local stacks, units = count_bin_entries(storage, bin_key)
+  if stacks == 0 or units == 0 then
+    gapi.add_msg(string.format(locale.gettext("%s is currently empty."), bdef.short()))
     return false
   end
 
+  local bin = storage.resident_bins[bin_key]
   local keys = {}
-  for item_id, qty in pairs(storage.resident_inbox) do
+  for item_id, qty in pairs(bin) do
     if qty and qty > 0 then
       table.insert(keys, item_id)
     end
@@ -1075,10 +1177,46 @@ function residents.claim_inbox(player, storage)
 
   local summary_parts = {}
   for _, item_id in ipairs(keys) do
-    local qty = storage.resident_inbox[item_id]
+    local qty = bin[item_id]
     if grant_items(player, item_id, qty) then
-      storage.resident_inbox[item_id] = nil
+      bin[item_id] = nil
       table.insert(summary_parts, string.format("%s x%d", get_item_display_name(item_id, qty), qty))
+    end
+  end
+
+  storage.resident_daily_backlog = 0
+  gapi.add_msg(string.format(
+    locale.gettext("Claimed %d item stack(s) from %s: %s"),
+    #summary_parts, bdef.short(), table.concat(summary_parts, ", ")
+  ))
+  return true
+end
+
+-- Claim all items across all 4 categorized Resident Storage bins
+function residents.claim_inbox(player, storage)
+  ensure_state(storage)
+  local stacks, total_units = count_inbox_entries(storage)
+  if stacks == 0 or total_units == 0 then
+    gapi.add_msg(locale.gettext("Resident Storage is currently empty."))
+    return false
+  end
+
+  local summary_parts = {}
+  for _, b in ipairs(STORAGE_BINS) do
+    local bin = storage.resident_bins[b.key]
+    local keys = {}
+    for item_id, qty in pairs(bin) do
+      if qty and qty > 0 then
+        table.insert(keys, item_id)
+      end
+    end
+    table.sort(keys)
+    for _, item_id in ipairs(keys) do
+      local qty = bin[item_id]
+      if grant_items(player, item_id, qty) then
+        bin[item_id] = nil
+        table.insert(summary_parts, string.format("%s x%d", get_item_display_name(item_id, qty), qty))
+      end
     end
   end
 
@@ -1088,6 +1226,49 @@ function residents.claim_inbox(player, storage)
     #summary_parts, table.concat(summary_parts, ", ")
   ))
   return true
+end
+
+-- Submenu: Categorized Resident Storage (4 separate role bins + claim all)
+local function show_storage_bins_menu(player, storage)
+  ensure_state(storage)
+  while true do
+    local total_stacks, total_units = count_inbox_entries(storage)
+    local _, maid_u = count_bin_entries(storage, "maid")
+    local _, gard_u = count_bin_entries(storage, "gardener")
+    local _, tech_u = count_bin_entries(storage, "technician")
+    local _, disp_u = count_bin_entries(storage, "dispatcher")
+
+    local ui = UiList.new()
+    ui:title(string.format(locale.gettext("Categorized Resident Storage (%d Total Items)"), total_units))
+    ui:desc_enabled(true)
+    ui:text(string.format(
+      locale.gettext("Each workstation role stores its output in a separate bin so you can claim supplies right where you organize them.\nMaid: %d | Gardener: %d | Technician: %d | Dispatcher: %d"),
+      maid_u, gard_u, tech_u, disp_u
+    ))
+
+    for idx, b in ipairs(STORAGE_BINS) do
+      local b_stacks, b_units = count_bin_entries(storage, b.key)
+      local label = string.format(locale.gettext("Claim %s (%d stacks / %d items)"), b.name(), b_stacks, b_units)
+      ui:add_w_desc(idx, label, format_bin_contents(storage, b.key))
+    end
+
+    local ALL_IDX = #STORAGE_BINS + 1
+    ui:add_w_desc(
+      ALL_IDX,
+      string.format(locale.gettext("Claim All 4 Bins at Once (%d stacks / %d items)"), total_stacks, total_units),
+      locale.gettext("Withdraws every pending item from all four workstation storage bins into your inventory at once.")
+    )
+    ui:add(ALL_IDX + 1, locale.gettext("Back"))
+
+    local choice = ui:query()
+    if choice and STORAGE_BINS[choice] then
+      residents.claim_bin(player, storage, STORAGE_BINS[choice].key)
+    elseif choice == ALL_IDX then
+      residents.claim_inbox(player, storage)
+    else
+      return
+    end
+  end
 end
 
 -- Submenu: Select dispatch route for a specific Dispatcher resident
@@ -1356,14 +1537,21 @@ local function show_prosperity_details_menu(storage)
   if stacks > 0 then
     table.insert(lines, "")
     table.insert(lines, locale.gettext("=== Pending Items in Resident Storage ==="))
-    local keys = {}
-    for k, v in pairs(storage.resident_inbox) do
-      if v and v > 0 then table.insert(keys, k) end
-    end
-    table.sort(keys)
-    for _, k in ipairs(keys) do
-      local q = storage.resident_inbox[k]
-      table.insert(lines, string.format("• %s x%d", get_item_display_name(k, q), q))
+    for _, b in ipairs(STORAGE_BINS) do
+      local b_stacks, b_units = count_bin_entries(storage, b.key)
+      if b_stacks > 0 then
+        table.insert(lines, string.format("[%s — %d]", b.short(), b_units))
+        local bin = storage.resident_bins[b.key]
+        local keys = {}
+        for k, v in pairs(bin) do
+          if v and v > 0 then table.insert(keys, k) end
+        end
+        table.sort(keys)
+        for _, k in ipairs(keys) do
+          local q = bin[k]
+          table.insert(lines, string.format("  • %s x%d", get_item_display_name(k, q), q))
+        end
+      end
     end
   end
 
@@ -1393,8 +1581,13 @@ function residents.show_manager_menu(player, storage)
     end
 
     local gh_tier = storage.skyisland_build_greenhouse or 0
+    local _, maid_u = count_bin_entries(storage, "maid")
+    local _, gard_u = count_bin_entries(storage, "gardener")
+    local _, tech_u = count_bin_entries(storage, "technician")
+    local _, disp_u = count_bin_entries(storage, "dispatcher")
+
     local header = string.format(
-      locale.gettext("Residents: %d | Prosperity Output: +%d%% | Extraction Tokens: +%d%%\nWorkstations — Maid/Butler: %d | Gardener: %d (Greenhouse Lv.%d) | Technician: %d | Dispatcher: %d (Active: %d)\nPending Storage Items: %d (%d stacks)"),
+      locale.gettext("Residents: %d | Prosperity Output: +%d%% | Extraction Tokens: +%d%%\nWorkstations — Maid/Butler: %d | Gardener: %d (Greenhouse Lv.%d) | Technician: %d | Dispatcher: %d (Active: %d)\nStorage Bins — Maid: %d | Gardener: %d | Technician: %d | Dispatcher: %d (Total: %d items / %d stacks)"),
       info.pop,
       info.output_bonus_pct,
       math.floor((info.return_token_mult - 1.0) * 100 + 0.5),
@@ -1404,6 +1597,10 @@ function residents.show_manager_menu(player, storage)
       role_counts.technician,
       role_counts.dispatcher,
       active_dispatches,
+      maid_u,
+      gard_u,
+      tech_u,
+      disp_u,
       total_units,
       stacks
     )
@@ -1412,7 +1609,7 @@ function residents.show_manager_menu(player, storage)
     ui:title(locale.gettext("Sky Island Resident Manager"))
     ui:text(header)
 
-    ui:add(1, string.format(locale.gettext("Claim All Pending Production & Dispatch Loot (%d items)"), total_units))
+    ui:add(1, string.format(locale.gettext("Open Categorized Resident Storage (%d pending items)"), total_units))
     ui:add(2, string.format(locale.gettext("Assign Resident Workstations & View Aptitudes (%d residents)"), #entries))
     ui:add(3, string.format(locale.gettext("Background Dispatch Control Board (%d active / %d dispatchers)"), active_dispatches, role_counts.dispatcher))
     if role_counts.maid >= 2 then
@@ -1425,7 +1622,7 @@ function residents.show_manager_menu(player, storage)
 
     local choice = ui:query()
     if choice == 1 then
-      residents.claim_inbox(player, storage)
+      show_storage_bins_menu(player, storage)
     elseif choice == 2 then
       show_roster_menu(storage)
     elseif choice == 3 then
@@ -1482,9 +1679,18 @@ local function open_resident_quick_menu(player, npc, storage)
       idx = idx + 1
     end
 
+    if BIN_BY_KEY[prof.role] then
+      local _, role_units = count_bin_entries(storage, prof.role)
+      if role_units > 0 then
+        ui:add(idx, string.format(locale.gettext("Claim %s (%d items)"), BIN_BY_KEY[prof.role].short(), role_units))
+        actions[idx] = "claim_role_bin"
+        idx = idx + 1
+      end
+    end
+
     if total_units > 0 then
-      ui:add(idx, string.format(locale.gettext("Claim All Pending Island Production (%d items)"), total_units))
-      actions[idx] = "claim"
+      ui:add(idx, string.format(locale.gettext("Open Categorized Resident Storage (%d pending items)"), total_units))
+      actions[idx] = "open_bins"
       idx = idx + 1
     end
 
@@ -1508,8 +1714,10 @@ local function open_resident_quick_menu(player, npc, storage)
       show_dispatch_route_picker(entry, storage)
     elseif act == "maid_care" then
       residents.perform_maid_care(player, storage, false)
-    elseif act == "claim" then
-      residents.claim_inbox(player, storage)
+    elseif act == "claim_role_bin" then
+      residents.claim_bin(player, storage, prof.role)
+    elseif act == "open_bins" then
+      show_storage_bins_menu(player, storage)
     elseif act == "chat" then
       local today = get_current_day()
       if prof.last_chat_day ~= today then
