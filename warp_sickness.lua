@@ -4,6 +4,7 @@
 
 local warp_sickness = {}
 local util = require("util")
+local island_residents = require("island_residents")
 
 -- Warp sickness timing
 -- Base interval is modified by difficulty setting (casual=30, normal=15, hard=10, impossible=5)
@@ -247,9 +248,10 @@ function warp_sickness.register_global_hook(storage)
   gapi.add_on_every_x_hook(TimeDuration.from_minutes(1), function()
     -- Always run, always return true to keep running
 
-    -- If player is home, reset accumulator and do nothing
+    -- If player is home, reset accumulator and check daily resident shift settlement
     if not storage.is_away_from_home then
       storage.warp_pulse_accumulated = 0
+      island_residents.on_home_minute_tick(storage)
       return true
     end
 

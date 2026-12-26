@@ -1,0 +1,1557 @@
+-- Sky Islands BN Port - Resident Assignments & Population Prosperity System
+-- Turns allied NPCs residing on the Sky Island into active sanctuary staff across
+-- four workstation roles (Maid/Butler, Greenhouse Gardener, Workshop Technician,
+-- Background Dispatcher), scales island-wide prosperity milestones by population,
+-- evaluates native BN skills into S/A/B/C aptitudes, tracks trust & dialogue,
+-- and provides both a Heart Resident Manager hub and NPC quick-interaction menu.
+
+local residents = {}
+local util = require("util")
+
+local bypass_resident_menu = false
+
+local ROLES = {
+  unassigned = {
+    id = "unassigned",
+    order = 0,
+    name = function() return locale.gettext("Unassigned (Free / Standby)") end,
+    short = function() return locale.gettext("Standby") end,
+    desc = function()
+      return locale.gettext("Rests on the island with no workstation duties. Still counts toward Sky Island population prosperity milestones.")
+    end,
+  },
+  maid = {
+    id = "maid",
+    order = 1,
+    name = function() return locale.gettext("Maid / Butler") end,
+    short = function() return locale.gettext("Maid/Butler") end,
+    desc = function()
+      return locale.gettext("Welcomes you home with hot meals and morale boosts, washes filthy gear, and mends damaged equipment. Assigning 2 or more unlocks Maid Corps Grand Hospitality (full gear masterwork repair + Hearty Sanctuary Bento)!")
+    end,
+  },
+  gardener = {
+    id = "gardener",
+    order = 2,
+    name = function() return locale.gettext("Greenhouse Gardener") end,
+    short = function() return locale.gettext("Gardener") end,
+    desc = function()
+      return locale.gettext("Automatically cultivates and harvests fresh vegetables, fruits, herbs, and seeds each cycle. Scales directly with your South Greenhouse tier (Lv 0-4) and Climate Control!")
+    end,
+  },
+  technician = {
+    id = "technician",
+    order = 3,
+    name = function() return locale.gettext("Workshop Technician") end,
+    short = function() return locale.gettext("Technician") end,
+    desc = function()
+      return locale.gettext("Manufactures ammunition, charged batteries, medical supplies, and crafting parts. Assigning 2 or more triggers collaborative R&D for bonus Material Tokens and Warp Shards!")
+    end,
+  },
+  dispatcher = {
+    id = "dispatcher",
+    order = 4,
+    name = function() return locale.gettext("Background Dispatcher") end,
+    short = function() return locale.gettext("Dispatcher") end,
+    desc = function()
+      return locale.gettext("Undertakes safe off-screen scavenging and rift expeditions on an independent queue, bringing back loot and steadily training native combat and survival skills without friendly-fire risks.")
+    end,
+  },
+}
+
+local ROLE_KEYS_ORDERED = { "unassigned", "maid", "gardener", "technician", "dispatcher" }
+
+local DISPATCH_ROUTES = {
+  {
+    id = "food",
+    turns = 1,
+    advanced = false,
+    name = function() return locale.gettext("Food & Clean Water Foraging (1 Cycle)") end,
+    short = function() return locale.gettext("Food Foraging") end,
+    desc = function() return locale.gettext("Scavenges non-perishable rations, dried meat, protein drinks, and clean water. Trains Survival & Dodge.") end,
+    skills = { "survival", "dodge" },
+    loot = {
+      { id = "water_clean", min = 2, max = 5 },
+      { id = "jerky", min = 2, max = 4 },
+      { id = "can_beans", min = 1, max = 2 },
+      { id = "can_tuna", min = 1, max = 2 },
+      { id = "protein_drink", min = 1, max = 2 },
+    },
+  },
+  {
+    id = "medical",
+    turns = 1,
+    advanced = false,
+    name = function() return locale.gettext("Medical & Triage Run (1 Cycle)") end,
+    short = function() return locale.gettext("Medical Run") end,
+    desc = function() return locale.gettext("Recovers bandages, disinfectant, painkillers, antibiotics, and first aid kits. Trains First Aid & Survival.") end,
+    skills = { "firstaid", "survival" },
+    loot = {
+      { id = "bandages", min = 2, max = 5 },
+      { id = "disinfectant", min = 1, max = 3 },
+      { id = "aspirin", min = 4, max = 8 },
+      { id = "antibiotics", min = 2, max = 4, chance = 65 },
+      { id = "1st_aid", min = 1, max = 1, chance = 45 },
+    },
+  },
+  {
+    id = "ammo",
+    turns = 1,
+    advanced = false,
+    name = function() return locale.gettext("Munitions & Ordnance Sweep (1 Cycle)") end,
+    short = function() return locale.gettext("Munitions Sweep") end,
+    desc = function() return locale.gettext("Secures common and military-grade ammunition along with gunpowder. Trains Marksmanship & Rifles.") end,
+    skills = { "gun", "rifle" },
+    loot = {
+      { id = "9mm", min = 15, max = 30 },
+      { id = "shot_00", min = 8, max = 16 },
+      { id = "556", min = 12, max = 24, chance = 75 },
+      { id = "762_51", min = 8, max = 18, chance = 55 },
+      { id = "gunpowder", min = 20, max = 45 },
+    },
+  },
+  {
+    id = "parts",
+    turns = 1,
+    advanced = false,
+    name = function() return locale.gettext("Industrial & Electronic Salvage (1 Cycle)") end,
+    short = function() return locale.gettext("Parts Salvage") end,
+    desc = function() return locale.gettext("Strips machinery for scrap metal, electronic components, duct tape, and circuit modules. Trains Mechanics & Electronics.") end,
+    skills = { "mechanics", "electronics" },
+    loot = {
+      { id = "scrap", min = 4, max = 8 },
+      { id = "e_scrap", min = 4, max = 8 },
+      { id = "cable", min = 6, max = 14 },
+      { id = "duct_tape", min = 25, max = 60 },
+      { id = "RAM", min = 1, max = 2, chance = 60 },
+      { id = "processor", min = 1, max = 1, chance = 45 },
+      { id = "power_supply", min = 1, max = 2, chance = 55 },
+    },
+  },
+  {
+    id = "biolab",
+    turns = 2,
+    advanced = true,
+    name = function() return locale.gettext("[5+ Pop] High-Tier Bio-Lab Infiltration (2 Cycles)") end,
+    short = function() return locale.gettext("Bio-Lab Infiltration") end,
+    desc = function() return locale.gettext("Delves into sealed BN bio-tech vaults for anesthetic kits, mutagens, purifiers, and rare CBMs. Trains Electronics, First Aid & Melee.") end,
+    skills = { "electronics", "firstaid", "melee" },
+    loot = {
+      { id = "anesthetic_kit", min = 1, max = 1, chance = 70 },
+      { id = "mutagen", min = 1, max = 2, chance = 65 },
+      { id = "purifier", min = 1, max = 2, chance = 65 },
+      { id = "skyisland_material_token", min = 12, max = 24 },
+    },
+    bonus_pool = {
+      "bio_power_storage",
+      "bio_power_storage_mkII",
+      "bio_batteries",
+      "bio_armor_torso",
+      "bio_nanobots",
+    },
+  },
+  {
+    id = "rift",
+    turns = 2,
+    advanced = true,
+    name = function() return locale.gettext("[5+ Pop] High-Risk Warp Rift Expedition (2 Cycles)") end,
+    short = function() return locale.gettext("Warp Rift Expedition") end,
+    desc = function() return locale.gettext("Braves unstable dimensional fractures to harvest Warp Shards, Material Tokens, and occasional Vortex Tokens. Trains Melee, Dodge & Marksmanship.") end,
+    skills = { "melee", "dodge", "gun" },
+    loot = {
+      { id = "skyisland_warp_shard", min = 2, max = 4 },
+      { id = "skyisland_material_token", min = 20, max = 40 },
+      { id = "skyisland_vortex_token", min = 1, max = 1, chance = 25 },
+    },
+  },
+}
+
+local ROUTE_BY_ID = {}
+for _, r in ipairs(DISPATCH_ROUTES) do
+  ROUTE_BY_ID[r.id] = r
+end
+
+-- Identify Sky Island resident merchants so they are excluded from ally population
+local function is_skyisland_merchant(npc)
+  if not npc then return false end
+  if type(npc.get_value) == "function" then
+    local tag = npc:get_value("skyisland_merchant_key")
+    if tag and tag ~= "" then
+      return true
+    end
+  end
+  if type(npc.get_first_topic) == "function" then
+    local topic = npc:get_first_topic()
+    if type(topic) == "string" and topic:sub(1, 15) == "TALK_SKYISLAND_" then
+      return true
+    end
+  end
+  return false
+end
+
+local function get_current_day()
+  if gapi and type(gapi.current_turn) == "function" then
+    local ok, turn = pcall(gapi.current_turn)
+    if ok and turn and type(turn.to_turn) == "function" then
+      return math.floor(turn:to_turn() / 86400)
+    end
+  end
+  return 0
+end
+
+local function ensure_state(storage)
+  storage.resident_profiles = storage.resident_profiles or {}
+  storage.resident_inbox = storage.resident_inbox or {}
+  storage.resident_next_id = storage.resident_next_id or 1
+  storage.resident_daily_backlog = storage.resident_daily_backlog or 0
+  if storage.resident_last_day == nil then
+    storage.resident_last_day = get_current_day()
+  end
+end
+
+local function get_skill(npc, skill_name)
+  if not npc or type(npc.get_skill_level) ~= "function" then
+    return 0
+  end
+  local ok, val = pcall(function()
+    return npc:get_skill_level(SkillId.new(skill_name))
+  end)
+  if ok and type(val) == "number" then
+    return val
+  end
+  return 0
+end
+
+local function train_npc_skills(npc, skill_list, amount)
+  if not npc or not skill_list then return end
+  amount = amount or 35
+  for _, sk in ipairs(skill_list) do
+    local sid = SkillId.new(sk)
+    if type(npc.practice) == "function" then
+      pcall(function() npc:practice(sid, amount, 10, false) end)
+    elseif type(npc.mod_skill_level) == "function" and gapi.rng(1, 4) == 1 then
+      local cur = get_skill(npc, sk)
+      if cur < 10 then
+        pcall(function() npc:mod_skill_level(sid, 1) end)
+      end
+    end
+  end
+end
+
+local function get_item_display_name(item_id, qty)
+  local tid = ItypeId.new(item_id)
+  if tid then
+    local ok_raw, raw = pcall(function() return tid:obj() end)
+    if ok_raw and raw and type(raw.nname) == "function" then
+      local ok_n, name = pcall(function() return raw:nname(qty or 1) end)
+      if ok_n and type(name) == "string" and name ~= "" then
+        return name
+      end
+    end
+    local ok_tmp, tmp = pcall(function() return gapi.create_item(tid, -1) end)
+    if ok_tmp and tmp and type(tmp.display_name) == "function" then
+      local ok_d, dname = pcall(function() return tmp:display_name(qty or 1) end)
+      if ok_d and type(dname) == "string" and dname ~= "" then
+        return dname
+      end
+    end
+  end
+  return item_id
+end
+
+local function grant_items(player, item_id, qty)
+  if not player or not item_id or qty <= 0 then return false end
+  local tid = ItypeId.new(item_id)
+  if not tid then return false end
+  local first = player:create_item(tid, -1)
+  if not first then return false end
+  if first:is_stackable() then
+    if qty > 1 then
+      local diff = qty - first.charges
+      if diff ~= 0 then
+        first:mod_charges(diff)
+      end
+    end
+  else
+    for _ = 2, qty do
+      player:create_item(tid, -1)
+    end
+  end
+  return true
+end
+
+local function add_to_inbox(storage, item_id, qty)
+  if not item_id or not qty or qty <= 0 then return 0 end
+  ensure_state(storage)
+  local clean_qty = math.max(1, math.floor(qty + 0.0001))
+  storage.resident_inbox[item_id] = (storage.resident_inbox[item_id] or 0) + clean_qty
+  return clean_qty
+end
+
+local function count_inbox_entries(storage)
+  ensure_state(storage)
+  local stacks = 0
+  local total_units = 0
+  for _, qty in pairs(storage.resident_inbox) do
+    if qty and qty > 0 then
+      stacks = stacks + 1
+      total_units = total_units + qty
+    end
+  end
+  return stacks, total_units
+end
+
+-- Trust tier helpers
+local function get_trust_tier(trust)
+  local t = trust or 0
+  if t >= 60 then
+    return 4, locale.gettext("Sworn Bond"), 1.20
+  elseif t >= 30 then
+    return 3, locale.gettext("Devoted"), 1.10
+  elseif t >= 10 then
+    return 2, locale.gettext("Trusted"), 1.05
+  else
+    return 1, locale.gettext("Acquaintance"), 1.00
+  end
+end
+
+-- Evaluate native BN skills into S / A / B / C aptitude for a given workstation role
+function residents.evaluate_aptitude(npc, role)
+  if role == "unassigned" or not npc then
+    return "-", 1.0, 0
+  end
+
+  local score = 0
+  if role == "maid" then
+    local cook = get_skill(npc, "cooking")
+    local craft = math.max(get_skill(npc, "tailor"), get_skill(npc, "firstaid"))
+    local speech = get_skill(npc, "speech")
+    score = cook * 1.0 + craft * 0.65 + speech * 0.35
+  elseif role == "gardener" then
+    local surv = get_skill(npc, "survival")
+    local cook = get_skill(npc, "cooking")
+    score = surv * 1.2 + cook * 0.5
+  elseif role == "technician" then
+    local fab = get_skill(npc, "fabrication")
+    local tech = math.max(get_skill(npc, "mechanics"), get_skill(npc, "electronics"))
+    score = fab * 1.0 + tech * 0.75
+  elseif role == "dispatcher" then
+    local combat = math.max(
+      get_skill(npc, "melee"),
+      get_skill(npc, "gun"),
+      get_skill(npc, "rifle"),
+      get_skill(npc, "archery"),
+      get_skill(npc, "bashing"),
+      get_skill(npc, "cutting"),
+      get_skill(npc, "stabbing"),
+      get_skill(npc, "unarmed")
+    )
+    local util_sk = math.max(get_skill(npc, "dodge"), get_skill(npc, "survival"))
+    score = combat * 1.0 + util_sk * 0.65
+  end
+
+  if score >= 9.0 then
+    return "S", 2.00, score
+  elseif score >= 6.0 then
+    return "A", 1.50, score
+  elseif score >= 3.0 then
+    return "B", 1.25, score
+  else
+    return "C", 1.00, score
+  end
+end
+
+local function format_aptitude_summary(npc)
+  local m_g = residents.evaluate_aptitude(npc, "maid")
+  local g_g = residents.evaluate_aptitude(npc, "gardener")
+  local t_g = residents.evaluate_aptitude(npc, "technician")
+  local d_g = residents.evaluate_aptitude(npc, "dispatcher")
+  return string.format(
+    locale.gettext("Maid:%s | Gardener:%s | Tech:%s | Dispatch:%s"),
+    m_g, g_g, t_g, d_g
+  )
+end
+
+-- Bind or retrieve persistent profile for an allied resident NPC
+local function ensure_npc_profile(npc, storage)
+  ensure_state(storage)
+  local rid = nil
+  if type(npc.get_value) == "function" then
+    rid = npc:get_value("skyisland_resident_id")
+    if rid == "" then rid = nil end
+  end
+  if not rid then
+    rid = "res_" .. tostring(storage.resident_next_id)
+    storage.resident_next_id = storage.resident_next_id + 1
+    if type(npc.set_value) == "function" then
+      npc:set_value("skyisland_resident_id", rid)
+    end
+  end
+
+  local name = (type(npc.get_name) == "function" and npc:get_name()) or locale.gettext("Island Resident")
+  local prof = storage.resident_profiles[rid]
+  if not prof then
+    prof = {
+      id = rid,
+      name = name,
+      role = "unassigned",
+      trust = 0,
+      shifts = 0,
+      last_care_day = -1,
+      auto_repeat_dispatch = true,
+      dispatch = nil,
+    }
+    storage.resident_profiles[rid] = prof
+  else
+    prof.name = name
+    if prof.auto_repeat_dispatch == nil then
+      prof.auto_repeat_dispatch = true
+    end
+    if not ROLES[prof.role] then
+      prof.role = "unassigned"
+    end
+  end
+
+  if type(npc.set_value) == "function" then
+    npc:set_value("skyisland_resident_role", prof.role)
+  end
+
+  return prof
+end
+
+local function set_resident_role(npc, prof, new_role)
+  if not ROLES[new_role] then return end
+  prof.role = new_role
+  if new_role ~= "dispatcher" then
+    prof.dispatch = nil
+  end
+  if npc and type(npc.set_value) == "function" then
+    npc:set_value("skyisland_resident_role", new_role)
+  end
+end
+
+-- Return active allied resident NPCs currently present on the map (excluding merchants).
+-- Updates cached island population when player is at home on the Sky Island.
+function residents.get_resident_entries(storage)
+  ensure_state(storage)
+  local list = {}
+  if not gapi or type(gapi.get_all_npcs) ~= "function" then
+    return list
+  end
+
+  for _, npc in ipairs(gapi.get_all_npcs()) do
+    if npc and not is_skyisland_merchant(npc) then
+      local dead = type(npc.is_dead) == "function" and npc:is_dead()
+      local ally = type(npc.is_player_ally) == "function" and npc:is_player_ally()
+      if not dead and ally then
+        local prof = ensure_npc_profile(npc, storage)
+        table.insert(list, { npc = npc, profile = prof })
+      end
+    end
+  end
+
+  if not storage.is_away_from_home then
+    storage.cached_resident_population = #list
+  end
+
+  return list
+end
+
+function residents.is_assigned_resident(npc)
+  if not npc or is_skyisland_merchant(npc) then return false end
+  if type(npc.get_value) == "function" then
+    local role = npc:get_value("skyisland_resident_role")
+    return role ~= nil and role ~= "" and role ~= "unassigned"
+  end
+  return false
+end
+
+function residents.get_population(storage)
+  ensure_state(storage)
+  if not storage.is_away_from_home then
+    local entries = residents.get_resident_entries(storage)
+    return #entries
+  end
+  return storage.cached_resident_population or 0
+end
+
+-- Prosperity milestone calculator (1 / 3 / 5 / 8 / 8+ permanent residents)
+function residents.get_prosperity_info(storage)
+  local pop = residents.get_population(storage)
+  local output_mult = 1.0
+  if pop >= 8 then
+    output_mult = 1.50 + (pop - 8) * 0.10
+  elseif pop >= 3 then
+    output_mult = 1.25
+  end
+
+  return {
+    pop = pop,
+    unlocked = pop >= 1,
+    output_mult = output_mult,
+    output_bonus_pct = math.floor((output_mult - 1.0) * 100 + 0.5),
+    morale_aura = pop >= 3,
+    return_token_mult = pop >= 5 and 1.20 or 1.00,
+    advanced_dispatch = pop >= 5,
+    shard_resonance = pop >= 8,
+    parting_blessing = pop >= 8,
+  }
+end
+
+function residents.get_return_token_multiplier(storage)
+  ensure_state(storage)
+  -- Player has already transitioned back to the Sky Island map when return tokens are tallied,
+  -- so scan live island residents first (counting newly rescued allies immediately).
+  local entries = residents.get_resident_entries(storage)
+  local pop = math.max(#entries, storage.cached_resident_population or 0)
+  storage.cached_resident_population = pop
+  return pop >= 5 and 1.20 or 1.00
+end
+
+-- Contextual NPC voice lines by role and trust tier
+local function speak_resident_line(npc, prof, context)
+  if not npc or type(npc.say) ~= "function" then return end
+  local tier = get_trust_tier(prof.trust)
+  local line = nil
+
+  if context == "welcome_corps" then
+    line = locale.gettext("Welcome back to the sanctuary! Hot dishes are served and your equipment has been thoroughly polished!")
+  elseif context == "welcome_maid" then
+    if tier >= 3 then
+      line = locale.gettext("Welcome home! Thank goodness you're safe—come warm up while I mend your gear.")
+    else
+      line = locale.gettext("Welcome back from your expedition. A warm meal and clean gear are ready for you.")
+    end
+  elseif context == "chat" then
+    if prof.role == "maid" then
+      line = tier >= 3
+        and locale.gettext("Leave all the cooking and maintenance to me. Just promise you'll always come back in one piece!")
+        or locale.gettext("The quarters are spotless and the pantry is stocked. Let me know whenever you need care.")
+    elseif prof.role == "gardener" then
+      line = tier >= 3
+        and locale.gettext("Look how lush these crops are! Living up here above the clouds almost makes you forget the apocalypse below.")
+        or locale.gettext("The soil and light up here are wonderful. Fresh produce will be waiting in storage for you.")
+    elseif prof.role == "technician" then
+      line = tier >= 3
+        and locale.gettext("I tuned the workbench tolerances twice over—our ammo and warp research output has never been better!")
+        or locale.gettext("Tools are calibrated. Keep bringing back materials and I'll keep the ammunition and batteries flowing.")
+    elseif prof.role == "dispatcher" then
+      line = tier >= 3
+        and locale.gettext("I know the safe routes in and out of the rifts now. You focus on the big fights—I've got the supply runs covered!")
+        or locale.gettext("Gear checked and routes mapped. Assign me a sector anytime and I'll haul the loot straight back.")
+    else
+      line = tier >= 3
+        and locale.gettext("This floating island really feels like home now. Give the word whenever you have a job for me!")
+        or locale.gettext("It's peaceful up here. Let me know if you'd like me assigned to a workstation.")
+    end
+  end
+
+  if line then
+    pcall(function() npc:say(line) end)
+  end
+end
+
+-- Apply morale safely using vanilla BN morale types
+local function apply_morale_safe(player, morale_id, bonus, max_bonus, dur_hours, decay_hours)
+  if not player or type(player.add_morale) ~= "function" then return end
+  pcall(function()
+    player:add_morale(
+      MoraleTypeDataId.new(morale_id),
+      bonus,
+      max_bonus,
+      TimeDuration.from_hours(dur_hours),
+      TimeDuration.from_hours(decay_hours),
+      true
+    )
+  end)
+end
+
+-- Clean filthy flags and mend/reinforce player gear
+local function service_player_equipment(player, maid_count, best_grade)
+  if not player then return 0, 0 end
+  local cleaned = 0
+  local repaired = 0
+  local filthy_flag = JsonFlagId.new("FILTHY")
+  local grand_corps = maid_count >= 2
+
+  local seen = {}
+  local pools = {}
+  if type(player.get_worn_items) == "function" then
+    table.insert(pools, player:get_worn_items())
+  end
+  if type(player.all_items) == "function" then
+    table.insert(pools, player:all_items(false))
+  end
+
+  for _, item_list in ipairs(pools) do
+    for _, item in ipairs(item_list or {}) do
+      if item and not seen[item] then
+        seen[item] = true
+
+        -- Wash away filth
+        if type(item.has_flag) == "function" and type(item.unset_flag) == "function" then
+          local ok_f, is_filthy = pcall(function() return item:has_flag(filthy_flag) end)
+          if ok_f and is_filthy then
+            pcall(function() item:unset_flag(filthy_flag) end)
+            cleaned = cleaned + 1
+          end
+        end
+
+        -- Mend or masterwork-reinforce armor, clothing, melee/ranged weapons, and tools
+        local is_edible = type(item.is_comestible) == "function" and item:is_comestible()
+        local is_reading = type(item.is_book) == "function" and item:is_book()
+        local max_dmg = (type(item.get_max_damage) == "function" and item:get_max_damage()) or 0
+        local repairable = (not is_edible) and (not is_reading) and (max_dmg > 0)
+
+        if repairable and type(item.get_damage) == "function" and type(item.set_damage) == "function" then
+          local ok_d, cur_dmg = pcall(function() return item:get_damage() end)
+          if ok_d and type(cur_dmg) == "number" then
+            if grand_corps then
+              -- Maid Corps Grand Hospitality: full repair, plus reinforce eligible armor if best_grade is A/S
+              local target_dmg = 0
+              if (best_grade == "S" or best_grade == "A")
+                and type(item.is_armor) == "function" and item:is_armor()
+                and type(item.get_min_damage) == "function" then
+                local ok_m, min_d = pcall(function() return item:get_min_damage() end)
+                if ok_m and type(min_d) == "number" and min_d < 0 then
+                  target_dmg = min_d
+                end
+              end
+              if cur_dmg > target_dmg then
+                pcall(function() item:set_damage(target_dmg) end)
+                repaired = repaired + 1
+              end
+            elseif cur_dmg > 0 then
+              -- Single Maid/Butler: A/S repairs fully to 0; B/C mends partial damage
+              local target_dmg = 0
+              if best_grade == "B" then
+                target_dmg = math.max(0, cur_dmg - 2000)
+              elseif best_grade == "C" then
+                target_dmg = math.max(0, cur_dmg - 1000)
+              end
+              if cur_dmg > target_dmg then
+                pcall(function() item:set_damage(target_dmg) end)
+                repaired = repaired + 1
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+
+  return cleaned, repaired
+end
+
+-- Execute Maid / Butler hospitality service (on expedition return or manual request)
+function residents.perform_maid_care(player, storage, is_auto_welcome)
+  if not player or storage.is_away_from_home then return false end
+  local entries = residents.get_resident_entries(storage)
+  local maids = {}
+  local best_grade = "C"
+  local best_mult = 1.0
+
+  for _, entry in ipairs(entries) do
+    if entry.profile.role == "maid" then
+      table.insert(maids, entry)
+      local grade, mult = residents.evaluate_aptitude(entry.npc, "maid")
+      if mult > best_mult then
+        best_mult = mult
+        best_grade = grade
+      end
+    end
+  end
+
+  if #maids == 0 then
+    if not is_auto_welcome then
+      gapi.add_msg(locale.gettext("You don't have any residents assigned as Maid / Butler yet."))
+    end
+    return false
+  end
+
+  local grand_corps = #maids >= 2
+
+  -- Nourish thirst & reasonable calories without overstuffing
+  if type(player.set_thirst) == "function" then
+    pcall(function() player:set_thirst(0) end)
+  end
+  if type(player.get_stored_kcal) == "function" and type(player.set_stored_kcal) == "function" then
+    local ok_k, kcal = pcall(function() return player:get_stored_kcal() end)
+    local target_floor = grand_corps and 58000 or 54000
+    if ok_k and type(kcal) == "number" and kcal < target_floor then
+      pcall(function() player:set_stored_kcal(math.min(target_floor, kcal + (grand_corps and 3500 or 2000))) end)
+    end
+  end
+
+  if grand_corps then
+    apply_morale_safe(player, "morale_food_hot", 25, 35, 16, 8)
+    apply_morale_safe(player, "morale_support", 15, 25, 16, 8)
+    if type(player.mod_healthy) == "function" then
+      pcall(function() player:mod_healthy(2) end)
+    end
+  else
+    apply_morale_safe(player, "morale_food_hot", 15, 20, 8, 4)
+  end
+
+  local cleaned, repaired = service_player_equipment(player, #maids, best_grade)
+
+  -- Daily manual interaction trust gain
+  local today = get_current_day()
+  for _, m in ipairs(maids) do
+    if m.profile.last_care_day ~= today then
+      m.profile.last_care_day = today
+      m.profile.trust = (m.profile.trust or 0) + 2
+      train_npc_skills(m.npc, { "cooking", "tailor" }, 25)
+    end
+  end
+
+  local lead = maids[1]
+  speak_resident_line(lead.npc, lead.profile, grand_corps and "welcome_corps" or "welcome_maid")
+
+  if grand_corps then
+    gapi.add_msg(string.format(
+      locale.gettext("[Maid Corps Grand Hospitality] %d staff served a lavish banquet, boosted morale, washed %d item(s), and masterwork-serviced %d piece(s) of gear!"),
+      #maids, cleaned, repaired
+    ))
+  else
+    gapi.add_msg(string.format(
+      locale.gettext("[Sanctuary Hospitality] %s served a hot meal, washed %d filthy item(s), and mended %d piece(s) of gear."),
+      lead.profile.name, cleaned, repaired
+    ))
+  end
+
+  return true
+end
+
+-- Core workstation & dispatch production settlement
+function residents.process_settlement(storage, reason)
+  ensure_state(storage)
+  local entries = residents.get_resident_entries(storage)
+  if #entries == 0 then return false end
+
+  local prosperity = residents.get_prosperity_info(storage)
+  local pop_mult = prosperity.output_mult
+
+  local maids = {}
+  local gardeners = {}
+  local technicians = {}
+  local dispatchers = {}
+
+  for _, entry in ipairs(entries) do
+    local role = entry.profile.role
+    if role == "maid" then
+      table.insert(maids, entry)
+    elseif role == "gardener" then
+      table.insert(gardeners, entry)
+    elseif role == "technician" then
+      table.insert(technicians, entry)
+    elseif role == "dispatcher" then
+      table.insert(dispatchers, entry)
+    end
+  end
+
+  local produced_stacks = 0
+  local completed_dispatches = 0
+
+  -- 1. Maid / Butler workstation production
+  for _, entry in ipairs(maids) do
+    local _, apt_mult = residents.evaluate_aptitude(entry.npc, "maid")
+    local _, _, trust_mult = get_trust_tier(entry.profile.trust)
+    local mult = apt_mult * trust_mult * pop_mult
+
+    add_to_inbox(storage, "water_clean", math.max(1, math.floor(2 * mult + 0.5)))
+    add_to_inbox(storage, "potato_baked", math.max(1, math.floor(1.5 * mult + 0.5)))
+    produced_stacks = produced_stacks + 2
+
+    entry.profile.shifts = (entry.profile.shifts or 0) + 1
+    entry.profile.trust = (entry.profile.trust or 0) + 2
+    train_npc_skills(entry.npc, { "cooking", "tailor", "firstaid" }, 30)
+  end
+  if #maids >= 2 then
+    local bento_qty = math.max(1, math.floor((#maids / 2) * pop_mult + 0.5))
+    add_to_inbox(storage, "skyisland_maid_bento", bento_qty)
+    produced_stacks = produced_stacks + 1
+  end
+
+  -- 2. Greenhouse Gardener workstation production
+  local gh_tier = storage.skyisland_build_greenhouse or 0
+  local gh_mult_table = { [0] = 1.0, [1] = 1.4, [2] = 1.8, [3] = 2.3, [4] = 3.0 }
+  local gh_mult = gh_mult_table[gh_tier] or 1.0
+  if storage.skyisland_env_climate == true then
+    gh_mult = gh_mult * 1.25
+  end
+
+  local crops_pool = { "tomato", "potato", "carrot", "corn", "pumpkin", "lettuce", "strawberries", "blueberries", "onion", "garlic" }
+  local herbs_pool = { "wild_herbs", "thyme" }
+  local seeds_pool = { "seed_tomato", "seed_potato_raw", "seed_carrot", "seed_corn", "seed_wheat", "seed_pumpkin", "seed_lettuce" }
+
+  for _, entry in ipairs(gardeners) do
+    local _, apt_mult = residents.evaluate_aptitude(entry.npc, "gardener")
+    local _, _, trust_mult = get_trust_tier(entry.profile.trust)
+    local mult = apt_mult * trust_mult * gh_mult * pop_mult
+
+    local crop1 = crops_pool[gapi.rng(1, #crops_pool)]
+    local crop2 = crops_pool[gapi.rng(1, #crops_pool)]
+    local herb = herbs_pool[gapi.rng(1, #herbs_pool)]
+    local seed = seeds_pool[gapi.rng(1, #seeds_pool)]
+
+    add_to_inbox(storage, crop1, math.max(2, math.floor(3 * mult + 0.5)))
+    add_to_inbox(storage, crop2, math.max(1, math.floor(2 * mult + 0.5)))
+    add_to_inbox(storage, herb, math.max(1, math.floor(2 * mult + 0.5)))
+    add_to_inbox(storage, seed, math.max(1, math.floor(1.5 * mult + 0.5)))
+    produced_stacks = produced_stacks + 4
+
+    entry.profile.shifts = (entry.profile.shifts or 0) + 1
+    entry.profile.trust = (entry.profile.trust or 0) + 2
+    train_npc_skills(entry.npc, { "survival", "cooking" }, 35)
+  end
+
+  -- 3. Workshop Technician workstation production
+  local ammo_pool = {
+    { id = "9mm", base = 14 },
+    { id = "45_acp", base = 12 },
+    { id = "shot_00", base = 8 },
+    { id = "556", base = 10 },
+    { id = "762_51", base = 8 },
+    { id = "308", base = 8 },
+  }
+  local parts_pool = {
+    { id = "scrap", base = 3 },
+    { id = "e_scrap", base = 3 },
+    { id = "cable", base = 5 },
+    { id = "duct_tape", base = 20 },
+    { id = "solder_wire", base = 15 },
+  }
+  local best_tech_mult = 1.0
+
+  for _, entry in ipairs(technicians) do
+    local grade, apt_mult = residents.evaluate_aptitude(entry.npc, "technician")
+    if apt_mult > best_tech_mult then best_tech_mult = apt_mult end
+    local _, _, trust_mult = get_trust_tier(entry.profile.trust)
+    local mult = apt_mult * trust_mult * pop_mult
+
+    local ammo = ammo_pool[gapi.rng(1, #ammo_pool)]
+    local part = parts_pool[gapi.rng(1, #parts_pool)]
+    local batt_id = (grade == "S" or grade == "A") and "medium_disposable_cell" or "light_disposable_cell"
+    local med_id = (grade == "S" and gapi.rng(1, 2) == 1) and "1st_aid" or (gapi.rng(1, 2) == 1 and "bandages" or "disinfectant")
+    local med_qty = med_id == "1st_aid" and 1 or math.max(1, math.floor(1.5 * mult + 0.5))
+
+    add_to_inbox(storage, ammo.id, math.max(4, math.floor(ammo.base * mult + 0.5)))
+    add_to_inbox(storage, batt_id, 1)
+    add_to_inbox(storage, med_id, med_qty)
+    add_to_inbox(storage, part.id, math.max(2, math.floor(part.base * mult + 0.5)))
+    produced_stacks = produced_stacks + 4
+
+    entry.profile.shifts = (entry.profile.shifts or 0) + 1
+    entry.profile.trust = (entry.profile.trust or 0) + 2
+    train_npc_skills(entry.npc, { "fabrication", "mechanics", "electronics" }, 35)
+  end
+
+  -- Collaborative Technician R&D (2+ Technicians)
+  if #technicians >= 2 then
+    local bonus_tokens = math.max(8, math.floor(8 * #technicians * pop_mult + 0.5))
+    add_to_inbox(storage, "skyisland_material_token", bonus_tokens)
+    produced_stacks = produced_stacks + 1
+
+    local shard_chance = math.min(95, 30 + (#technicians - 1) * 20 + math.floor((best_tech_mult - 1.0) * 25))
+    if gapi.rng(1, 100) <= shard_chance then
+      local research_shards = (#technicians >= 4 and gapi.rng(1, 2) == 1) and 2 or 1
+      add_to_inbox(storage, "skyisland_warp_shard", research_shards)
+      gapi.add_msg(string.format(
+        locale.gettext("[Workshop R&D] Your technicians synthesized %d Warp Shard(s) and %d Material Tokens!"),
+        research_shards, bonus_tokens
+      ))
+    end
+  end
+
+  -- 4. Background Dispatcher independent queues
+  for _, entry in ipairs(dispatchers) do
+    local prof = entry.profile
+    local disp = prof.dispatch
+    if disp and ROUTE_BY_ID[disp.route_id] then
+      disp.remaining = (disp.remaining or 1) - 1
+      if disp.remaining <= 0 then
+        local route = ROUTE_BY_ID[disp.route_id]
+        local grade, apt_mult = residents.evaluate_aptitude(entry.npc, "dispatcher")
+        local _, _, trust_mult = get_trust_tier(prof.trust)
+        local mult = apt_mult * trust_mult * pop_mult
+
+        for _, drop in ipairs(route.loot) do
+          local pass = (not drop.chance) or (gapi.rng(1, 100) <= math.min(100, math.floor(drop.chance * apt_mult)))
+          if pass then
+            local base_qty = gapi.rng(drop.min, drop.max)
+            local scaled_qty = math.max(1, math.floor(base_qty * mult + 0.5))
+            -- Cap single CBM / rare artifact rolls reasonably
+            if drop.id == "skyisland_vortex_token" or drop.id == "anesthetic_kit" or drop.id == "1st_aid" then
+              scaled_qty = math.min(2, scaled_qty)
+            end
+            add_to_inbox(storage, drop.id, scaled_qty)
+            produced_stacks = produced_stacks + 1
+          end
+        end
+
+        if route.bonus_pool and #route.bonus_pool > 0 then
+          local cbm_chance = (grade == "S" and 85) or (grade == "A" and 65) or (grade == "B" and 45) or 30
+          if gapi.rng(1, 100) <= cbm_chance then
+            local pick = route.bonus_pool[gapi.rng(1, #route.bonus_pool)]
+            add_to_inbox(storage, pick, 1)
+            produced_stacks = produced_stacks + 1
+          end
+        end
+
+        train_npc_skills(entry.npc, route.skills, 55 * (route.turns or 1))
+        prof.shifts = (prof.shifts or 0) + 1
+        prof.trust = (prof.trust or 0) + 3
+        completed_dispatches = completed_dispatches + 1
+
+        if prof.auto_repeat_dispatch and (not route.advanced or prosperity.advanced_dispatch) then
+          prof.dispatch = {
+            route_id = route.id,
+            remaining = route.turns,
+            total = route.turns,
+          }
+        else
+          prof.dispatch = nil
+        end
+      end
+    end
+  end
+
+  -- 5. High-Trust Devoted / Sworn Bond extra keepsake gifts on expedition return
+  if reason == "expedition" then
+    for _, entry in ipairs(entries) do
+      if entry.profile.role ~= "unassigned" then
+        local tier = get_trust_tier(entry.profile.trust)
+        local gift_chance = (tier == 4 and 35) or (tier == 3 and 20) or 0
+        if gift_chance > 0 and gapi.rng(1, 100) <= gift_chance then
+          local gifts = {
+            { id = "skyisland_warp_shard", qty = 1 },
+            { id = "skyisland_material_token", qty = 15 },
+            { id = "skyisland_maid_bento", qty = 1 },
+            { id = "1st_aid", qty = 1 },
+          }
+          local g = gifts[gapi.rng(1, #gifts)]
+          add_to_inbox(storage, g.id, g.qty)
+          gapi.add_msg(string.format(
+            locale.gettext("[Trust Gift] %s slipped a special %s into the sanctuary storage box for you!"),
+            entry.profile.name, get_item_display_name(g.id, g.qty)
+          ))
+        end
+      end
+    end
+  end
+
+  if produced_stacks > 0 or completed_dispatches > 0 then
+    local _, total_units = count_inbox_entries(storage)
+    local tag = (reason == "daily")
+      and locale.gettext("[Daily Sanctuary Production]")
+      or locale.gettext("[Expedition Sanctuary Production]")
+    gapi.add_msg(string.format(
+      locale.gettext("%s Residents completed their shifts (Dispatches finished: %d). Pending items in Resident Storage: %d. Collect them at the Heart of the Island!"),
+      tag, completed_dispatches, total_units
+    ))
+    return true
+  end
+
+  return false
+end
+
+-- Hook: right before warping out from the Sky Island
+function residents.on_expedition_departure(storage)
+  ensure_state(storage)
+  -- Refresh resident population cache while still on the Sky Island map
+  local entries = residents.get_resident_entries(storage)
+  storage.cached_resident_population = #entries
+
+  -- Warn gently if any assigned workstation resident is still set to follow
+  local following_staff = 0
+  for _, entry in ipairs(entries) do
+    if entry.profile.role ~= "unassigned"
+      and type(entry.npc.is_following) == "function"
+      and entry.npc:is_following() then
+      following_staff = following_staff + 1
+    end
+  end
+  if following_staff > 0 then
+    gapi.add_msg(string.format(
+      locale.gettext("Note: %d assigned island staff member(s) are currently set to Follow. Tell them to Guard on the island via standard dialogue if you want them to stay behind."),
+      following_staff
+    ))
+  end
+end
+
+-- Hook: after landing in the expedition dimension
+function residents.on_expedition_landed(storage)
+  local info = residents.get_prosperity_info(storage)
+  if not info.parting_blessing then return end
+
+  local player = gapi.get_avatar()
+  if not player or type(player.add_effect) ~= "function" then return end
+
+  pcall(function()
+    player:add_effect(
+      EffectTypeId.new("skyisland_parting_blessing"),
+      TimeDuration.from_minutes(60)
+    )
+  end)
+  gapi.add_msg(string.format(
+    locale.gettext("[Prosperity 8+ Milestone] Your %d sanctuary residents send you off with a Sanctuary Parting Blessing (+1 STR/DEX/PER, +10 Speed for 60m)!"),
+    info.pop
+  ))
+end
+
+-- Hook: upon returning home safely from an expedition
+function residents.on_expedition_return(storage)
+  ensure_state(storage)
+  storage.resident_daily_backlog = 0
+  storage.resident_last_day = get_current_day()
+
+  local player = gapi.get_avatar()
+  local info = residents.get_prosperity_info(storage)
+  if not info.unlocked then return end
+
+  -- 3+ Population: Long-lasting homecoming high morale
+  if info.morale_aura and player then
+    apply_morale_safe(player, "morale_feeling_good", 15, 25, 12, 6)
+  end
+
+  -- 8+ Population: Triumphant Warp Shard resonance (1~2 shards)
+  if info.shard_resonance and player then
+    local shards = gapi.rng(1, 2)
+    grant_items(player, "skyisland_warp_shard", shards)
+    gapi.add_msg(string.format(
+      locale.gettext("[Prosperity 8+ Resonance] Your thriving island community resonates with your return, crystallizing %d bonus Warp Shard(s)!"),
+      shards
+    ))
+  end
+
+  -- Auto-trigger Maid / Butler homecoming care if staffed
+  if player then
+    residents.perform_maid_care(player, storage, true)
+  end
+
+  -- Settle 1 full cycle of workstation production & background dispatches
+  residents.process_settlement(storage, "expedition")
+end
+
+-- Hook: runs every minute while player is home on the Sky Island
+function residents.on_home_minute_tick(storage)
+  if not storage or storage.is_away_from_home then return end
+  ensure_state(storage)
+
+  local today = get_current_day()
+  local last_day = storage.resident_last_day or today
+  if today <= last_day then
+    return
+  end
+
+  storage.resident_last_day = today
+  if (storage.resident_daily_backlog or 0) >= 3 then
+    gapi.add_msg(locale.gettext("[Sanctuary Residents] Daily shift storage backlog is full (3/3 days). Claim pending items at the Heart of the Island or complete an expedition to resume daily auto-shifts."))
+    return
+  end
+
+  local settled = residents.process_settlement(storage, "daily")
+  if settled then
+    storage.resident_daily_backlog = (storage.resident_daily_backlog or 0) + 1
+  end
+end
+
+-- Claim all items waiting in Resident Storage Inbox
+function residents.claim_inbox(player, storage)
+  ensure_state(storage)
+  local stacks, total_units = count_inbox_entries(storage)
+  if stacks == 0 or total_units == 0 then
+    gapi.add_msg(locale.gettext("Resident Storage is currently empty."))
+    return false
+  end
+
+  local keys = {}
+  for item_id, qty in pairs(storage.resident_inbox) do
+    if qty and qty > 0 then
+      table.insert(keys, item_id)
+    end
+  end
+  table.sort(keys)
+
+  local summary_parts = {}
+  for _, item_id in ipairs(keys) do
+    local qty = storage.resident_inbox[item_id]
+    if grant_items(player, item_id, qty) then
+      storage.resident_inbox[item_id] = nil
+      table.insert(summary_parts, string.format("%s x%d", get_item_display_name(item_id, qty), qty))
+    end
+  end
+
+  storage.resident_daily_backlog = 0
+  gapi.add_msg(string.format(
+    locale.gettext("Claimed %d item stack(s) from Resident Storage: %s"),
+    #summary_parts, table.concat(summary_parts, ", ")
+  ))
+  return true
+end
+
+-- Submenu: Select dispatch route for a specific Dispatcher resident
+local function show_dispatch_route_picker(entry, storage)
+  local prof = entry.profile
+  local info = residents.get_prosperity_info(storage)
+  local grade = residents.evaluate_aptitude(entry.npc, "dispatcher")
+
+  while true do
+    local ui = UiList.new()
+    ui:title(string.format(
+      locale.gettext("Dispatch Assignment: %s (Aptitude: %s)"),
+      prof.name, grade
+    ))
+    ui:desc_enabled(true)
+
+    local cur_text
+    if prof.dispatch and ROUTE_BY_ID[prof.dispatch.route_id] then
+      local r = ROUTE_BY_ID[prof.dispatch.route_id]
+      cur_text = string.format(
+        locale.gettext("Current Mission: %s (%d/%d cycle(s) remaining) | Auto-Repeat: %s"),
+        r.short(), prof.dispatch.remaining, prof.dispatch.total,
+        prof.auto_repeat_dispatch and locale.gettext("ON") or locale.gettext("OFF")
+      )
+    else
+      cur_text = string.format(
+        locale.gettext("Current Mission: Idle (Awaiting Orders) | Auto-Repeat: %s"),
+        prof.auto_repeat_dispatch and locale.gettext("ON") or locale.gettext("OFF")
+      )
+    end
+    ui:text(cur_text)
+
+    local actions = {}
+    local idx = 1
+    for _, route in ipairs(DISPATCH_ROUTES) do
+      local locked = route.advanced and (not info.advanced_dispatch)
+      local active_mark = (prof.dispatch and prof.dispatch.route_id == route.id) and " [ACTIVE]" or ""
+      local label = route.name() .. active_mark
+      local desc = route.desc()
+      if locked then
+        label = label .. locale.gettext(" [LOCKED: Needs 5 Residents]")
+      end
+      ui:add_w_desc(idx, label, desc)
+      actions[idx] = { kind = "route", route = route, locked = locked }
+      idx = idx + 1
+    end
+
+    ui:add_w_desc(
+      idx,
+      string.format(locale.gettext("Toggle Auto-Repeat Same Route [%s]"), prof.auto_repeat_dispatch and locale.gettext("ON") or locale.gettext("OFF")),
+      locale.gettext("When enabled, this dispatcher automatically embarks on the same route again after delivering loot.")
+    )
+    actions[idx] = { kind = "toggle_repeat" }
+    idx = idx + 1
+
+    if prof.dispatch then
+      ui:add_w_desc(idx, locale.gettext("Cancel Current Dispatch"), locale.gettext("Aborts the active off-screen mission immediately."))
+      actions[idx] = { kind = "cancel" }
+      idx = idx + 1
+    end
+
+    ui:add(idx, locale.gettext("Back"))
+    local choice = ui:query()
+    local act = actions[choice]
+    if not act then
+      return
+    elseif act.kind == "route" then
+      if act.locked then
+        gapi.add_msg(locale.gettext("You need at least 5 permanent Sky Island residents to unlock High-Tier Bio-Lab and Warp Rift dispatches!"))
+      else
+        prof.dispatch = {
+          route_id = act.route.id,
+          remaining = act.route.turns,
+          total = act.route.turns,
+        }
+        gapi.add_msg(string.format(
+          locale.gettext("%s embarked on background dispatch: %s (%d cycle(s))."),
+          prof.name, act.route.short(), act.route.turns
+        ))
+        return
+      end
+    elseif act.kind == "toggle_repeat" then
+      prof.auto_repeat_dispatch = not prof.auto_repeat_dispatch
+    elseif act.kind == "cancel" then
+      prof.dispatch = nil
+      gapi.add_msg(string.format(locale.gettext("%s is now standing by for new dispatch orders."), prof.name))
+    end
+  end
+end
+
+-- Submenu: Choose workstation role for a single resident
+local function show_role_picker_for_entry(entry, storage)
+  local npc = entry.npc
+  local prof = entry.profile
+
+  local ui = UiList.new()
+  ui:title(string.format(locale.gettext("Assign Workstation: %s"), prof.name))
+  ui:desc_enabled(true)
+  ui:text(format_aptitude_summary(npc))
+
+  local actions = {}
+  for idx, rkey in ipairs(ROLE_KEYS_ORDERED) do
+    local rdef = ROLES[rkey]
+    local grade, mult = residents.evaluate_aptitude(npc, rkey)
+    local cur_mark = (prof.role == rkey) and locale.gettext(" [CURRENT]") or ""
+    local label
+    if rkey == "unassigned" then
+      label = rdef.name() .. cur_mark
+    else
+      label = string.format(locale.gettext("%s [Aptitude: %s | %.2fx]%s"), rdef.name(), grade, mult, cur_mark)
+    end
+    ui:add_w_desc(idx, label, rdef.desc())
+    actions[idx] = rkey
+  end
+  ui:add(#ROLE_KEYS_ORDERED + 1, locale.gettext("Back"))
+
+  local choice = ui:query()
+  local chosen_role = actions[choice]
+  if not chosen_role then return end
+
+  set_resident_role(npc, prof, chosen_role)
+  gapi.add_msg(string.format(
+    locale.gettext("Assigned %s to: %s."),
+    prof.name, ROLES[chosen_role].name()
+  ))
+
+  if chosen_role ~= "unassigned" and type(npc.is_following) == "function" and npc:is_following() then
+    gapi.add_msg(locale.gettext("Tip: This resident is currently following you. Open Standard NPC Dialogue and tell them to guard here so they remain on the island during expeditions."))
+  end
+
+  if chosen_role == "dispatcher" and not prof.dispatch then
+    show_dispatch_route_picker(entry, storage)
+  end
+end
+
+-- Submenu: Roster & Workstation Assignment
+local function show_roster_menu(storage)
+  while true do
+    local entries = residents.get_resident_entries(storage)
+    local ui = UiList.new()
+    ui:title(string.format(locale.gettext("Resident Roster & Workstations (%d Residents)"), #entries))
+    ui:desc_enabled(true)
+
+    if #entries == 0 then
+      ui:text(locale.gettext("No allied residents are currently on your Sky Island.\nRecruit NPC allies during expeditions and bring them home to unlock workstation production and population prosperity bonuses!"))
+      ui:add(1, locale.gettext("Back"))
+      ui:query()
+      return
+    end
+
+    for idx, entry in ipairs(entries) do
+      local prof = entry.profile
+      local rdef = ROLES[prof.role] or ROLES.unassigned
+      local grade = residents.evaluate_aptitude(entry.npc, prof.role)
+      local _, trust_name = get_trust_tier(prof.trust)
+      local follow_tag = (type(entry.npc.is_following) == "function" and entry.npc:is_following())
+        and locale.gettext(" [Following]")
+        or locale.gettext(" [Guarding]")
+
+      local role_str = (prof.role == "unassigned")
+        and rdef.short()
+        or string.format("%s (%s)", rdef.short(), grade)
+
+      if prof.role == "dispatcher" then
+        if prof.dispatch and ROUTE_BY_ID[prof.dispatch.route_id] then
+          role_str = role_str .. string.format(" -> %s (%d)", ROUTE_BY_ID[prof.dispatch.route_id].short(), prof.dispatch.remaining)
+        else
+          role_str = role_str .. locale.gettext(" -> Idle")
+        end
+      end
+
+      local label = string.format("%s — %s | %s (%d)%s", prof.name, role_str, trust_name, prof.trust or 0, follow_tag)
+      local desc = string.format(
+        locale.gettext("Aptitudes: %s\nCompleted Shifts: %d | Trust: %d (%s)\nSelect to reassign workstation role."),
+        format_aptitude_summary(entry.npc), prof.shifts or 0, prof.trust or 0, trust_name
+      )
+      ui:add_w_desc(idx, label, desc)
+    end
+
+    ui:add(#entries + 1, locale.gettext("Back"))
+    local choice = ui:query()
+    if choice and entries[choice] then
+      show_role_picker_for_entry(entries[choice], storage)
+    else
+      return
+    end
+  end
+end
+
+-- Submenu: Background Dispatch Control Board
+local function show_dispatch_board_menu(storage)
+  while true do
+    local entries = residents.get_resident_entries(storage)
+    local dispatchers = {}
+    for _, e in ipairs(entries) do
+      if e.profile.role == "dispatcher" then
+        table.insert(dispatchers, e)
+      end
+    end
+
+    local info = residents.get_prosperity_info(storage)
+    local ui = UiList.new()
+    ui:title(string.format(locale.gettext("Background Dispatch Control (%d Dispatcher(s))"), #dispatchers))
+    ui:desc_enabled(true)
+
+    if #dispatchers == 0 then
+      ui:text(locale.gettext("No residents are currently assigned as Background Dispatchers.\nAssign one or more allies to the Background Dispatcher role in the Resident Roster first!"))
+      ui:add(1, locale.gettext("Back"))
+      ui:query()
+      return
+    end
+
+    ui:text(string.format(
+      locale.gettext("Each Dispatcher operates an independent off-screen scavenging queue and trains native skills upon completion.\nHigh-Tier Bio-Lab & Warp Rift routes: %s"),
+      info.advanced_dispatch and locale.gettext("UNLOCKED (5+ Population)") or locale.gettext("LOCKED (Requires 5 Island Residents)")
+    ))
+
+    for idx, entry in ipairs(dispatchers) do
+      local prof = entry.profile
+      local grade, mult = residents.evaluate_aptitude(entry.npc, "dispatcher")
+      local status_str
+      if prof.dispatch and ROUTE_BY_ID[prof.dispatch.route_id] then
+        local r = ROUTE_BY_ID[prof.dispatch.route_id]
+        status_str = string.format(
+          locale.gettext("%s (%d/%d cycle(s) left, Repeat:%s)"),
+          r.short(), prof.dispatch.remaining, prof.dispatch.total,
+          prof.auto_repeat_dispatch and locale.gettext("ON") or locale.gettext("OFF")
+        )
+      else
+        status_str = locale.gettext("Idle — Select to assign route")
+      end
+
+      local label = string.format("%s [Aptitude: %s | %.2fx] — %s", prof.name, grade, mult, status_str)
+      local desc = format_aptitude_summary(entry.npc)
+      ui:add_w_desc(idx, label, desc)
+    end
+
+    ui:add(#dispatchers + 1, locale.gettext("Back"))
+    local choice = ui:query()
+    if choice and dispatchers[choice] then
+      show_dispatch_route_picker(dispatchers[choice], storage)
+    else
+      return
+    end
+  end
+end
+
+-- Submenu: Inspect pending inbox contents & prosperity milestone guide
+local function show_prosperity_details_menu(storage)
+  local info = residents.get_prosperity_info(storage)
+  local stacks, units = count_inbox_entries(storage)
+
+  local lines = {
+    string.format(locale.gettext("Permanent Resident Population: %d (Excludes 3 specialist merchants)"), info.pop),
+    string.format(locale.gettext("Current Island Output Multiplier: %.2fx (+%d%%)"), info.output_mult, info.output_bonus_pct),
+    string.format(locale.gettext("Pending Storage Box Items: %d stack(s) (%d total items)"), stacks, units),
+    "",
+    locale.gettext("=== Population Prosperity Milestones ==="),
+    string.format("%s %s", info.pop >= 1 and "[X]" or "[ ]", locale.gettext("1+ Resident: Unlocks Sanctuary Resident Manager & 4 Workstation Roles")),
+    string.format("%s %s", info.pop >= 3 and "[X]" or "[ ]", locale.gettext("3+ Residents: +25% Island Workstation Output & Homecoming Long Morale Boost")),
+    string.format("%s %s", info.pop >= 5 and "[X]" or "[ ]", locale.gettext("5+ Residents: +20% Expedition Extraction Material Tokens & Unlocks Bio-Lab / Warp Rift Dispatches")),
+    string.format("%s %s", info.pop >= 8 and "[X]" or "[ ]", locale.gettext("8+ Residents: +50% Island Output, 1-2 Bonus Warp Shards per Expedition Win & 60m Parting Blessing")),
+    string.format("%s %s", info.pop > 8 and "[X]" or "[ ]", locale.gettext("9+ Residents: +10% Additional Island Workstation Output per extra resident (Linear Scaling)")),
+  }
+
+  if stacks > 0 then
+    table.insert(lines, "")
+    table.insert(lines, locale.gettext("=== Pending Items in Resident Storage ==="))
+    local keys = {}
+    for k, v in pairs(storage.resident_inbox) do
+      if v and v > 0 then table.insert(keys, k) end
+    end
+    table.sort(keys)
+    for _, k in ipairs(keys) do
+      local q = storage.resident_inbox[k]
+      table.insert(lines, string.format("• %s x%d", get_item_display_name(k, q), q))
+    end
+  end
+
+  local ui = UiList.new()
+  ui:title(locale.gettext("Prosperity Milestones & Storage Preview"))
+  ui:text(table.concat(lines, "\n"))
+  ui:add(1, locale.gettext("Back"))
+  ui:query()
+end
+
+-- Main Heart Submenu: Sky Island Resident Manager
+function residents.show_manager_menu(player, storage)
+  ensure_state(storage)
+  while true do
+    local entries = residents.get_resident_entries(storage)
+    local info = residents.get_prosperity_info(storage)
+    local stacks, total_units = count_inbox_entries(storage)
+
+    local role_counts = { unassigned = 0, maid = 0, gardener = 0, technician = 0, dispatcher = 0 }
+    local active_dispatches = 0
+    for _, e in ipairs(entries) do
+      local r = e.profile.role or "unassigned"
+      role_counts[r] = (role_counts[r] or 0) + 1
+      if r == "dispatcher" and e.profile.dispatch then
+        active_dispatches = active_dispatches + 1
+      end
+    end
+
+    local gh_tier = storage.skyisland_build_greenhouse or 0
+    local header = string.format(
+      locale.gettext("Residents: %d | Prosperity Output: +%d%% | Extraction Tokens: +%d%%\nWorkstations — Maid/Butler: %d | Gardener: %d (Greenhouse Lv.%d) | Technician: %d | Dispatcher: %d (Active: %d)\nPending Storage Items: %d (%d stacks)"),
+      info.pop,
+      info.output_bonus_pct,
+      math.floor((info.return_token_mult - 1.0) * 100 + 0.5),
+      role_counts.maid,
+      role_counts.gardener,
+      gh_tier,
+      role_counts.technician,
+      role_counts.dispatcher,
+      active_dispatches,
+      total_units,
+      stacks
+    )
+
+    local ui = UiList.new()
+    ui:title(locale.gettext("Sky Island Resident Manager"))
+    ui:text(header)
+
+    ui:add(1, string.format(locale.gettext("Claim All Pending Production & Dispatch Loot (%d items)"), total_units))
+    ui:add(2, string.format(locale.gettext("Assign Resident Workstations & View Aptitudes (%d residents)"), #entries))
+    ui:add(3, string.format(locale.gettext("Background Dispatch Control Board (%d active / %d dispatchers)"), active_dispatches, role_counts.dispatcher))
+    if role_counts.maid >= 2 then
+      ui:add(4, locale.gettext("Enjoy Maid Corps Grand Hospitality (Banquet + Masterwork Gear Service)"))
+    else
+      ui:add(4, locale.gettext("Request Maid / Butler Hospitality (Hot Meal + Wash & Mend Gear)"))
+    end
+    ui:add(5, locale.gettext("View Prosperity Milestones & Pending Storage Details"))
+    ui:add(6, locale.gettext("Back"))
+
+    local choice = ui:query()
+    if choice == 1 then
+      residents.claim_inbox(player, storage)
+    elseif choice == 2 then
+      show_roster_menu(storage)
+    elseif choice == 3 then
+      show_dispatch_board_menu(storage)
+    elseif choice == 4 then
+      residents.perform_maid_care(player, storage, false)
+    elseif choice == 5 then
+      show_prosperity_details_menu(storage)
+    else
+      return
+    end
+  end
+end
+
+-- Quick interaction menu when talking directly to an allied resident on the Sky Island
+local function open_resident_quick_menu(player, npc, storage)
+  ensure_state(storage)
+  while true do
+    local prof = ensure_npc_profile(npc, storage)
+    local entry = { npc = npc, profile = prof }
+    local rdef = ROLES[prof.role] or ROLES.unassigned
+    local grade, mult = residents.evaluate_aptitude(npc, prof.role)
+    local _, trust_name = get_trust_tier(prof.trust)
+    local _, total_units = count_inbox_entries(storage)
+
+    local ui = UiList.new()
+    ui:title(string.format(locale.gettext("%s — Sky Island Resident"), prof.name))
+
+    local role_line = (prof.role == "unassigned")
+      and rdef.name()
+      or string.format("%s (Aptitude: %s | %.2fx)", rdef.name(), grade, mult)
+
+    ui:text(string.format(
+      locale.gettext("Role: %s\nTrust: %d (%s) | Shifts Completed: %d\nAptitudes: %s"),
+      role_line, prof.trust or 0, trust_name, prof.shifts or 0, format_aptitude_summary(npc)
+    ))
+
+    local actions = {}
+    local idx = 1
+
+    ui:add(idx, locale.gettext("Change Workstation Role"))
+    actions[idx] = "change_role"
+    idx = idx + 1
+
+    if prof.role == "dispatcher" then
+      ui:add(idx, locale.gettext("Configure Background Dispatch Route"))
+      actions[idx] = "dispatch"
+      idx = idx + 1
+    end
+
+    if prof.role == "maid" then
+      ui:add(idx, locale.gettext("Receive Hospitality & Equipment Care"))
+      actions[idx] = "maid_care"
+      idx = idx + 1
+    end
+
+    if total_units > 0 then
+      ui:add(idx, string.format(locale.gettext("Claim All Pending Island Production (%d items)"), total_units))
+      actions[idx] = "claim"
+      idx = idx + 1
+    end
+
+    ui:add(idx, locale.gettext("Chat & Check In"))
+    actions[idx] = "chat"
+    idx = idx + 1
+
+    ui:add(idx, locale.gettext("Standard NPC Dialogue (Orders / Follow / Guard / Trade)"))
+    actions[idx] = "vanilla_talk"
+    idx = idx + 1
+
+    ui:add(idx, locale.gettext("Leave"))
+
+    local choice = ui:query()
+    local act = actions[choice]
+    if not act then
+      return
+    elseif act == "change_role" then
+      show_role_picker_for_entry(entry, storage)
+    elseif act == "dispatch" then
+      show_dispatch_route_picker(entry, storage)
+    elseif act == "maid_care" then
+      residents.perform_maid_care(player, storage, false)
+    elseif act == "claim" then
+      residents.claim_inbox(player, storage)
+    elseif act == "chat" then
+      local today = get_current_day()
+      if prof.last_chat_day ~= today then
+        prof.last_chat_day = today
+        prof.trust = (prof.trust or 0) + 2
+        gapi.add_msg(string.format(locale.gettext("You spend a warm moment chatting with %s. (Trust +2)"), prof.name))
+      end
+      speak_resident_line(npc, prof, "chat")
+    elseif act == "vanilla_talk" then
+      if type(npc.talk_to_u) == "function" then
+        bypass_resident_menu = true
+        pcall(function() npc:talk_to_u() end)
+        bypass_resident_menu = false
+      end
+      return
+    end
+  end
+end
+
+-- Hook: intercept interaction with allied residents while home on the Sky Island
+function residents.on_try_npc_interaction(params, storage)
+  if bypass_resident_menu or not params or not params.npc then
+    return true
+  end
+  if not storage or storage.is_away_from_home then
+    return true
+  end
+  local npc = params.npc
+  if is_skyisland_merchant(npc) then
+    return true
+  end
+  local dead = type(npc.is_dead) == "function" and npc:is_dead()
+  local ally = type(npc.is_player_ally) == "function" and npc:is_player_ally()
+  if dead or not ally then
+    return true
+  end
+
+  local player = gapi.get_avatar()
+  if not player then return true end
+
+  open_resident_quick_menu(player, npc, storage)
+  return false
+end
+
+return residents

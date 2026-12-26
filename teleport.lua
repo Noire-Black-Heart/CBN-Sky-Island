@@ -3,6 +3,7 @@
 
 local teleport = {}
 local util = require("util")
+local island_residents = require("island_residents")
 
 -- Red-room contents are staged in the player's inventory, not in a Lua-only
 -- detached_ptr.  The marker and source coordinates are serialized with the
@@ -1050,6 +1051,7 @@ function teleport.use_warp_obelisk(who, item, pos, storage, missions, warp_sickn
 
   gapi.add_msg(string.format(locale.gettext("Initiating %s to %s..."), config.name, loc_config.name))
   save_island_animals(storage)
+  island_residents.on_expedition_departure(storage)
   gapi.add_msg(locale.gettext("Searching for suitable location..."))
 
   local search_origin = nil
@@ -1159,6 +1161,7 @@ function teleport.use_warp_obelisk(who, item, pos, storage, missions, warp_sickn
   -- Start warp sickness (reset counters for new expedition)
   -- The global hook is already running and will start accumulating time
   warp_sickness.start(storage)
+  island_residents.on_expedition_landed(storage)
 
   gapi.add_msg(string.format(locale.gettext("You arrive at the %s!"), loc_config.name:lower()))
   gapi.add_msg(locale.gettext("Find the red room exit portal to return home before warp sickness kills you."))
@@ -1236,13 +1239,19 @@ function teleport.use_return_obelisk(who, item, pos, storage, missions, warp_sic
       missions.complete_or_fail_missions(player, storage)
     end
 
-    -- Award material tokens for successful return based on raid type
+    -- Award material tokens for successful return based on raid type (+ Prosperity milestone bonus)
     local raid_type = storage.current_raid_type or "short"
     local config = RAID_CONFIG[raid_type]
-    local material_tokens = config and config.material_tokens or 50
+    local base_tokens = config and config.material_tokens or 50
+    local res_mult = island_residents.get_return_token_multiplier(storage)
+    local material_tokens = math.ceil(base_tokens * res_mult)
 
     player:add_item_with_id(ItypeId.new("skyisland_material_token"), material_tokens)
-    gapi.add_msg(string.format(locale.gettext("You've returned home safely! Earned %d material tokens."), material_tokens))
+    if res_mult > 1.0 then
+      gapi.add_msg(string.format(locale.gettext("You've returned home safely! Earned %d material tokens (+20%% Prosperity Bonus!)."), material_tokens))
+    else
+      gapi.add_msg(string.format(locale.gettext("You've returned home safely! Earned %d material tokens."), material_tokens))
+    end
 
     -- Clear away status and increment wins
     storage.is_away_from_home = false
@@ -1258,6 +1267,7 @@ function teleport.use_return_obelisk(who, item, pos, storage, missions, warp_sic
 
     -- Restore island animals that were saved before departure
     restore_island_animals(storage)
+    island_residents.on_expedition_return(storage)
 
     -- Check for progress gate rank-ups (automatic at 10 and 20 wins)
     if old_raids_won < 10 and storage.raids_won >= 10 then
@@ -1307,13 +1317,19 @@ function teleport.return_home_success(storage, missions, warp_sickness, defer_cl
     missions.complete_or_fail_missions(player, storage)
   end
 
-  -- Award material tokens for successful return based on raid type
+  -- Award material tokens for successful return based on raid type (+ Prosperity milestone bonus)
   local raid_type = storage.current_raid_type or "short"
   local config = RAID_CONFIG[raid_type]
-  local material_tokens = config and config.material_tokens or 50
+  local base_tokens = config and config.material_tokens or 50
+  local res_mult = island_residents.get_return_token_multiplier(storage)
+  local material_tokens = math.ceil(base_tokens * res_mult)
 
   player:add_item_with_id(ItypeId.new("skyisland_material_token"), material_tokens)
-  gapi.add_msg(string.format(locale.gettext("You've returned home safely! Earned %d material tokens."), material_tokens))
+  if res_mult > 1.0 then
+    gapi.add_msg(string.format(locale.gettext("You've returned home safely! Earned %d material tokens (+20%% Prosperity Bonus!)."), material_tokens))
+  else
+    gapi.add_msg(string.format(locale.gettext("You've returned home safely! Earned %d material tokens."), material_tokens))
+  end
 
   -- Clear away status and increment wins
   storage.is_away_from_home = false
@@ -1329,6 +1345,7 @@ function teleport.return_home_success(storage, missions, warp_sickness, defer_cl
 
   -- Restore island animals that were saved before departure
   restore_island_animals(storage)
+  island_residents.on_expedition_return(storage)
 
   -- Check for progress gate rank-ups (automatic at 10 and 20 wins)
   if old_raids_won < 10 and storage.raids_won >= 10 then

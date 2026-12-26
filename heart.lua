@@ -2,6 +2,7 @@
 -- Interactive menu system for services, upgrades, and information
 
 local heart = {}
+local island_residents = require("island_residents")
 
 -- Rank thresholds
 local RANK_THRESHOLDS = {
@@ -202,7 +203,8 @@ local function show_services_menu(player, storage)
   end
 
   ui:add(2, locale.gettext("View expedition statistics"))
-  ui:add(3, locale.gettext("Back"))
+  ui:add(3, locale.gettext("Sky Island Resident Manager"))
+  ui:add(4, locale.gettext("Back"))
 
   local choice = ui:query()
 
@@ -224,6 +226,9 @@ local function show_services_menu(player, storage)
       locale.gettext("Success Rate: %d%%"),
       rank_name, rank_num, raids_total, raids_won, raids_lost, success_rate
     ))
+    return "services"
+  elseif choice == 3 then
+    island_residents.show_manager_menu(player, storage)
     return "services"
   else
     return "main"
