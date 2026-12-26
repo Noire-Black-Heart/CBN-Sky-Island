@@ -12,6 +12,7 @@ local heart = require("heart")
 local upgrades = require("upgrades")
 local util = require("util")
 local iuse = require("iuse")
+local secure_container = require("secure_container")
 
 -- Initialize storage defaults (only for new games)
 -- These will be overwritten by saved data on load
@@ -26,6 +27,7 @@ storage.warp_pulse_count = storage.warp_pulse_count or 0
 storage.raids_total = storage.raids_total or 0
 storage.raids_won = storage.raids_won or 0
 storage.raids_lost = storage.raids_lost or 0
+storage.secure_container_tier = storage.secure_container_tier or 0
 
 -- Difficulty settings defaults
 -- pulse_interval: "casual" (30min), "normal" (15min), "hard" (10min), "impossible" (5min)
@@ -145,6 +147,30 @@ end
 
 mod.use_proof_mastery = function(who, item, pos)
   return upgrades.use_proof_mastery(who, item, pos, storage)
+end
+
+mod.use_upgrade_secure_alpha = function(who, item, pos)
+  return upgrades.use_secure_alpha(who, item, pos, storage)
+end
+
+mod.use_upgrade_secure_beta = function(who, item, pos)
+  return upgrades.use_secure_beta(who, item, pos, storage)
+end
+
+mod.use_upgrade_secure_gamma = function(who, item, pos)
+  return upgrades.use_secure_gamma(who, item, pos, storage)
+end
+
+mod.use_upgrade_secure_epsilon = function(who, item, pos)
+  return upgrades.use_secure_epsilon(who, item, pos, storage)
+end
+
+mod.use_upgrade_secure_kappa = function(who, item, pos)
+  return upgrades.use_secure_kappa(who, item, pos, storage)
+end
+
+mod.open_secure_container = function()
+  return secure_container.open_menu(storage)
 end
 
 -- Utility item activations
@@ -489,6 +515,7 @@ mod.on_game_started = function()
   storage.raids_total = 0
   storage.raids_won = 0
   storage.raids_lost = 0
+  storage.secure_container_tier = 0
 
   -- Register the global warp sickness hook (runs every minute, checks conditions)
   warp_sickness.register_global_hook(storage)

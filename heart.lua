@@ -2,6 +2,7 @@
 -- Interactive menu system for services, upgrades, and information
 
 local heart = {}
+local secure_container = require("secure_container")
 
 -- Rank thresholds
 local RANK_THRESHOLDS = {
@@ -75,6 +76,13 @@ local UPGRADE_INFO = {
     { level = 3, name = locale.gettext("Three Missions"), effect = locale.gettext("3 bonus missions per expedition"), item = locale.gettext("Sealed Contract") },
     { level = 4, name = locale.gettext("Four Missions"), effect = locale.gettext("4 bonus missions per expedition"), item = locale.gettext("Binding Contract") },
     { level = 5, name = locale.gettext("Five Missions"), effect = locale.gettext("5 bonus missions per expedition (MAX)"), item = locale.gettext("Eternal Contract") }
+  },
+  secure_container = {
+    { level = 1, name = locale.gettext("Alpha Secure Container"), effect = locale.gettext("500 ml death-persistent storage"), item = locale.gettext("Alpha Secure Container Core") },
+    { level = 2, name = locale.gettext("Beta Secure Container"), effect = locale.gettext("750 ml death-persistent storage"), item = locale.gettext("Beta Secure Container Core") },
+    { level = 3, name = locale.gettext("Gamma Secure Container"), effect = locale.gettext("1000 ml death-persistent storage"), item = locale.gettext("Gamma Secure Container Core") },
+    { level = 4, name = locale.gettext("Epsilon Secure Container"), effect = locale.gettext("1500 ml death-persistent storage"), item = locale.gettext("Epsilon Secure Container Core") },
+    { level = 5, name = locale.gettext("Kappa Secure Container"), effect = locale.gettext("2000 ml death-persistent storage (MAX)"), item = locale.gettext("Kappa Secure Container Core") }
   }
 }
 
@@ -202,7 +210,8 @@ local function show_services_menu(player, storage)
   end
 
   ui:add(2, locale.gettext("View expedition statistics"))
-  ui:add(3, locale.gettext("Back"))
+  ui:add(3, locale.gettext("Manage Secure Container"))
+  ui:add(4, locale.gettext("Back"))
 
   local choice = ui:query()
 
@@ -224,6 +233,9 @@ local function show_services_menu(player, storage)
       locale.gettext("Success Rate: %d%%"),
       rank_name, rank_num, raids_total, raids_won, raids_lost, success_rate
     ))
+    return "services"
+  elseif choice == 3 then
+    secure_container.open_menu(storage)
     return "services"
   else
     return "main"
@@ -250,6 +262,7 @@ local function show_upgrades_menu(player, storage)
   local exits = storage.multiple_exits_unlocked or 0
   local raidlength = storage.longer_raids_unlocked or 0
   local bonusmissions = storage.bonus_missions_tier or 0
+  local secure_tier = storage.secure_container_tier or 0
 
   local ui = UiList.new()
   ui:title(locale.gettext("Upgrades (Craft items near Heart to unlock)"))
@@ -302,6 +315,20 @@ local function show_upgrades_menu(player, storage)
     end
   else
     ui:add(menu_index, string.format(locale.gettext("Bonus Missions: MAX (%d per expedition)"), bonusmissions))
+  end
+  menu_index = menu_index + 1
+
+  -- Secure Container status
+  local secure_next = get_next_upgrade("secure_container", secure_tier)
+  if secure_next then
+    if secure_tier == 0 then
+      ui:add(menu_index, string.format(locale.gettext("Secure Container: Not unlocked - craft %s"), secure_next.item))
+    else
+      local cur_cap = secure_container.get_capacity_ml(storage)
+      ui:add(menu_index, string.format(locale.gettext("Secure Container: %d ml - Next: %s (craft %s)"), cur_cap, secure_next.name, secure_next.item))
+    end
+  else
+    ui:add(menu_index, locale.gettext("Secure Container: MAX (Kappa - 2000 ml)"))
   end
   menu_index = menu_index + 1
 
@@ -364,6 +391,13 @@ local function show_upgrades_menu(player, storage)
         details = string.format(locale.gettext("%s: %s\nCraft: %s"), next_up.name, next_up.effect, next_up.item)
       else
         details = locale.gettext("Bonus Missions is at maximum level (5 missions per expedition).")
+      end
+    elseif choice == 6 then
+      local next_up = get_next_upgrade("secure_container", secure_tier)
+      if next_up then
+        details = string.format(locale.gettext("%s: %s\nCraft: %s"), next_up.name, next_up.effect, next_up.item)
+      else
+        details = locale.gettext("Secure Container is at maximum level (Kappa - 2000 ml).")
       end
     end
     if details then

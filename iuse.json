@@ -193,5 +193,30 @@
     "type": "item_action",
     "id": "SKYISLAND_IMPRINT_CVD_PANEL",
     "name": { "str": "Imprint on CVD Control Panel" }
+  },
+  {
+    "type": "item_action",
+    "id": "SKYISLAND_UPGRADE_SECURE_ALPHA",
+    "name": { "str": "Unlock Alpha Secure Container" }
+  },
+  {
+    "type": "item_action",
+    "id": "SKYISLAND_UPGRADE_SECURE_BETA",
+    "name": { "str": "Unlock Beta Secure Container" }
+  },
+  {
+    "type": "item_action",
+    "id": "SKYISLAND_UPGRADE_SECURE_GAMMA",
+    "name": { "str": "Unlock Gamma Secure Container" }
+  },
+  {
+    "type": "item_action",
+    "id": "SKYISLAND_UPGRADE_SECURE_EPSILON",
+    "name": { "str": "Unlock Epsilon Secure Container" }
+  },
+  {
+    "type": "item_action",
+    "id": "SKYISLAND_UPGRADE_SECURE_KAPPA",
+    "name": { "str": "Unlock Kappa Secure Container" }
   }
 ]
