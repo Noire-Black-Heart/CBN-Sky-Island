@@ -1,0 +1,65 @@
+[
+  {
+    "type": "npc",
+    "id": "skyisland_merchant_ammo",
+    "name_unique": "Carlos",
+    "name_suffix": "Munitions Dealer",
+    "gender": "male",
+    "class": "NC_SHOPKEEP",
+    "attitude": 0,
+    "mission": 3,
+    "chat": "TALK_SKYISLAND_AMMO_TRADER",
+    "faction": "no_faction"
+  },
+  {
+    "type": "npc",
+    "id": "skyisland_merchant_plant",
+    "name_unique": "Clover",
+    "name_suffix": "Botanist & Decorator",
+    "gender": "female",
+    "class": "NC_SHOPKEEP",
+    "attitude": 0,
+    "mission": 3,
+    "chat": "TALK_SKYISLAND_PLANT_TRADER",
+    "faction": "no_faction"
+  },
+  {
+    "type": "npc",
+    "id": "skyisland_merchant_bionic",
+    "name_unique": "Dr. Viktor",
+    "name_suffix": "Bionics Surgeon",
+    "gender": "male",
+    "class": "NC_SHOPKEEP",
+    "attitude": 0,
+    "mission": 3,
+    "chat": "TALK_SKYISLAND_BIONIC_TRADER",
+    "faction": "no_faction"
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_SKYISLAND_AMMO_TRADER",
+    "dynamic_line": "Welcome to the armory stall! Need fresh brass, powder, or explosives for your next drop?",
+    "responses": [
+      { "text": "Let's trade some regular gear.", "topic": "TALK_STORE" },
+      { "text": "Catch you later.", "topic": "TALK_DONE" }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_SKYISLAND_PLANT_TRADER",
+    "dynamic_line": "The air up here is wonderful for growing things! Looking for seeds, soil supplies, or cozy base fixtures?",
+    "responses": [
+      { "text": "Let's trade some regular gear.", "topic": "TALK_STORE" },
+      { "text": "See you around.", "topic": "TALK_DONE" }
+    ]
+  },
+  {
+    "type": "talk_topic",
+    "id": "TALK_SKYISLAND_BIONIC_TRADER",
+    "dynamic_line": "Ah, my favorite test subject—er, valued client! Interested in genuine Bright Nights bionics or surgical supplies?",
+    "responses": [
+      { "text": "Let's trade some regular gear.", "topic": "TALK_STORE" },
+      { "text": "Maybe later, Doc.", "topic": "TALK_DONE" }
+    ]
+  }
+]

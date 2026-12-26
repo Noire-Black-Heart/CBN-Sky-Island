@@ -258,6 +258,10 @@ game.add_hook("on_player_try_move", function(...)
   return mod.on_player_try_move(...)
 end)
 
+game.add_hook("on_try_npc_interaction", function(...)
+  return mod.on_try_npc_interaction(...)
+end)
+
 -- Register Action Menu entry for quick Secure Container access
 if type(gapi.register_action_menu_entry) == "function" then
   gapi.register_action_menu_entry({

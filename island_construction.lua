@@ -5,6 +5,7 @@
 local construction = {}
 local blueprints = require("island_blueprints")
 local island_env = require("island_environment")
+local merchants = require("merchants")
 local util = require("util")
 
 -- Material token / shard costs
@@ -552,7 +553,8 @@ function construction.show_menu(player, storage)
     ui:add(2, locale.gettext("North / East / West Wings & Side Galleries"))
     ui:add(3, locale.gettext("South Greenhouse (Tiers 1-4) & Natural Pond"))
     ui:add(4, locale.gettext("Environmental Facilities (Climate / Weather / Rad)"))
-    ui:add(5, locale.gettext("Back"))
+    ui:add(5, locale.gettext("Merchant Stalls & Resident Specialists"))
+    ui:add(6, locale.gettext("Back"))
 
     local choice = ui:query()
     if choice == 1 then
@@ -563,6 +565,8 @@ function construction.show_menu(player, storage)
       show_greenhouse_landscape_menu(player, storage, home_omt)
     elseif choice == 4 then
       show_environment_menu(player, storage)
+    elseif choice == 5 then
+      merchants.show_stall_construction_menu(player, storage, home_omt)
     else
       return "main"
     end

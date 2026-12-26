@@ -5,6 +5,18 @@ local heart = {}
 local secure_container = require("secure_container")
 local island_construction = require("island_construction")
 local challenge_mode = require("challenge_mode")
+local merchants = require("merchants")
+
+local function resolve_home_omt(player, storage)
+  if storage and storage.home_omt then
+    return TripointAbsOmt.new(storage.home_omt.x, storage.home_omt.y, storage.home_omt.z)
+  end
+  local game_map = gapi.get_map()
+  if game_map and player then
+    return game_map:bub_to_abs(player:get_pos_ms()):to_omt()
+  end
+  return nil
+end
 
 -- Rank thresholds
 local RANK_THRESHOLDS = {
@@ -236,7 +248,8 @@ local function show_services_menu(player, storage)
 
   ui:add(2, locale.gettext("View expedition statistics"))
   ui:add(3, locale.gettext("Manage Secure Container"))
-  ui:add(4, locale.gettext("Back"))
+  ui:add(4, locale.gettext("Merchant Stalls & Residents"))
+  ui:add(5, locale.gettext("Back"))
 
   local choice = ui:query()
 
@@ -261,6 +274,9 @@ local function show_services_menu(player, storage)
     return "services"
   elseif choice == 3 then
     secure_container.open_menu(storage)
+    return "services"
+  elseif choice == 4 then
+    merchants.show_stall_construction_menu(player, storage, resolve_home_omt(player, storage))
     return "services"
   else
     return "main"
