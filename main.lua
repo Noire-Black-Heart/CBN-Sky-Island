@@ -19,6 +19,7 @@ local island_env = require("island_environment")
 local challenge_mode = require("challenge_mode")
 local merchants = require("merchants")
 local mod_integrations = require("mod_integrations")
+local island_residents = require("island_residents")
 
 -- Initialize storage defaults (only for new games)
 -- These will be overwritten by saved data on load
@@ -676,9 +677,12 @@ mod.on_character_death = function(params)
   return true  -- Tell the game we handled the death
 end
 
--- NPC interaction hook - open custom Sky Island merchant hub for resident traders
+-- NPC interaction hook - dispatch to resident merchant hub first, then Sky Island resident manager
 mod.on_try_npc_interaction = function(params)
-  return merchants.on_try_npc_interaction(params, storage)
+  if merchants.on_try_npc_interaction(params, storage) == false then
+    return false
+  end
+  return island_residents.on_try_npc_interaction(params, storage)
 end
 
 -- Register conditional specialty merchant services for loaded major BN mods

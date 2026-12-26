@@ -2323,5 +2323,29 @@
     "flags": [
       "DESTROY_ON_DECHARGE"
     ]
+  },
+  {
+    "id": "skyisland_maid_bento",
+    "type": "COMESTIBLE",
+    "comestible_type": "FOOD",
+    "name": {
+      "str": "hearty sanctuary bento"
+    },
+    "description": "A lovingly packed multi-compartment lunchbox prepared jointly by your sanctuary island's maid and butler staff. Nutritious, comforting, and infused with subtle island preservation energy so it stays fresh on expeditions.",
+    "weight": "320 g",
+    "volume": "350 ml",
+    "price": "25 USD",
+    "price_postapoc": "10 USD",
+    "material": [ "veggy", "flesh" ],
+    "symbol": "%",
+    "color": "yellow",
+    "looks_like": "lunchbox",
+    "charges": 2,
+    "calories": 520,
+    "quench": 15,
+    "healthy": 2,
+    "fun": 20,
+    "spoils_in": "14 days",
+    "flags": [ "EATEN_HOT" ]
   }
 ]

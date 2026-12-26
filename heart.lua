@@ -8,6 +8,7 @@ local challenge_mode = require("challenge_mode")
 local merchants = require("merchants")
 local npc_companions = require("npc_companions")
 local mod_integrations = require("mod_integrations")
+local island_residents = require("island_residents")
 
 local function resolve_home_omt(player, storage)
   if storage and storage.home_omt then
@@ -253,7 +254,8 @@ local function show_services_menu(player, storage)
   ui:add(3, locale.gettext("Manage Secure Container"))
   ui:add(4, locale.gettext("Merchant Stalls & Residents"))
   ui:add(5, locale.gettext("Manage & Rally Companions"))
-  ui:add(6, locale.gettext("Back"))
+  ui:add(6, locale.gettext("Sky Island Resident Manager"))
+  ui:add(7, locale.gettext("Back"))
 
   local choice = ui:query()
 
@@ -284,6 +286,9 @@ local function show_services_menu(player, storage)
     return "services"
   elseif choice == 5 then
     npc_companions.show_menu(player, storage)
+    return "services"
+  elseif choice == 6 then
+    island_residents.show_manager_menu(player, storage)
     return "services"
   else
     return "main"

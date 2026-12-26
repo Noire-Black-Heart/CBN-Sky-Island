@@ -119,5 +119,22 @@
     "base_mods": {
       "speed_mod": [ -25 ]
     }
+  },
+  {
+    "type": "effect_type",
+    "id": "skyisland_parting_blessing",
+    "name": [ "Sanctuary Parting Blessing" ],
+    "desc": [ "The warm cheers and resonant prayers of your thriving Sky Island community bolster your body and spirit on this expedition." ],
+    "apply_message": "The resonant blessing of your Sky Island residents fills you with vigor!",
+    "remove_message": "The parting blessing from your Sky Island gently fades.",
+    "rating": "good",
+    "max_intensity": 1,
+    "max_duration": "90 m",
+    "base_mods": {
+      "str_mod": [ 1 ],
+      "dex_mod": [ 1 ],
+      "per_mod": [ 1 ],
+      "speed_mod": [ 10 ]
+    }
   }
 ]
