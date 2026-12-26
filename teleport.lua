@@ -3,6 +3,7 @@
 
 local teleport = {}
 local util = require("util")
+local landing_abilities = require("landing_abilities")
 
 -- Red-room contents are staged in the player's inventory, not in a Lua-only
 -- detached_ptr.  The marker and source coordinates are serialized with the
@@ -819,17 +820,22 @@ local function apply_landing_protection(storage)
     gapi.add_msg(locale.gettext("Warp energy lifts you into the air!"))
     util.debug_log("Applied landing flight mutation (60s)")
 
-    -- Schedule removal of flight mutation after 60 seconds
+    -- Schedule removal of flight mutation when warpcloak ends
     gapi.add_on_every_x_hook(cloak_duration, function()
       local p = gapi.get_avatar()
-      if p then
-        p:unset_mutation(flight_trait)
-        gapi.add_msg(locale.gettext("Your feet touch the ground as the warp flight fades."))
-        util.debug_log("Removed landing flight mutation")
+      if p and (not p:has_effect(warpcloak_id)) then
+        if type(p.has_trait) ~= "function" or p:has_trait(flight_trait) then
+          p:unset_mutation(flight_trait)
+          gapi.add_msg(locale.gettext("Your feet touch the ground as the warp flight fades."))
+          util.debug_log("Removed landing flight mutation")
+        end
       end
       return false  -- One-shot: stop after first execution
     end)
   end
+
+  -- Apply water-walking and wall-phasing landing abilities
+  landing_abilities.apply_on_landing(player, storage, cloak_duration)
 end
 
 -- Sanctuary animals remain in the persistent home dimension while the player

@@ -1076,5 +1076,37 @@
     "coverage": 100,
     "encumbrance": 0,
     "material_thickness": 0
+  },
+  {
+    "id": "skyisland_upgradekey_landing_waterwalk",
+    "type": "TOOL",
+    "category": "spare_parts",
+    "name": { "str": "Waterstrider Sigil" },
+    "description": "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Landing Water Walking: While under the warpcloak effect on landing, you can stride effortlessly across water.",
+    "volume": "250 ml",
+    "weight": "150 g",
+    "material": [ "stone" ],
+    "symbol": "V",
+    "color": "light_blue",
+    "initial_charges": 1,
+    "charges_per_use": 1,
+    "use_action": "SKYISLAND_UPGRADE_LANDING_WATERWALK",
+    "flags": [ "DESTROY_ON_DECHARGE" ]
+  },
+  {
+    "id": "skyisland_upgradekey_landing_phase",
+    "type": "TOOL",
+    "category": "spare_parts",
+    "name": { "str": "Phasewalk Prism" },
+    "description": "This strange metaphysical artifact will empower the island and unlock a permanent upgrade. Activate near the Heart of the Island to unlock Landing Wall Phasing: While under the warpcloak effect on landing, walking into walls or locked doors phases you cleanly to the other side.",
+    "volume": "250 ml",
+    "weight": "150 g",
+    "material": [ "stone" ],
+    "symbol": "V",
+    "color": "magenta",
+    "initial_charges": 1,
+    "charges_per_use": 1,
+    "use_action": "SKYISLAND_UPGRADE_LANDING_PHASE",
+    "flags": [ "DESTROY_ON_DECHARGE" ]
   }
 ]

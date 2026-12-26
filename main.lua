@@ -12,6 +12,7 @@ local heart = require("heart")
 local upgrades = require("upgrades")
 local util = require("util")
 local iuse = require("iuse")
+local landing_abilities = require("landing_abilities")
 
 -- Initialize storage defaults (only for new games)
 -- These will be overwritten by saved data on load
@@ -137,6 +138,18 @@ end
 
 mod.use_upgrade_landing_flight = function(who, item, pos)
   return upgrades.use_landing_flight(who, item, pos, storage)
+end
+
+mod.use_upgrade_landing_waterwalk = function(who, item, pos)
+  return upgrades.use_landing_waterwalk(who, item, pos, storage)
+end
+
+mod.use_upgrade_landing_phase = function(who, item, pos)
+  return upgrades.use_landing_phase(who, item, pos, storage)
+end
+
+mod.on_player_try_move = function(params)
+  return landing_abilities.on_player_try_move(params, storage)
 end
 
 mod.use_proof_determination = function(who, item, pos)
@@ -512,6 +525,7 @@ mod.on_game_load = function()
   teleport.migrate_legacy_storage(storage)
   teleport.restore_pending_animals(storage)
   teleport.retry_staged_room_items(storage)
+  landing_abilities.cleanup_temporary_mutations(gapi.get_avatar(), false)
 
   if storage.is_away_from_home then
     gapi.add_msg(locale.gettext("Resuming expedition..."))

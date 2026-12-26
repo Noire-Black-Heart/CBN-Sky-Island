@@ -116,6 +116,14 @@ game.iuse_functions["SKYISLAND_UPGRADE_LANDING_FLIGHT"] = {
   use = function(params) return mod.use_upgrade_landing_flight(params.user, params.item, params.pos) end
 }
 
+game.iuse_functions["SKYISLAND_UPGRADE_LANDING_WATERWALK"] = {
+  use = function(params) return mod.use_upgrade_landing_waterwalk(params.user, params.item, params.pos) end
+}
+
+game.iuse_functions["SKYISLAND_UPGRADE_LANDING_PHASE"] = {
+  use = function(params) return mod.use_upgrade_landing_phase(params.user, params.item, params.pos) end
+}
+
 game.iuse_functions["SKYISLAND_PROOF_DETERMINATION"] = function(...)
   return mod.use_proof_determination(...)
 end
@@ -188,6 +196,10 @@ end)
 
 game.add_hook("on_character_death", function(...)
   return mod.on_character_death(...)
+end)
+
+game.add_hook("on_player_try_move", function(...)
+  return mod.on_player_try_move(...)
 end)
 
 util.debug_log("Sky Islands PoC preload complete")

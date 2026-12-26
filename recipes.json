@@ -1141,5 +1141,46 @@
     "//": "Imprint on a real CVD control panel during expedition",
     "components": [ [ [ "skyisland_warp_shard", 10 ] ] ],
     "flags": [ "BLIND_EASY" ]
+  },
+  {
+    "result": "skyisland_upgradekey_landing_waterwalk",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "//": "Water Walking during arrival warpcloak",
+    "components": [
+      [ [ "skyisland_warp_shard", 5 ] ],
+      [ [ "boots_rubber", 1 ], [ "wetsuit_booties", 1 ], [ "boots_hiking", 1 ] ],
+      [ [ "water_clean", 10 ] ],
+      [ [ "plastic_chunk", 10 ] ]
+    ],
+    "flags": [ "BLIND_EASY" ]
+  },
+  {
+    "result": "skyisland_upgradekey_landing_phase",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "15 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "//": "Wall Phasing during arrival warpcloak",
+    "components": [
+      [ [ "skyisland_warp_shard", 12 ] ],
+      [ [ "glass_sheet", 2 ], [ "lens", 4 ] ],
+      [ [ "plut_cell", 1 ] ],
+      [ [ "processor", 2 ] ],
+      [ [ "teleporter", 1 ], [ "alloy_sheet", 1 ] ]
+    ],
+    "flags": [ "BLIND_EASY" ]
   }
 ]
