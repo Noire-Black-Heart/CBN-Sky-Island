@@ -1,0 +1,74 @@
+[
+  {
+    "result": "afs_titanium_small",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_MATERIALS",
+    "id_suffix": "skyisland_afs",
+    "skill_used": "fabrication",
+    "difficulty": 0,
+    "time": "5 s",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "components": [
+      [ [ "skyisland_material_token", 20 ] ]
+    ],
+    "charges": 2,
+    "flags": [ "BLIND_EASY" ]
+  },
+  {
+    "result": "afs_calorie_pill",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_MATERIALS",
+    "id_suffix": "skyisland_afs",
+    "skill_used": "cooking",
+    "difficulty": 0,
+    "time": "5 s",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "components": [
+      [ [ "skyisland_material_token", 15 ] ]
+    ],
+    "charges": 4,
+    "flags": [ "BLIND_EASY" ]
+  },
+  {
+    "result": "afs_sundew",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_MATERIALS",
+    "id_suffix": "skyisland_afs",
+    "skill_used": "firstaid",
+    "difficulty": 0,
+    "time": "5 s",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "components": [
+      [ [ "skyisland_warp_shard", 1 ] ],
+      [ [ "skyisland_material_token", 15 ] ]
+    ],
+    "flags": [ "BLIND_EASY" ]
+  },
+  {
+    "result": "afs_electroshock_grenade_1",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_MATERIALS",
+    "id_suffix": "skyisland_afs",
+    "skill_used": "electronics",
+    "difficulty": 0,
+    "time": "5 s",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "components": [
+      [ [ "skyisland_warp_shard", 2 ] ],
+      [ [ "skyisland_material_token", 20 ] ]
+    ],
+    "flags": [ "BLIND_EASY" ]
+  }
+]

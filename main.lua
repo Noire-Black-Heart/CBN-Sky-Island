@@ -12,6 +12,7 @@ local heart = require("heart")
 local upgrades = require("upgrades")
 local util = require("util")
 local iuse = require("iuse")
+local mod_integrations = require("mod_integrations")
 
 -- Initialize storage defaults (only for new games)
 -- These will be overwritten by saved data on load
@@ -614,5 +615,7 @@ mod.on_character_death = function(params)
   util.debug_log("Sky Islands: Death handled, returning true to prevent normal death")
   return true  -- Tell the game we handled the death
 end
+
+mod_integrations.register_merchant_services()
 
 util.debug_log("Sky Islands PoC main.lua loaded")

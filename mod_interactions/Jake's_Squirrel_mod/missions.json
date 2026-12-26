@@ -1,0 +1,39 @@
+[
+  {
+    "id": "MISSION_BONUS_SQ_DRONES",
+    "type": "mission_definition",
+    "name": { "str": "RAID: Scrap rogue striker drones" },
+    "goal": "MGOAL_KILL_MONSTERS",
+    "description": "High-tech striker MK II and EMP combat drones are swarming a warp-rich field. Dismantle them all for a generous bounty of warp shards.",
+    "difficulty": 0,
+    "value": 0,
+    "origins": [ "ORIGIN_GAME_START" ],
+    "start": {
+      "assign_mission_target": { "om_terrain": "field", "reveal_radius": 0, "random": true, "search_range": 25, "min_distance": 5, "z": 0 },
+      "update_mapgen": {
+        "place_monster": [
+          { "monster": "mon_sq_gun_drone_2", "x": [ 5, 19 ], "y": [ 5, 19 ], "target": true, "name": "Marked", "repeat": [ 2, 3 ] },
+          { "monster": "mon_sq_emp_drone", "x": [ 5, 19 ], "y": [ 5, 19 ], "target": true, "name": "Marked", "repeat": [ 1, 2 ] }
+        ]
+      }
+    }
+  },
+  {
+    "id": "MISSION_BONUS_SQ_JUGGERNAUT",
+    "type": "mission_definition",
+    "name": { "str": "RAID: Destroy drone juggernaut" },
+    "goal": "MGOAL_KILL_MONSTERS",
+    "description": "An apex high-tech drone juggernaut has locked onto a surface warp beacon. Annihilate it to claim a huge warp shard bounty.",
+    "difficulty": 0,
+    "value": 0,
+    "origins": [ "ORIGIN_GAME_START" ],
+    "start": {
+      "assign_mission_target": { "om_terrain": "field", "reveal_radius": 0, "random": true, "search_range": 25, "min_distance": 5, "z": 0 },
+      "update_mapgen": {
+        "place_monster": [
+          { "monster": "mon_sq_drone_power", "x": [ 8, 16 ], "y": [ 8, 16 ], "target": true, "name": "Marked" }
+        ]
+      }
+    }
+  }
+]

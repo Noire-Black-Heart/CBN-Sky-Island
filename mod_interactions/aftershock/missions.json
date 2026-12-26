@@ -1,0 +1,39 @@
+[
+  {
+    "id": "MISSION_BONUS_AFS_SENTINELS",
+    "type": "mission_definition",
+    "name": { "str": "RAID: Destroy Wraitheon sentinels" },
+    "goal": "MGOAL_KILL_MONSTERS",
+    "description": "Rogue Wraitheon security drones and Sentinel-lx combat units are locking down a warp-active sector. Scrap them all for a rich warp shard bounty.",
+    "difficulty": 0,
+    "value": 0,
+    "origins": [ "ORIGIN_GAME_START" ],
+    "start": {
+      "assign_mission_target": { "om_terrain": "field", "reveal_radius": 0, "random": true, "search_range": 25, "min_distance": 5, "z": 0 },
+      "update_mapgen": {
+        "place_monster": [
+          { "monster": "afs_mon_sentinel_lx", "x": [ 6, 18 ], "y": [ 6, 18 ], "target": true, "name": "Marked", "repeat": [ 1, 2 ] },
+          { "monster": "mon_bloodhound_drone", "x": [ 4, 20 ], "y": [ 4, 20 ], "target": true, "name": "Marked", "repeat": [ 2, 3 ] }
+        ]
+      }
+    }
+  },
+  {
+    "id": "MISSION_BONUS_AFS_TURRETS",
+    "type": "mission_definition",
+    "name": { "str": "RAID: Neutralize brain blasters" },
+    "goal": "MGOAL_KILL_MONSTERS",
+    "description": "Alien mi-go brain blaster turrets have been deployed around a high-resonance anomaly. Destroy every unit for a huge warp shard bounty.",
+    "difficulty": 0,
+    "value": 0,
+    "origins": [ "ORIGIN_GAME_START" ],
+    "start": {
+      "assign_mission_target": { "om_terrain": "field", "reveal_radius": 0, "random": true, "search_range": 25, "min_distance": 5, "z": 0 },
+      "update_mapgen": {
+        "place_monster": [
+          { "monster": "afs_mon_migoturret", "x": [ 5, 19 ], "y": [ 5, 19 ], "target": true, "name": "Marked", "repeat": [ 2, 3 ] }
+        ]
+      }
+    }
+  }
+]

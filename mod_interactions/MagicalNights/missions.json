@@ -1,0 +1,39 @@
+[
+  {
+    "id": "MISSION_BONUS_MN_DEMON_SPIDERS",
+    "type": "mission_definition",
+    "name": { "str": "RAID: Purge demon spider brood" },
+    "goal": "MGOAL_KILL_MONSTERS",
+    "description": "A magical warp rift has drawn a brood of demon spiders led by a terrifying queen. Exterminate them for a massive warp shard bounty.",
+    "difficulty": 0,
+    "value": 0,
+    "origins": [ "ORIGIN_GAME_START" ],
+    "start": {
+      "assign_mission_target": { "om_terrain": "field", "reveal_radius": 0, "random": true, "search_range": 25, "min_distance": 5, "z": 0 },
+      "update_mapgen": {
+        "place_monster": [
+          { "monster": "mon_demon_spider_queen", "x": [ 8, 16 ], "y": [ 8, 16 ], "target": true, "name": "Marked" },
+          { "monster": "mon_demon_spider", "x": [ 4, 20 ], "y": [ 4, 20 ], "target": true, "name": "Marked", "repeat": [ 2, 4 ] }
+        ]
+      }
+    }
+  },
+  {
+    "id": "MISSION_BONUS_MN_BLACK_DRAGON",
+    "type": "mission_definition",
+    "name": { "str": "RAID: Slay young black dragon" },
+    "goal": "MGOAL_KILL_MONSTERS",
+    "description": "A young black dragon has claimed a warp-saturated clearing below. Bring down this draconic apex predator for a legendary reward of warp shards.",
+    "difficulty": 0,
+    "value": 0,
+    "origins": [ "ORIGIN_GAME_START" ],
+    "start": {
+      "assign_mission_target": { "om_terrain": "field", "reveal_radius": 0, "random": true, "search_range": 25, "min_distance": 5, "z": 0 },
+      "update_mapgen": {
+        "place_monster": [
+          { "monster": "mon_dragon_black_young", "x": [ 9, 15 ], "y": [ 9, 15 ], "target": true, "name": "Marked" }
+        ]
+      }
+    }
+  }
+]

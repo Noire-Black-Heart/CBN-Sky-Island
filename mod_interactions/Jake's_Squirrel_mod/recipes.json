@@ -1,0 +1,92 @@
+[
+  {
+    "result": "sq_nanobandages",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_MATERIALS",
+    "id_suffix": "skyisland_packrat",
+    "skill_used": "firstaid",
+    "difficulty": 0,
+    "time": "5 s",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "components": [
+      [ [ "skyisland_warp_shard", 1 ] ],
+      [ [ "skyisland_material_token", 15 ] ]
+    ],
+    "charges": 2,
+    "flags": [ "BLIND_EASY" ]
+  },
+  {
+    "result": "sq_stimpack",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_MATERIALS",
+    "id_suffix": "skyisland_packrat",
+    "skill_used": "firstaid",
+    "difficulty": 0,
+    "time": "5 s",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "components": [
+      [ [ "skyisland_warp_shard", 1 ] ],
+      [ [ "skyisland_material_token", 20 ] ]
+    ],
+    "flags": [ "BLIND_EASY" ]
+  },
+  {
+    "result": "sq_stamina_juice",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_MATERIALS",
+    "id_suffix": "skyisland_packrat",
+    "skill_used": "cooking",
+    "difficulty": 0,
+    "time": "5 s",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "components": [
+      [ [ "skyisland_material_token", 20 ] ]
+    ],
+    "flags": [ "BLIND_EASY" ]
+  },
+  {
+    "result": "sq_hardlight_matrix",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_MATERIALS",
+    "id_suffix": "skyisland_packrat",
+    "skill_used": "electronics",
+    "difficulty": 0,
+    "time": "10 s",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "components": [
+      [ [ "skyisland_warp_shard", 4 ] ],
+      [ [ "skyisland_material_token", 40 ] ]
+    ],
+    "flags": [ "BLIND_EASY" ]
+  },
+  {
+    "result": "sq_fusion_core",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_MATERIALS",
+    "id_suffix": "skyisland_packrat",
+    "skill_used": "electronics",
+    "difficulty": 0,
+    "time": "10 s",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "components": [
+      [ [ "skyisland_warp_shard", 5 ] ],
+      [ [ "skyisland_material_token", 50 ] ]
+    ],
+    "flags": [ "BLIND_EASY" ]
+  }
+]

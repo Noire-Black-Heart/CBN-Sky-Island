@@ -2,6 +2,7 @@
 -- Interactive menu system for services, upgrades, and information
 
 local heart = {}
+local mod_integrations = require("mod_integrations")
 
 -- Rank thresholds
 local RANK_THRESHOLDS = {
@@ -152,6 +153,7 @@ local function heal_player(player, rank, storage)
   player:set_all_parts_hp_to_max()
   player:clear_effects()
   gapi.add_msg(locale.gettext("You feel refreshed and restored!"))
+  mod_integrations.on_heart_heal(player)
 
   return true
 end
@@ -445,7 +447,8 @@ local function show_information_menu(player, storage)
   ui:add(1, locale.gettext("What is this place?"))
   ui:add(2, locale.gettext("Explain expeditions"))
   ui:add(3, locale.gettext("Explain warp shards and tokens"))
-  ui:add(4, locale.gettext("Back"))
+  ui:add(4, locale.gettext("View active mod integrations"))
+  ui:add(5, locale.gettext("Back"))
 
   local choice = ui:query()
 
@@ -473,6 +476,9 @@ local function show_information_menu(player, storage)
       locale.gettext("Material tokens (50 per successful expedition) can be converted into raw resources at infinity nodes. ") ..
       locale.gettext("Craft the infinity nodes first, deploy them on your island, then use them to craft resources from tokens.")
     )
+    return "information"
+  elseif choice == 4 then
+    mod_integrations.show_status_menu()
     return "information"
   else
     return "main"

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "MISSION_BONUS_ARCANA_FIRE",
+    "type": "mission_definition",
+    "name": { "str": "RAID: Banish fire spirits" },
+    "goal": "MGOAL_KILL_MONSTERS",
+    "description": "Anomalous arcane resonance has summoned blazing spirits of fire into the surface world. Banish them all for a rich bounty of warp shards.",
+    "difficulty": 0,
+    "value": 0,
+    "origins": [ "ORIGIN_GAME_START" ],
+    "start": {
+      "assign_mission_target": { "om_terrain": "field", "reveal_radius": 0, "random": true, "search_range": 25, "min_distance": 5, "z": 0 },
+      "update_mapgen": {
+        "place_monster": [
+          { "monster": "mon_spirit_of_fire", "x": [ 4, 20 ], "y": [ 4, 20 ], "target": true, "name": "Marked", "repeat": [ 3, 5 ] }
+        ]
+      }
+    }
+  },
+  {
+    "id": "MISSION_BONUS_ARCANA_ARCHON",
+    "type": "mission_definition",
+    "name": { "str": "RAID: Slay host of the archon" },
+    "goal": "MGOAL_KILL_MONSTERS",
+    "description": "A terrifying host of the archon is warping reality at a convergence site below. Strike it down for an immense reward of warp shards.",
+    "difficulty": 0,
+    "value": 0,
+    "origins": [ "ORIGIN_GAME_START" ],
+    "start": {
+      "assign_mission_target": { "om_terrain": "field", "reveal_radius": 0, "random": true, "search_range": 25, "min_distance": 5, "z": 0 },
+      "update_mapgen": {
+        "place_monster": [
+          { "monster": "mon_archon", "x": [ 9, 15 ], "y": [ 9, 15 ], "target": true, "name": "Marked" }
+        ]
+      }
+    }
+  }
+]

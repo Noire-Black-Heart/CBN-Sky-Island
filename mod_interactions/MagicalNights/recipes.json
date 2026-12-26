@@ -1,0 +1,56 @@
+[
+  {
+    "result": "crystallized_mana",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_MATERIALS",
+    "id_suffix": "skyisland_mn",
+    "skill_used": "spellcraft",
+    "difficulty": 0,
+    "time": "5 s",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "components": [
+      [ [ "skyisland_warp_shard", 1 ] ],
+      [ [ "skyisland_material_token", 15 ] ]
+    ],
+    "charges": 2,
+    "flags": [ "BLIND_EASY" ]
+  },
+  {
+    "result": "mana_potion",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_MATERIALS",
+    "id_suffix": "skyisland_mn",
+    "skill_used": "spellcraft",
+    "difficulty": 0,
+    "time": "5 s",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "components": [
+      [ [ "skyisland_warp_shard", 1 ] ],
+      [ [ "skyisland_material_token", 10 ] ]
+    ],
+    "flags": [ "BLIND_EASY" ]
+  },
+  {
+    "result": "potion_starter",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_MATERIALS",
+    "id_suffix": "skyisland_mn",
+    "skill_used": "cooking",
+    "difficulty": 0,
+    "time": "5 s",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [ [ [ "skyisland_fakeitem_heart", -1 ] ] ],
+    "components": [
+      [ [ "skyisland_material_token", 15 ] ]
+    ],
+    "flags": [ "BLIND_EASY" ]
+  }
+]
