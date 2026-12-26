@@ -4,6 +4,7 @@
 local missions = {}
 local util = require("util")
 local challenge_mode = require("challenge_mode")
+local mod_integrations = require("mod_integrations")
 
 -- Mission reward table (mission_name -> shard count)
 -- HACK: We're using mission names instead of mission type IDs because BN's Lua bindings
@@ -52,6 +53,10 @@ add_mission_reward("RAID: Clear mi-go threat", 20)
 add_mission_reward("RAID: Kill mi-go overlord", 30)
 add_mission_reward("RAID: Purge warped bio-squad", 18)
 add_mission_reward("RAID: Destroy warp juggernaut", 28)
+
+for _, entry in ipairs(mod_integrations.get_all_mission_rewards()) do
+  add_mission_reward(entry.name, entry.reward)
+end
 
 -- Names of GO_TO style raid missions (survival success)
 local RAID_GO_TO_MISSIONS = {}
@@ -218,6 +223,9 @@ function missions.create_bonus_mission(center_omt, storage)
     table.insert(mission_pool, { id = "MISSION_BONUS_KILL_MIGO_ELITE", weight = 10, name = locale.gettext("Kill mi-go overlord"), has_target = true })
     table.insert(mission_pool, { id = "MISSION_BONUS_WARP_JUGGERNAUT", weight = 12, name = locale.gettext("Destroy warp juggernaut"), has_target = true })
   end
+
+  -- Append active major mod integration missions (loaded via mod_interactions/)
+  mod_integrations.append_bonus_missions(mission_pool, hard_tier)
 
   -- Calculate total weight
   local total_weight = 0

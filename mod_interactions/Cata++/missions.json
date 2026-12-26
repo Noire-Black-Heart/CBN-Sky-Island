@@ -1,0 +1,39 @@
+[
+  {
+    "id": "MISSION_BONUS_CPP_BIO_SQUAD",
+    "type": "mission_definition",
+    "name": { "str": "RAID: Eliminate augmented soldiers" },
+    "goal": "MGOAL_KILL_MONSTERS",
+    "description": "A squad of reanimated super-soldiers and bio-prowlers has converged on a warp-charged zone. Take them down for a hefty bounty of warp shards.",
+    "difficulty": 0,
+    "value": 0,
+    "origins": [ "ORIGIN_GAME_START" ],
+    "start": {
+      "assign_mission_target": { "om_terrain": "field", "reveal_radius": 0, "random": true, "search_range": 25, "min_distance": 5, "z": 0 },
+      "update_mapgen": {
+        "place_monster": [
+          { "monster": "mon_zombie_bio_reanimated", "x": [ 5, 19 ], "y": [ 5, 19 ], "target": true, "name": "Marked", "repeat": [ 2, 3 ] },
+          { "monster": "mon_zombie_bio_knife", "x": [ 5, 19 ], "y": [ 5, 19 ], "target": true, "name": "Marked", "repeat": [ 1, 2 ] }
+        ]
+      }
+    }
+  },
+  {
+    "id": "MISSION_BONUS_CPP_ABOMINATION",
+    "type": "mission_definition",
+    "name": { "str": "RAID: Destroy augmented abomination" },
+    "goal": "MGOAL_KILL_MONSTERS",
+    "description": "A catastrophic failed bio-weapon abomination is rampaging near a warp convergence point. Put it down permanently for a massive warp shard reward.",
+    "difficulty": 0,
+    "value": 0,
+    "origins": [ "ORIGIN_GAME_START" ],
+    "start": {
+      "assign_mission_target": { "om_terrain": "field", "reveal_radius": 0, "random": true, "search_range": 25, "min_distance": 5, "z": 0 },
+      "update_mapgen": {
+        "place_monster": [
+          { "monster": "mon_failed_weapon", "x": [ 8, 16 ], "y": [ 8, 16 ], "target": true, "name": "Marked" }
+        ]
+      }
+    }
+  }
+]

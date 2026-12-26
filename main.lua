@@ -18,6 +18,7 @@ local landing_abilities = require("landing_abilities")
 local island_env = require("island_environment")
 local challenge_mode = require("challenge_mode")
 local merchants = require("merchants")
+local mod_integrations = require("mod_integrations")
 
 -- Initialize storage defaults (only for new games)
 -- These will be overwritten by saved data on load
@@ -679,6 +680,9 @@ end
 mod.on_try_npc_interaction = function(params)
   return merchants.on_try_npc_interaction(params, storage)
 end
+
+-- Register conditional specialty merchant services for loaded major BN mods
+mod_integrations.register_merchant_services()
 
 -- Register sidebar expedition timer widget & extra status snippets
 sidebar_widget.register_extra_provider("challenge", challenge_mode.get_sidebar_snippet)
