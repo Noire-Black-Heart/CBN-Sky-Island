@@ -6270,3 +6270,197 @@ msgstr "一次传唤我们两个人同榻侍奉吗？呵呵……恭敬不如从
 
 msgid "E-eh?! Me too, in the same bed?! You're so greedy… f-fine, scoot over and make room for me on the other side!"
 msgstr "诶、诶？！连我也要一起上床吗？！你这也太贪心了吧……好、好啦，快往中间挪一挪，把另一边的位置让给我！"
+
+# Phase 5D+: MGS5 Warp Fulton Extractor & Astral Beauty Remodeling
+msgid "warp Fulton extractor"
+msgid_plural "warp Fulton extractors"
+msgstr[0] "扭曲富尔顿美少女回收仪"
+
+msgid "A compact sky-island recovery harness packed with a violet dimensional balloon and astral remodeling matrix. Activate within 15 tiles of any surface NPC—even hostile raiders—to Fulton-extract them straight up to your Sky Island! Passing through the high-altitude warp veil automatically remodels every captive into a loyal, well-dressed Sky Island beauty ready for workstation duty. Can also be used at home to remodel existing wasteland allies."
+msgstr "一套紧凑的空岛专用回收牵引装置，内置紫罗兰色次元气球与星界重塑矩阵。在距离地表任意 NPC（包括红名强盗！）15 格内激活，即可将其富尔顿回收直拽云端！穿过高空扭曲帷幕的俘虏将被自动重塑为忠心耿耿、衣着精致的空岛美少女随时上岗。在空岛老家使用时，也可将现有的废土同伴原地重塑为美少女。"
+
+msgid "Deploy Warp Fulton Extractor"
+msgstr "部署扭曲富尔顿回收仪"
+
+msgid "Astral Sanctuary Maid"
+msgstr "星界空岛女仆"
+
+msgid "I take care of the sanctuary's meals, quarters, and your personal equipment."
+msgstr "我负责打理空岛的膳食、起居与您的贴身装备养护。"
+
+msgid "Cloud-Garden Botanist"
+msgstr "云端温室花匠"
+
+msgid "I tend the Sky Island greenhouse and cultivate fresh produce and herbs."
+msgstr "我负责照料空岛大温室，培育新鲜蔬果与草药。"
+
+msgid "Sanctuary Artificer"
+msgstr "空岛工坊技师"
+
+msgid "I run the island workshop, crafting ammunition, batteries, and warp research."
+msgstr "我负责运转空岛工坊，生产弹药、电池与扭曲科研。"
+
+msgid "Rift Vanguard Scout"
+msgstr "裂隙先锋斥候"
+
+msgid "I handle background scavenging runs and dimensional rift expeditions."
+msgstr "我负责执行后台物资搜寻与高危裂隙勘探任务。"
+
+msgid "Head Maid"
+msgstr "女仆长"
+
+msgid "Tsundere Maid"
+msgstr "傲娇女仆"
+
+msgid "Attendant Maid"
+msgstr "贴身女仆"
+
+msgid "Cloud Gardener"
+msgstr "云端花匠"
+
+msgid "Starlight Herbalist"
+msgstr "星露草药师"
+
+msgid "Workshop Prodigy"
+msgstr "工坊天才"
+
+msgid "Cyber Artificer"
+msgstr "赛博构装师"
+
+msgid "Rift Huntress"
+msgstr "裂隙女猎手"
+
+msgid "Astral Maid"
+msgstr "星界女仆"
+
+msgid "Cloud Botanist"
+msgstr "云端植物师"
+
+msgid "Workshop Girl"
+msgstr "工坊少女"
+
+msgid "Rift Scout"
+msgstr "裂隙斥候"
+
+msgid "H-hmph! Don't get the wrong idea—I only worry when you take too long on expeditions because I'd hate to waste all this hot food! …S-stay safe down there, idiot."
+msgstr "哼、哼！可别误会了——我每次见你远征太久没回来会担心，只是怕这一桌热菜放凉了太浪费而已！……在下面一定要平安回来啊，笨蛋。"
+
+msgid "Hmph, checking in on me again? Everything on my workstation is spotless—quit grinning like that and go earn us more warp shards!"
+msgstr "哼，又跑来查岗啦？我这边工位打理得一尘不染——别摆出那副傻笑脸了，快去多赚点扭曲碎片回来！"
+
+msgid "Ehehe… whenever you come over to talk to me, my chest feels all warm and fluttery~ Can I stay by your side on this floating island forever?"
+msgstr "诶嘿嘿……每次你走过来找我说话，心里就暖呼呼又扑通扑通的~ 我可以一直留在这座浮空岛上陪在你身边吗？"
+
+msgid "Um, living up here above the clouds feels like a fairy tale! I'm still a little shy, b-but I'll work super hard for you!"
+msgstr "那个，住在这云端之上就像童话故事一样呢！虽然人家还有点害羞，但、但我一定会超努力为你干活的！"
+
+msgid "Noelle (Head Maid)"
+msgstr "诺艾尔（女仆长）"
+
+msgid "Oh my… what a wondrous sky sanctuary! From today on, please leave your meals, quarters, and care to me, Master."
+msgstr "哎呀……真是座如梦似幻的云端圣所！从今天起，膳食、起居与贴身照料就请放心交给我吧，主人。"
+
+msgid "Reina (Tsundere Maid)"
+msgstr "蕾娜（傲娇女仆）"
+
+msgid "H-hey! Kidnapping people up into the clouds with a glowing balloon?! …F-fine, since this place is actually super cozy, I'll serve as your maid—just don't get cocky!"
+msgstr "喂、喂！用发光大气球把人直接拐到云端上是什么操作啊？！……好、好吧，看在这座岛确实舒服得离谱的份上，我就勉为其难给你当女仆——可不准得意忘形！"
+
+msgid "Lilia (Attendant Maid)"
+msgstr "莉莉娅（贴身女仆）"
+
+msgid "Eek… I'm floating above the clouds! And these maid clothes are so soft… I'll do my very best to look after you!"
+msgstr "呀……真的浮在云海上面了！而且身上这套女仆裙好软好舒服……我会拼尽全力照顾好您的！"
+
+msgid "Flora (Cloud Gardener)"
+msgstr "芙洛拉（云端花匠）"
+
+msgid "The sunlight up here is so gentle and pure! Let me tend the greenhouse—I'll grow the sweetest fruits and herbs for you!"
+msgstr "这里的阳光好温柔好纯净呀！温室就交给我来打理吧——我一定会为您种出最香甜的蔬果和草药！"
+
+msgid "Iris (Starlight Herbalist)"
+msgstr "伊莉丝（星露草药师）"
+
+msgid "What extraordinary soil and crisp air. Your sanctuary greenhouse will flourish in no time under my care."
+msgstr "多么难得的清冽空气与沃土。交由我照料，您的空岛大温室很快就会枝繁叶茂、硕果累累。"
+
+msgid "Mira (Workshop Prodigy)"
+msgstr "米拉（工坊天才）"
+
+msgid "Whoa, that dimensional Fulton rig was wild tech! Hmph, don't expect me to praise you—just point me to the workshop so I can build something even cooler!"
+msgstr "哇，刚才那套次元富尔顿牵引装置的黑科技也太酷了吧！哼，可别指望我夸你——快带我去工坊，我要造出更厉害的东西！"
+
+msgid "Claire (Cyber Artificer)"
+msgstr "克莱尔（赛博构装师）"
+
+msgid "Warp-field remodeling… fascinating! Leave the ammunition, batteries, and shard research to me—you won't be disappointed."
+msgstr "扭曲力场重塑技术……真是令人着迷！弹药、电池与碎片研发就请交给我吧，绝不会让您失望。"
+
+msgid "Sera (Rift Huntress)"
+msgstr "塞拉（裂隙女猎手）"
+
+msgid "Tch, caught off guard by a sky balloon… Alright, you win. Point me at a dispatch sector and I'll clear it cleaner than anyone down there."
+msgstr "切，居然大意中了升空气球的招……行吧，算你赢了。给我指个派遣片区，我保证清得比底下那帮人利索十倍。"
+
+msgid "Reporting for sanctuary maid duty! Everything up here feels like a dream!"
+msgstr "空岛女仆报到！上面的一切简直像做梦一样美好！"
+
+msgid "Such a peaceful sky garden… I'd love to help tend the crops for you!"
+msgstr "多么宁静的空中花园……我很乐意帮您照料作物！"
+
+msgid "Not bad for a floating hideout! Let me at the workbench—I'll keep your ammo bins overflowing!"
+msgstr "这浮空秘密基地还真不赖嘛！工作台让给我——保证让你的弹药箱满得溢出来！"
+
+msgid "Ready for background dispatch whenever you say the word, Commander!"
+msgstr "随时待命执行后台派遣任务，指挥官！"
+
+msgid "Sky Island Beauty"
+msgstr "空岛美少女"
+
+msgid "[Fulton Astral Remodeling] Captive \"%s\" passed through the sky veil and arrived as loyal Sky Island resident %s! (Auto-assigned: %s)"
+msgstr "[富尔顿星界重塑] 俘虏「%s」穿越高空扭曲帷幕，已重塑为忠心耿耿的空岛美少女 %s 抵达圣所！（已自动上岗：%s）"
+
+msgid "Stranger"
+msgstr "陌生人"
+
+msgid "You need to establish your Sky Island home first before deploying the Fulton extractor."
+msgstr "部署扭曲富尔顿回收仪之前，请先确立你的空岛家园坐标。"
+
+msgid "No extractable NPCs found within %d tiles."
+msgstr "周围 %d 格范围内没有发现可富尔顿回收的目标 NPC。"
+
+msgid "No unremodeled NPCs found within %d tiles on the Sky Island."
+msgstr "空岛周围 %d 格内没有发现尚未星界重塑的废土 NPC。"
+
+msgid "Warp Fulton Extractor — Lock On Surface Target"
+msgstr "扭曲富尔顿回收仪 — 锁定地表目标"
+
+msgid "Warp Fulton Extractor — Astral Remodel Island NPC"
+msgstr "扭曲富尔顿回收仪 — 原地星界重塑空岛 NPC"
+
+msgid "Select any nearby NPC (hostile raiders included!) to Fulton-extract them into the clouds. Upon returning home, they will arrive remodeled as a loyal Sky Island beauty!"
+msgstr "选择附近任意 NPC（包括红名强盗！）发射富尔顿气球将其拽入云端。等你返回空岛后，他们将被星界重塑为忠心耿耿的空岛美少女！"
+
+msgid "Select a wasteland NPC on your island to immediately remodel them into a loyal Sky Island beauty (preserving their best skills and trust)!"
+msgstr "选择岛上一名废土风格 NPC 立即发动星界重塑，将其转化为忠心耿耿的空岛美少女（完整保留其最高技能与已有信赖度）！"
+
+msgid "Ally"
+msgstr "盟友"
+
+msgid "Hostile"
+msgstr "敌对"
+
+msgid "Neutral"
+msgstr "中立"
+
+msgid "[%d tiles] %s (%s)"
+msgstr "[距离 %d 格] %s（%s）"
+
+msgid "Fulton extraction cancelled."
+msgstr "已取消富尔顿回收。"
+
+msgid "Not enough open space nearby to complete Astral Remodeling! Queued for next arrival."
+msgstr "附近空地不足，暂无法当场完成星界重塑！已转入待交付队列，稍后自动抵达。"
+
+msgid "WHOOSH! A violet warp balloon unfurls and yanks %s skyward into the clouds! (Captives queued for Astral Remodeling: %d)"
+msgstr "嗖——！紫罗兰色扭曲气球轰然展开，瞬间将 %s 呼啸拽入云端裂隙！（等待星界重塑的俘虏：%d 人）"
