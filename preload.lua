@@ -237,6 +237,10 @@ game.iuse_functions["SKYISLAND_IMPRINT_CVD_PANEL"] = {
   use = function(params) return mod.use_imprint_cvd_panel(params.user, params.item, params.pos) end
 }
 
+game.iuse_functions["SKYISLAND_FULTON_EXTRACTOR"] = {
+  use = function(params) return mod.use_fulton_extractor(params.user, params.item, params.pos) end
+}
+
 -- Register hooks
 game.add_hook("on_game_started", function(...)
   return mod.on_game_started(...)

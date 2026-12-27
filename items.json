@@ -2347,5 +2347,21 @@
     "fun": 20,
     "spoils_in": "14 days",
     "flags": [ "EATEN_HOT" ]
+  },
+  {
+    "id": "skyisland_fulton_extractor",
+    "type": "TOOL",
+    "name": {
+      "str": "warp Fulton extractor"
+    },
+    "description": "A compact sky-island recovery harness packed with a violet dimensional balloon and astral remodeling matrix. Activate within 15 tiles of any surface NPC—even hostile raiders—to Fulton-extract them straight up to your Sky Island! Passing through the high-altitude warp veil automatically remodels every captive into a loyal, well-dressed Sky Island beauty ready for workstation duty. Can also be used at home to remodel existing wasteland allies.",
+    "weight": "450 g",
+    "volume": "500 ml",
+    "looks_like": "skyisland_animal_teleporter",
+    "material": [ "alien_resin" ],
+    "symbol": "^",
+    "color": "pink",
+    "flags": [ "TRADER_AVOID", "UNBREAKABLE" ],
+    "use_action": "SKYISLAND_FULTON_EXTRACTOR"
   }
 ]

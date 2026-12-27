@@ -1744,6 +1744,9 @@ function teleport.resurrect_at_home(storage, missions, warp_sickness)
   -- Re-ensure the player wears their unlocked Secure Container storage aura
   secure_container.sync_aura(player, storage)
 
+  -- Any Fulton balloons already launched into the sky before death still arrive safely at home!
+  island_residents.deliver_fulton_recruits(storage)
+
   gapi.add_msg(locale.gettext("You respawn at home, naked and wounded!"))
   if (storage.last_death_secure_saved or 0) > 0 then
     gapi.add_msg(string.format(

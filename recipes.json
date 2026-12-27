@@ -4831,5 +4831,42 @@
     "flags": [
       "BLIND_EASY"
     ]
+  },
+  {
+    "result": "skyisland_fulton_extractor",
+    "type": "recipe",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_ITEMS",
+    "skill_used": "survival",
+    "difficulty": 0,
+    "time": "2 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [
+      [
+        [
+          "skyisland_fakeitem_heart",
+          -1
+        ]
+      ]
+    ],
+    "//": "MGS5-style Fulton NPC extractor that remodels captives into loyal Sky Island beauties",
+    "components": [
+      [
+        [
+          "skyisland_warp_shard",
+          3
+        ]
+      ],
+      [
+        [
+          "skyisland_material_token",
+          30
+        ]
+      ]
+    ],
+    "flags": [
+      "BLIND_EASY"
+    ]
   }
 ]
