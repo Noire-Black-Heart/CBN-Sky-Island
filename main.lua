@@ -532,10 +532,6 @@ mod.use_imprint_cvd_panel = function(who, item, pos)
   return iuse.imprint_cvd_panel(who, item, pos)
 end
 
-mod.use_fulton_extractor = function(who, item, pos)
-  return island_residents.use_fulton_extractor(who, item, pos, storage)
-end
-
 -- Game started hook - initialize for new games only
 mod.on_game_started = function()
   -- Reset to defaults for new game
@@ -578,7 +574,7 @@ mod.on_game_load = function()
   secure_container.sync_aura(gapi.get_avatar(), storage)
   landing_abilities.cleanup_temporary_mutations(gapi.get_avatar(), false)
   island_env.sync_all(storage)
-  island_residents.deliver_fulton_recruits(storage)
+  island_residents.on_island_arrival(storage)
 
   if storage.is_away_from_home then
     gapi.add_msg(locale.gettext("Resuming expedition..."))
@@ -701,14 +697,10 @@ mod.on_dialogue_end = function(params)
   return island_residents.on_dialogue_end(params, storage)
 end
 
--- Tranquilizer pistol hit hook: non-lethal sedation & sleep induction for hostile NPC capture
-mod.on_creature_attacked_by_character = function(params)
-  return island_residents.on_creature_attacked_by_character(params, storage)
-end
-
--- Mapgen postprocess hook: place rare mutated monster-girl NPCs in matching expedition landmarks
-mod.on_mapgen_postprocess = function(params)
-  return island_residents.on_mapgen_postprocess(params, storage)
+-- Expose clean extension APIs for optional companion add-on mods
+mod.residents = island_residents
+mod.get_storage = function()
+  return storage
 end
 
 -- Register conditional specialty merchant services for loaded major BN mods

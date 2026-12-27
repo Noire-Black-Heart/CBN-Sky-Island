@@ -481,12 +481,5 @@
     "name": {
       "str": "Unlock Challenge Mode"
     }
-  },
-  {
-    "type": "item_action",
-    "id": "SKYISLAND_FULTON_EXTRACTOR",
-    "name": {
-      "str": "Deploy Warp Fulton Extractor"
-    }
   }
 ]

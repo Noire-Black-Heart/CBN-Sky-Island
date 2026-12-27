@@ -6767,3 +6767,15 @@ msgstr "[静默麻醉] %s 晃了晃身子，眼皮一沉当场瘫倒陷入深度
 
 msgid "[Tranquilizer] A warp dart hits %s! Their eyelids grow heavy and steps stumble… (Sedation 1/2 — 1 more dart to knock out!)"
 msgstr "[静默麻醉] 跃迁麻醉镖命中了 %s！对方眼皮发沉、脚步踉跄……（麻醉进度 1/2 —— 再补 1 针即可放倒！）"
+
+msgid "Each workstation role stores its output in a separate bin so you can claim supplies right where you organize them.\n%s"
+msgstr "每个岗位均独立分箱收纳，方便你按需定点领取整理。\n%s"
+
+msgid "Claim All %d Bins at Once (%d stacks / %d items)"
+msgstr "一键领取全部 %d 个储藏箱（%d 叠 / %d 件）"
+
+msgid "Withdraws every pending item from all resident storage bins into your inventory at once."
+msgstr "一次性将全部居民储藏箱的待领物资全部提取至背包。"
+
+msgid "Residents: %d | Prosperity Output: +%d%% | Extraction Tokens: +%d%%\nWorkstations — Maid/Butler: %d | Gardener: %d (Greenhouse Lv.%d) | Technician: %d | Dispatcher: %d (Active: %d)\nStorage Bins — %s (Total: %d items / %d stacks)"
+msgstr "空岛居民：%d | 繁荣度产出加成：+%d%% | 远征撤离代币加成：+%d%%\n岗位分布 — 女仆/管家：%d | 园丁：%d（温室 Lv.%d）| 技师：%d | 派遣员：%d（执行中：%d）\n分类储藏 — %s（总计：%d 件 / %d 叠）"

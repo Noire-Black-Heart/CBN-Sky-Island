@@ -237,10 +237,6 @@ game.iuse_functions["SKYISLAND_IMPRINT_CVD_PANEL"] = {
   use = function(params) return mod.use_imprint_cvd_panel(params.user, params.item, params.pos) end
 }
 
-game.iuse_functions["SKYISLAND_FULTON_EXTRACTOR"] = {
-  use = function(params) return mod.use_fulton_extractor(params.user, params.item, params.pos) end
-}
-
 -- Register hooks
 game.add_hook("on_game_started", function(...)
   return mod.on_game_started(...)
@@ -276,14 +272,6 @@ end)
 
 game.add_hook("on_dialogue_end", function(...)
   return mod.on_dialogue_end(...)
-end)
-
-game.add_hook("on_creature_attacked_by_character", function(...)
-  return mod.on_creature_attacked_by_character(...)
-end)
-
-game.add_hook("on_mapgen_postprocess", function(...)
-  return mod.on_mapgen_postprocess(...)
 end)
 
 -- Register Action Menu entry for quick Secure Container access
