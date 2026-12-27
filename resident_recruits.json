@@ -269,5 +269,207 @@
     "mission": 7,
     "chat": "TALK_FRIEND",
     "faction": "your_followers"
+  },
+  {
+    "type": "npc_class",
+    "id": "NC_SKYISLAND_BODY_SHELL",
+    "name": { "str": "Sky Island Resident" },
+    "job_description": "I've settled into a new life above the clouds on your Sky Island.",
+    "common": false,
+    "worn_override": "NC_SKYISLAND_EMPTY_gear",
+    "carry_override": "NC_SKYISLAND_EMPTY_gear",
+    "weapon_override": "NC_SKYISLAND_EMPTY_gear",
+    "traits": [],
+    "skills": []
+  },
+  {
+    "type": "npc",
+    "id": "skyisland_fulton_body_shell",
+    "gender": "female",
+    "class": "NC_SKYISLAND_BODY_SHELL",
+    "attitude": 0,
+    "mission": 7,
+    "chat": "TALK_FRIEND",
+    "faction": "your_followers"
+  },
+  {
+    "type": "item_group",
+    "id": "NC_SKYISLAND_WILD_BEE_worn",
+    "subtype": "collection",
+    "entries": [
+      { "item": "sundress", "prob": 100 },
+      { "item": "stockings", "prob": 100 },
+      { "item": "dress_shoes", "prob": 100 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "NC_SKYISLAND_WILD_COW_worn",
+    "subtype": "collection",
+    "entries": [
+      { "item": "sundress", "prob": 100 },
+      { "item": "stockings", "prob": 100 },
+      { "item": "boots_combat", "prob": 100 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "NC_SKYISLAND_WILD_SPIDER_worn",
+    "subtype": "collection",
+    "entries": [
+      { "item": "dress", "prob": 100 },
+      { "item": "tights", "prob": 100 },
+      { "item": "dress_shoes", "prob": 100 },
+      { "item": "gloves_liner", "prob": 100 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "id": "NC_SKYISLAND_WILD_SLIME_worn",
+    "subtype": "collection",
+    "entries": [
+      { "item": "sweater", "prob": 100 },
+      { "item": "skirt", "prob": 100 },
+      { "item": "stockings", "prob": 100 }
+    ]
+  },
+  {
+    "type": "npc_class",
+    "id": "NC_SKYISLAND_WILD_BEE",
+    "name": { "str": "Hive Queen Bee-Girl" },
+    "job_description": "I tend golden honeycombs and fiercely guard my hive's royal nectar.",
+    "common": false,
+    "bonus_dex": { "rng": [ 2, 4 ] },
+    "bonus_per": { "rng": [ 2, 4 ] },
+    "worn_override": "NC_SKYISLAND_WILD_BEE_worn",
+    "carry_override": "NC_SKYISLAND_EMPTY_gear",
+    "weapon_override": "NC_SKYISLAND_EMPTY_gear",
+    "traits": [
+      [ "PRETTY", 100 ],
+      [ "BEE", 100 ],
+      [ "WINGS_INSECT", 100 ],
+      [ "ANTENNAE", 100 ]
+    ],
+    "skills": [
+      { "skill": "survival", "level": { "rng": [ 6, 8 ] } },
+      { "skill": "cooking", "level": { "rng": [ 5, 7 ] } },
+      { "skill": "dodge", "level": { "rng": [ 5, 7 ] } }
+    ]
+  },
+  {
+    "type": "npc_class",
+    "id": "NC_SKYISLAND_WILD_COW",
+    "name": { "str": "Pasture Dairy Cow-Girl" },
+    "job_description": "I'm a gentle cow-girl who produces rich, fresh sanctuary milk every day.",
+    "common": false,
+    "bonus_str": { "rng": [ 2, 4 ] },
+    "bonus_int": { "rng": [ 1, 2 ] },
+    "worn_override": "NC_SKYISLAND_WILD_COW_worn",
+    "carry_override": "NC_SKYISLAND_EMPTY_gear",
+    "weapon_override": "NC_SKYISLAND_EMPTY_gear",
+    "traits": [
+      [ "PRETTY", 100 ],
+      [ "THRESH_CATTLE", 100 ],
+      [ "HORNS", 100 ],
+      [ "TAIL_CATTLE", 100 ]
+    ],
+    "skills": [
+      { "skill": "cooking", "level": { "rng": [ 6, 8 ] } },
+      { "skill": "survival", "level": { "rng": [ 5, 7 ] } },
+      { "skill": "firstaid", "level": { "rng": [ 4, 6 ] } }
+    ]
+  },
+  {
+    "type": "npc_class",
+    "id": "NC_SKYISLAND_WILD_SPIDER",
+    "name": { "str": "Arachne Silk-Weaver" },
+    "job_description": "I spin luminous, razor-strong silk thread and fine fabrics.",
+    "common": false,
+    "bonus_dex": { "rng": [ 3, 5 ] },
+    "bonus_per": { "rng": [ 2, 4 ] },
+    "worn_override": "NC_SKYISLAND_WILD_SPIDER_worn",
+    "carry_override": "NC_SKYISLAND_EMPTY_gear",
+    "weapon_override": "NC_SKYISLAND_EMPTY_gear",
+    "traits": [
+      [ "PRETTY", 100 ],
+      [ "THRESH_SPIDER", 100 ],
+      [ "WEB_WEAVER", 100 ],
+      [ "WEB_WALKER", 100 ]
+    ],
+    "skills": [
+      { "skill": "tailor", "level": { "rng": [ 7, 9 ] } },
+      { "skill": "fabrication", "level": { "rng": [ 5, 7 ] } },
+      { "skill": "dodge", "level": { "rng": [ 6, 8 ] } }
+    ]
+  },
+  {
+    "type": "npc_class",
+    "id": "NC_SKYISLAND_WILD_SLIME",
+    "name": { "str": "Alchemical Slime-Girl" },
+    "job_description": "My translucent jelly body distills pure slime gel and mutagenic reagents!",
+    "common": false,
+    "bonus_int": { "rng": [ 3, 5 ] },
+    "bonus_dex": { "rng": [ 2, 3 ] },
+    "worn_override": "NC_SKYISLAND_WILD_SLIME_worn",
+    "carry_override": "NC_SKYISLAND_EMPTY_gear",
+    "weapon_override": "NC_SKYISLAND_EMPTY_gear",
+    "traits": [
+      [ "PRETTY", 100 ],
+      [ "THRESH_SLIME", 100 ],
+      [ "SLIME_HANDS", 100 ]
+    ],
+    "skills": [
+      { "skill": "electronics", "level": { "rng": [ 5, 7 ] } },
+      { "skill": "firstaid", "level": { "rng": [ 6, 8 ] } },
+      { "skill": "cooking", "level": { "rng": [ 5, 7 ] } }
+    ]
+  },
+  {
+    "type": "npc",
+    "id": "skyisland_wild_bee_girl",
+    "name_unique": "Melissa",
+    "name_suffix": "Hive Princess",
+    "gender": "female",
+    "class": "NC_SKYISLAND_WILD_BEE",
+    "attitude": 8,
+    "mission": 7,
+    "chat": "TALK_DONE",
+    "faction": "apis_hive"
+  },
+  {
+    "type": "npc",
+    "id": "skyisland_wild_cow_girl",
+    "name_unique": "Milka",
+    "name_suffix": "Dairy Maid",
+    "gender": "female",
+    "class": "NC_SKYISLAND_WILD_COW",
+    "attitude": 0,
+    "mission": 7,
+    "chat": "TALK_STRANGER_FRIENDLY",
+    "faction": "no_faction"
+  },
+  {
+    "type": "npc",
+    "id": "skyisland_wild_spider_girl",
+    "name_unique": "Arachne",
+    "name_suffix": "Silk Weaver",
+    "gender": "female",
+    "class": "NC_SKYISLAND_WILD_SPIDER",
+    "attitude": 8,
+    "mission": 7,
+    "chat": "TALK_DONE",
+    "faction": "no_faction"
+  },
+  {
+    "type": "npc",
+    "id": "skyisland_wild_slime_girl",
+    "name_unique": "Lulu",
+    "name_suffix": "Slime Girl",
+    "gender": "female",
+    "class": "NC_SKYISLAND_WILD_SLIME",
+    "attitude": 8,
+    "mission": 7,
+    "chat": "TALK_DONE",
+    "faction": "no_faction"
   }
 ]

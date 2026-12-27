@@ -278,6 +278,14 @@ game.add_hook("on_dialogue_end", function(...)
   return mod.on_dialogue_end(...)
 end)
 
+game.add_hook("on_creature_attacked_by_character", function(...)
+  return mod.on_creature_attacked_by_character(...)
+end)
+
+game.add_hook("on_mapgen_postprocess", function(...)
+  return mod.on_mapgen_postprocess(...)
+end)
+
 -- Register Action Menu entry for quick Secure Container access
 if type(gapi.register_action_menu_entry) == "function" then
   gapi.register_action_menu_entry({

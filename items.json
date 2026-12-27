@@ -2354,7 +2354,7 @@
     "name": {
       "str": "warp Fulton extractor"
     },
-    "description": "A compact sky-island recovery harness packed with a violet dimensional balloon and astral remodeling matrix. Activate within 15 tiles of any surface NPC—even hostile raiders—to Fulton-extract them straight up to your Sky Island! Passing through the high-altitude warp veil automatically remodels every captive into a loyal, well-dressed Sky Island beauty ready for workstation duty. Can also be used at home to remodel existing wasteland allies.",
+    "description": "A compact sky-island recovery harness packed with a violet dimensional balloon, neural conditioning matrix, and body-preservation beacon. Activate within 15 tiles of a surface NPC: hostile targets must first be knocked out with the Sky Island Tranquilizer Pistol before they can be extracted (then conditioned into loyal maids—either keeping their original body & mutations or remodeling into a Sky Island beauty). Friendly or neutral targets can be invited straight to the island with their original body, gear, skills, and mutations intact!",
     "weight": "450 g",
     "volume": "500 ml",
     "looks_like": "skyisland_animal_teleporter",
@@ -2363,5 +2363,61 @@
     "color": "pink",
     "flags": [ "TRADER_AVOID", "UNBREAKABLE" ],
     "use_action": "SKYISLAND_FULTON_EXTRACTOR"
+  },
+  {
+    "id": "skyisland_tranq",
+    "type": "ammunition_type",
+    "name": "warp tranquilizer dart",
+    "default": "skyisland_tranq_dart"
+  },
+  {
+    "id": "skyisland_tranq_dart",
+    "type": "AMMO",
+    "name": {
+      "str": "warp tranquilizer dart"
+    },
+    "description": "A feather-light non-lethal dart filled with shimmering violet warp-sedative. Deals negligible physical harm while rapidly inducing deep sleep on hostile NPCs so they can be safely Fulton-extracted to your Sky Island.",
+    "weight": "4 g",
+    "volume": "40 ml",
+    "price": "5 USD",
+    "price_postapoc": "2 USD",
+    "material": [ "plastic", "steel" ],
+    "symbol": "=",
+    "color": "cyan",
+    "count": 10,
+    "stack_size": 20,
+    "ammo_type": "skyisland_tranq",
+    "range": 18,
+    "damage": { "damage_type": "stab", "amount": 1, "armor_penetration": 0 },
+    "dispersion": 45,
+    "loudness": 0,
+    "effects": [ "NEVER_MISFIRES", "NOGIB", "NO_ITEM_DAMAGE" ]
+  },
+  {
+    "id": "skyisland_tranq_pistol",
+    "type": "GUN",
+    "name": {
+      "str": "warp tranquilizer pistol"
+    },
+    "description": "A whisper-quiet, MGS-inspired pneumatic tranquilizer sidearm tuned with Sky Island stasis energy. Fires non-lethal warp tranquilizer darts from an internal 8-dart chamber. Two hits (or a close-range / surprise shot) put hostile NPCs—including rare mutated guardians—into a deep sleep ready for Fulton extraction.",
+    "weight": "720 g",
+    "volume": "550 ml",
+    "price": "450 USD",
+    "price_postapoc": "40 USD",
+    "material": [ "steel", "plastic" ],
+    "symbol": "(",
+    "color": "cyan",
+    "looks_like": "glock_19",
+    "skill": "pistol",
+    "ammo": [ "skyisland_tranq" ],
+    "range": 6,
+    "ranged_damage": { "damage_type": "stab", "amount": 0 },
+    "dispersion": 85,
+    "sight_dispersion": 45,
+    "durability": 10,
+    "loudness": 0,
+    "clip_size": 8,
+    "reload": 80,
+    "flags": [ "NEVER_JAMS", "WATERPROOF_GUN", "RELOAD_ONE", "TRADER_AVOID" ]
   }
 ]

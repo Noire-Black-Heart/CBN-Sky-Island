@@ -6464,3 +6464,306 @@ msgstr "附近空地不足，暂无法当场完成星界重塑！已转入待交
 
 msgid "WHOOSH! A violet warp balloon unfurls and yanks %s skyward into the clouds! (Captives queued for Astral Remodeling: %d)"
 msgstr "嗖——！紫罗兰色扭曲气球轰然展开，瞬间将 %s 呼啸拽入云端裂隙！（等待星界重塑的俘虏：%d 人）"
+
+msgid "[Mutation Specialty] Let's check on your special harvest today."
+msgstr "[变异特产] 来看看你今天的专属特产采集吧。"
+
+msgid "*flutters her translucent wings with a warm, sweet buzz, holding out a tiny golden spoon gleaming with fresh amber nectar. \"The cloud blossoms up here make my honey taste ten times sweeter than down in the wasteland~ Go on, Master, open up and taste a drop! The rest of the honeycombs and royal jelly are safely sealed in the Specialty Vault for you.\""
+msgstr "*发出轻柔香甜的嗡鸣、扇动着半透明的薄翼，捏起一把缀满琥珀色新鲜蜜露的小金勺递到你唇边。“云海上的花蜜让我的蜂蜜比废土下面甜上十倍呢~ 来嘛主人，张嘴先尝一口！剩下的蜂巢和蜂王浆我都封好放进变异特产储藏柜啦。”"
+
+msgid "*blushes crimson up to the tips of her horns, her tail swishing bashfully behind her as she hugs a chilled glass carafe against her chest. \"M-Master, don't stare so intently…! It's fresh from this morning's milking, still rich and warm! I've stored all the milk, butter, and cheese in the Specialty Vault—p-please drink plenty, okay?\""
+msgstr "*一路脸红到双角尖端，身后的牛尾羞怯地轻轻摆动着，怀里紧紧抱着一壶刚冰镇好的玻璃奶瓶贴在胸前。“主、主人，别一直盯着人家看啦……！这是今早刚挤出来的新鲜牛奶，又香又暖和！剩下的生奶、黄油和奶酪我都放进变异特产储藏柜了——请、请一定要多喝一点哦？”"
+
+msgid "*giggles softly, spooling a shimmering silver strand of silk gracefully between her fingertips. \"My silk is lighter than cotton and stronger than steel wire~ I've been weaving thread, cordage, and reinforced fabric into the Specialty Vault whenever I have a spare moment. Say the word if you'd like me to wrap *you* up next, fufu.\""
+msgstr "*轻声掩唇浅笑，指尖优雅地绕着一缕泛着银辉的晶莹蛛丝。“我的蛛丝比棉絮还轻，却比钢丝还韧哦~ 一有空我就把纺好的丝线、长绳和加固布料全收进变异特产储藏柜里了。要是主人哪天想被我亲手缠起来的话，随时开口就行，呵呵。”"
+
+msgid "*bounces playfully with a soft, translucent wobble, poking your cheek with a cool, glossy fingertip. \"Boing~ Being up in this pure sky air keeps my gel super clear and bouncy! I already distilled fresh slime gel and rare mutagenic essence into the Specialty Vault—want a squishy hug as a bonus?\""
+msgstr "*带着果冻般晶莹软弹的晃动调皮地蹦了蹦，用凉丝丝滑溜溜的指尖戳了戳你的脸颊。“duang~ 云端纯净的空气让我的凝胶变得超级清澈Q弹！刚提纯好的史莱姆凝胶和稀有突变精华全放进变异特产储藏柜啦——要不要顺便领一个软绵绵的抱抱当附赠奖励？”"
+
+msgid "*smiles gently as tiny blossoms sway in her hair, filling the air with crisp orchard fragrance. \"The sunlight above the clouds agrees wonderfully with me. I've gathered fresh berries and soothing herbs straight into the Specialty Vault for you.\""
+msgstr "*发间细小的花朵随风轻颤，微笑着散发出清甜的果园幽香。“云海之上的阳光真是太适合我了。刚结出的新鲜浆果和舒缓草药都已经收进变异特产储藏柜里啦。”"
+
+msgid "*fluffs her soft feathers proudly with a bright smile. \"Nothing beats stretching my wings above the cloud sea! I've tucked fresh eggs and pristine feathers into the Specialty Vault for you—come grab them whenever you need!\""
+msgstr "*得意地抖了抖蓬松柔软的羽翼，露出明媚的笑容。“没什么比在云海之上舒展双翼更痛快的事啦！新鲜的蛋和最漂亮的羽毛我都藏进变异特产储藏柜里了，什么时候要用尽管去拿！”"
+
+msgid "[Claim Specialty Vault] Hand over all stored mutation specialty goods!"
+msgstr "[领取变异特产储藏柜] 把囤着的全部变异特产交给我吧！"
+
+msgid "Pat her head gently and thank her for the hard work."
+msgstr "轻轻摸摸她的头，夸她辛苦了。"
+
+msgid "Here you go—every jar, bottle, and bundle fresh from the Mutation Specialty Vault! Let me know when you want more~"
+msgstr "给您——变异特产储藏柜里的每一罐、每一瓶和每一捆新鲜特产都在这儿啦！什么时候想要更多再叫我哦~"
+
+msgid "Thanks, you're a treasure."
+msgstr "谢啦，你真是个大宝贝。"
+
+msgid "Drowsy"
+msgstr "微困"
+
+msgid "Heavy Eyelids"
+msgstr "眼皮沉重"
+
+msgid "Succumbing to Sedation"
+msgstr "深度困倦"
+
+msgid "A non-lethal warp sedative is dulling their reflexes."
+msgstr "非致命跃迁麻醉剂正在迟钝其神经反应。"
+
+msgid "The tranquilizer is spreading fast; their steps are unsteady and sluggish."
+msgstr "麻醉药效迅速蔓延，脚步已经开始发飘迟缓。"
+
+msgid "Overwhelming drowsiness is dragging them down into deep sleep."
+msgstr "排山倒海的睡意正将其拖入深度昏睡。"
+
+msgid "Tranquilized (Zzz)"
+msgstr "深度麻醉（Zzz）"
+
+msgid "Fast asleep under the Sky Island's non-lethal warp tranquilizer. Completely unable to resist Fulton extraction!"
+msgstr "在空岛非致命跃迁麻醉剂的作用下沉沉入睡，完全失去抵抗能力，随时可进行富尔顿回收！"
+
+msgid "A warm wave of sedation pulls you into deep sleep."
+msgstr "一阵温暖的麻醉浪潮将你拉入沉睡。"
+
+msgid "The tranquilizer wears off."
+msgstr "麻醉药效渐渐消退了。"
+
+msgid "A compact sky-island recovery harness packed with a violet dimensional balloon, neural conditioning matrix, and body-preservation beacon. Activate within 15 tiles of a surface NPC: hostile targets must first be knocked out with the Sky Island Tranquilizer Pistol before they can be extracted (then conditioned into loyal maids—either keeping their original body & mutations or remodeling into a Sky Island beauty). Friendly or neutral targets can be invited straight to the island with their original body, gear, skills, and mutations intact!"
+msgstr "一套紧凑型空岛高空回收背带，内置紫罗兰次元气球、神经调教矩阵与本体保全信标。在地表 NPC 周围 15 格内激活即可使用：敌对目标需先用空岛静默麻醉手枪放倒（Zzz）后方可吊回（回岛后可恶堕调教为忠心女仆——既可保留其本体与全部变异，也可重塑为全新空岛美少女）；友好或中立目标则可直接邀请直传本体至空岛，1:1 完整保留其原本外貌、装备、技能与全部变异！"
+
+msgid "warp tranquilizer dart"
+msgstr "跃迁麻醉镖"
+
+msgid "A feather-light non-lethal dart filled with shimmering violet warp-sedative. Deals negligible physical harm while rapidly inducing deep sleep on hostile NPCs so they can be safely Fulton-extracted to your Sky Island."
+msgstr "轻若鸿毛的非致命麻醉飞镖，内注泛着微光的紫罗兰跃迁镇静剂。物理伤害微乎其微，却能迅速令敌对 NPC 陷入深度昏睡（Zzz），方便安全地用富尔顿装置回收到空岛。"
+
+msgid "warp tranquilizer pistol"
+msgstr "空岛静默麻醉手枪"
+
+msgid "A whisper-quiet, MGS-inspired pneumatic tranquilizer sidearm tuned with Sky Island stasis energy. Fires non-lethal warp tranquilizer darts from an internal 8-dart chamber. Two hits (or a close-range / surprise shot) put hostile NPCs—including rare mutated guardians—into a deep sleep ready for Fulton extraction."
+msgstr "一把近乎无声、受合金装备启发的空岛气动麻醉手枪，内置 8 发弹仓，无需额外弹匣即可发射非致命跃迁麻醉镖。命中两针（或 4 格内近距离精准命中一针）即可令敌对 NPC——包括稀有的变异守护魔物娘——当场陷入深度昏睡，任你用富尔顿装置安全带回空岛。"
+
+msgid "Sky Island Resident"
+msgstr "空岛居民"
+
+msgid "I've settled into a new life above the clouds on your Sky Island."
+msgstr "我已经在你的云端空岛上安顿好、开始了新生活。"
+
+msgid "Hive Queen Bee-Girl"
+msgstr "蜂巢女王·蜜蜂娘"
+
+msgid "I tend golden honeycombs and fiercely guard my hive's royal nectar."
+msgstr "我照料着金灿灿的蜂巢，寸步不离地守护着蜂群的御用蜜露。"
+
+msgid "Pasture Dairy Cow-Girl"
+msgstr "牧场奶牛娘"
+
+msgid "I'm a gentle cow-girl who produces rich, fresh sanctuary milk every day."
+msgstr "我是性情温顺的奶牛娘，每天都能产出香浓醇厚的新鲜牛奶哦。"
+
+msgid "Arachne Silk-Weaver"
+msgstr "织丝蛛娘"
+
+msgid "I spin luminous, razor-strong silk thread and fine fabrics."
+msgstr "我能吐出泛着微光、柔韧如钢的高级蛛丝与精致布料。"
+
+msgid "Alchemical Slime-Girl"
+msgstr "炼金史莱姆娘"
+
+msgid "My translucent jelly body distills pure slime gel and mutagenic reagents!"
+msgstr "我半透明的果冻身躯可以提纯高纯度史莱姆凝胶和突变试剂哦！"
+
+msgid "Melissa"
+msgstr "梅莉莎"
+
+msgid "Hive Princess"
+msgstr "蜂巢公主"
+
+msgid "Milka"
+msgstr "米尔卡"
+
+msgid "Dairy Maid"
+msgstr "牧场奶牛娘"
+
+msgid "Arachne"
+msgstr "阿拉克涅"
+
+msgid "Silk Weaver"
+msgstr "织丝蛛娘"
+
+msgid "Lulu"
+msgstr "露露"
+
+msgid "Slime Girl"
+msgstr "史莱姆娘"
+
+msgid "Mutation Specialty Vault (Honey, Milk, Silk & Gel)"
+msgstr "变异特产储藏柜（蜂蜜、鲜奶、蛛丝与凝胶）"
+
+msgid "Specialty Vault"
+msgstr "变异特产柜"
+
+msgid "Stores unique biological harvests produced by mutated and monster-girl residents (honey, royal jelly, fresh milk, cheese, spider silk, slime gel, berries, and eggs).\n\nCurrently empty."
+msgstr "存放空岛变异居民与魔物娘产出的专属生物特产（蜂蜜、蜂王浆、新鲜生奶、奶酪、蛛丝、史莱姆凝胶、浆果与禽蛋）。\n\n当前为空。"
+
+msgid "Bee-Girl"
+msgstr "蜜蜂娘"
+
+msgid "Honey, Honeycombs, Wax & rare Royal Jelly"
+msgstr "蜂蜜、蜂巢、蜂蜡与稀有蜂王浆"
+
+msgid "Cow-Girl"
+msgstr "奶牛娘"
+
+msgid "Fresh Raw Milk, Butter & Cheese"
+msgstr "新鲜生奶、黄油与奶酪"
+
+msgid "Spider-Girl"
+msgstr "蜘蛛娘"
+
+msgid "Silk Thread, Cordage, Cloth & rare Kevlar Silk"
+msgstr "蛛丝线、丝绳、布料与稀有凯夫拉蛛丝"
+
+msgid "Slime-Girl"
+msgstr "史莱姆娘"
+
+msgid "Pure Slime Gel & rare Mutagen"
+msgstr "高纯度史莱姆凝胶与稀有突变剂"
+
+msgid "Dryad"
+msgstr "树妖娘"
+
+msgid "Fresh Berries & Aromatic Herbs"
+msgstr "新鲜浆果与芳香草药"
+
+msgid "Harpy"
+msgstr "羽翼娘"
+
+msgid "Fresh Eggs & Pristine Feathers"
+msgstr "新鲜禽蛋与纯净羽毛"
+
+msgid "[Mutation Specialty Harvest] Your mutated residents produced %d fresh specialty batch(es) in the Specialty Vault!"
+msgstr "[变异特产收获] 你的变异居民产出了 %d 份新鲜专属特产，已妥善存入变异特产储藏柜！"
+
+msgid "Each workstation role and mutation specialty stores its output in a separate bin so you can claim supplies right where you organize them.\nMaid: %d | Gardener: %d | Technician: %d | Dispatcher: %d | Specialty: %d"
+msgstr "每个岗位及变异特产均独立分箱收纳，方便你按需定点领取整理。\n女仆: %d | 园丁: %d | 技师: %d | 派遣: %d | 变异特产: %d"
+
+msgid "Claim All 5 Bins at Once (%d stacks / %d items)"
+msgstr "一键领取全部 5 个储藏箱（%d 叠 / %d 件）"
+
+msgid "Withdraws every pending item from all five storage bins (including Mutation Specialties) into your inventory at once."
+msgstr "一次性将全部五个独立储藏箱（含变异特产储藏柜）的待领物资全部提取至背包。"
+
+msgid "Mutation Specialty: %s"
+msgstr "变异特产：%s"
+
+msgid "Aptitudes: %s%s\nCompleted Shifts: %d | Trust: %d (%s)\nSelect to reassign workstation role."
+msgstr "岗位适应度：%s%s\n已完成轮班：%d | 信任度：%d（%s）\n选择此项以重新分配岗位。"
+
+msgid "Residents: %d | Prosperity Output: +%d%% | Extraction Tokens: +%d%%\nWorkstations — Maid/Butler: %d | Gardener: %d (Greenhouse Lv.%d) | Technician: %d | Dispatcher: %d (Active: %d)\nStorage Bins — Maid: %d | Gardener: %d | Technician: %d | Dispatcher: %d | Specialty: %d (Total: %d items / %d stacks)"
+msgstr "空岛居民：%d | 繁荣度产出加成：+%d%% | 远征撤离代币加成：+%d%%\n岗位分布 — 女仆/管家：%d | 园丁：%d（温室 Lv.%d）| 技师：%d | 派遣员：%d（执行中：%d）\n分类储藏 — 女仆：%d | 园丁：%d | 技师：%d | 派遣：%d | 变异特产：%d（总计：%d 件 / %d 叠）"
+
+msgid "You chat warmly with %s about her special harvest. (Trust +2)"
+msgstr "你和 %s 亲昵地聊起了她今天的变异特产收获。（信任度 +2）"
+
+msgid "Resident"
+msgstr "居民"
+
+msgid "Nngh… my head feels so hazy and warm… Wait—why does serving you up here feel so irresistible?! F-fine… from now on, I'm your devoted Sky Island maid, Master…"
+msgstr "嗯唔……脑袋晕乎乎热烘烘的……等等，为什么在这里侍奉你让我根本抗拒不了啊？！好、好吧……从今往后，我就是只属于你的空岛专属女仆了，主人……"
+
+msgid "Whoa, that sky-warp ride was unbelievable! So this is your floating sanctuary? Count me in—just assign me a workstation whenever you're ready!"
+msgstr "哇，刚才那趟跃迁升空简直太不可思议了！这里就是你的浮空庇护所吗？算我一个——什么时候想好给我分什么岗位尽管开口！"
+
+msgid "[Fulton Maid Conditioning] Sedated captive %s%s arrived with their original body & mutations intact—and swore absolute devotion as your Sky Island Maid! (Assigned: %s)"
+msgstr "[富尔顿恶堕调教] 被麻醉的俘虏 %s%s 带着原本的身躯与全部变异抵达空岛，并彻底屈服宣誓成为你的忠心女仆！（已分配：%s）"
+
+msgid "[Fulton Body Transfer] %s%s arrived safely on your Sky Island with their original body, gear, skills, and mutations intact! (Assigned: %s)"
+msgstr "[富尔顿本体直传] %s%s 已带着原本的身躯、装备、技能与全部变异平安抵达空岛！（已分配：%s）"
+
+msgid "[Fulton Astral Remodeling] Captive \"%s\" passed through the sky veil and arrived as loyal Sky Island resident %s%s! (Auto-assigned: %s)"
+msgstr "[富尔顿星界重塑] 俘虏“%s”穿过云端帷幕，已重塑为忠心的空岛美少女居民 %s%s！（自动分配：%s）"
+
+msgid "Warp Fulton Extractor — Select Surface Target"
+msgstr "跃迁富尔顿回收装置 — 选择地表目标"
+
+msgid "Hostile targets must be tranquilized/asleep (Zzz) before Fulton extraction! Friendly or neutral targets can be transferred straight to the Sky Island with their original body and mutations intact."
+msgstr "敌对目标必须先用麻醉手枪放倒/陷入昏睡（Zzz）后方可进行富尔顿回收！友好或中立目标则可直接完整保留本体与变异传回空岛。"
+
+msgid "Select a wasteland NPC on your island to immediately remodel them into a loyal Sky Island beauty (preserving their best skills, mutations, and trust)!"
+msgstr "选择岛上尚未重塑的废土 NPC，立即将其星界重塑为忠心的空岛美少女（同时保留其最优技能、全部变异与信任度）！"
+
+msgid "Hostile - SEDATED Zzz! [READY]"
+msgstr "敌对 - 已麻醉昏睡 Zzz！[可捕获]"
+
+msgid "Hostile - AWAKE [Tranq First!]"
+msgstr "敌对 - 清醒警戒 [请先麻醉！]"
+
+msgid "Neutral - Sleeping"
+msgstr "中立 - 熟睡中"
+
+msgid "Neutral / Friendly [Direct Transfer]"
+msgstr "中立/友好 [可直接本体直传]"
+
+msgid "[%d tiles] %s%s (%s)"
+msgstr "[%d 格] %s%s（%s）"
+
+msgid "[Fulton Blocked] %s is hostile and actively resisting! Knock them out with the Warp Tranquilizer Pistol (Zzz) first!"
+msgstr "[富尔顿受阻] %s 正处于敌对警戒状态并激烈反抗！请先使用空岛静默麻醉手枪将其放倒（Zzz）！"
+
+msgid "Detected Mutation Specialty: %s"
+msgstr "检测到变异特产体质：%s"
+
+msgid "Fulton Protocol — Sedated Hostile: %s"
+msgstr "富尔顿回收协议 — 已麻醉敌对目标：%s"
+
+msgid "Target is fast asleep (Zzz) and defenseless! Choose how the sky veil will process this captive:"
+msgstr "目标已陷入深度昏睡（Zzz）毫无防备！请选择云端帷幕将如何处理这名俘虏："
+
+msgid "[Maid Conditioning] Keep Original Body & Mutations -> Devoted Maid"
+msgstr "[恶堕调教·保留本体] 保留原名、外貌与全部变异 → 洗脑为忠心女仆"
+
+msgid "Preserves their exact name, appearance, clothing, skills, and every mutation (ideal for Bee-Girls, Cow-Girls, Spider-Girls, Slime-Girls, and unique NPCs), while erasing hostility and conditioning them into a devoted Sky Island Maid!"
+msgstr "1:1 完整保留其原名、外观、服饰、技能与全部变异（最适合蜜蜂娘、奶牛娘、蜘蛛娘、史莱姆娘及独特 NPC），同时彻底抹除敌意，将其调教为对你死心塌地的空岛女仆！"
+
+msgid "[Astral Remodeling] Remodel into Sky Island Beauty Maid (Inherits Skills & Mutations)"
+msgstr "[星界重塑·空岛美少女] 彻底重塑为全新空岛美少女女仆（继承技能与变异）"
+
+msgid "Reshapes a generic wasteland raider into a brand-new, loyal Sky Island beauty while still inheriting their best skills and any mutations they had!"
+msgstr "将画风不搭的普通废土强盗彻底重塑为全新、忠心的空岛美少女，同时依旧完整继承其最优技能与原本携带的所有变异！"
+
+msgid "Fulton Protocol — Friendly/Neutral: %s"
+msgstr "富尔顿回收协议 — 友好/中立目标：%s"
+
+msgid "Choose how to bring this target up to your Sky Island sanctuary:"
+msgstr "请选择将这位目标接引至云端空岛庇护所的方式："
+
+msgid "[Direct Body Transfer] Keep Original Body, Gear, Skills & Mutations"
+msgstr "[邀请直传·保留本体] 完整保留原本外貌、装备、技能与全部变异"
+
+msgid "Invites them directly to your Sky Island with their exact name, appearance, outfit, skills, and every mutation preserved—joining your island workstation and specialty harvest system!"
+msgstr "直接将其本体接引至空岛，1:1 保留原本名字、外观、穿搭、技能与全部变异，无缝接入空岛四大职业与变异特产系统！"
+
+msgid "[Astral Remodeling] Remodel into Sky Island Beauty (Inherits Skills & Mutations)"
+msgstr "[星界重塑·空岛美少女] 重塑为全新空岛美少女（继承技能与变异）"
+
+msgid "Passes them through the Astral Remodeling veil to arrive as a Sky Island beauty while preserving their best skills and mutations."
+msgstr "令其穿过星界重塑帷幕以空岛美少女之姿降临，同时保留最优技能与全部变异。"
+
+msgid "WHOOSH! A crimson-violet Fulton balloon yanks the sedated %s into the clouds for Maid Conditioning! (Queued: %d)"
+msgstr "呼嗖——！一颗绯紫色的富尔顿气球猛地将昏睡中的 %s 拽入云端，准备进行女仆恶堕调教！（待交付：%d）"
+
+msgid "WHOOSH! A gentle sky-blue warp balloon lifts %s safely toward your Sky Island sanctuary! (Queued: %d)"
+msgstr "呼嗖——！一颗柔和的天蓝色跃迁气球稳稳托起 %s，将其送往你的云端空岛庇护所！（待交付：%d）"
+
+msgid "WHOOSH! A violet warp balloon unfurls and yanks %s skyward for Astral Remodeling! (Queued: %d)"
+msgstr "呼嗖——！一颗紫罗兰跃迁气球猛然展开，将 %s 拽上云端进行星界重塑！（待交付：%d）"
+
+msgid "Target"
+msgstr "目标"
+
+msgid "[Tranquilizer] %s sways dizzily and collapses into a deep sleep! (Zzz… Ready for Fulton extraction!)"
+msgstr "[静默麻醉] %s 晃了晃身子，眼皮一沉当场瘫倒陷入深度昏睡！（Zzz……现在可以用富尔顿装置抓走了！）"
+
+msgid "[Tranquilizer] A warp dart hits %s! Their eyelids grow heavy and steps stumble… (Sedation 1/2 — 1 more dart to knock out!)"
+msgstr "[静默麻醉] 跃迁麻醉镖命中了 %s！对方眼皮发沉、脚步踉跄……（麻醉进度 1/2 —— 再补 1 针即可放倒！）"

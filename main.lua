@@ -701,6 +701,16 @@ mod.on_dialogue_end = function(params)
   return island_residents.on_dialogue_end(params, storage)
 end
 
+-- Tranquilizer pistol hit hook: non-lethal sedation & sleep induction for hostile NPC capture
+mod.on_creature_attacked_by_character = function(params)
+  return island_residents.on_creature_attacked_by_character(params, storage)
+end
+
+-- Mapgen postprocess hook: place rare mutated monster-girl NPCs in matching expedition landmarks
+mod.on_mapgen_postprocess = function(params)
+  return island_residents.on_mapgen_postprocess(params, storage)
+end
+
 -- Register conditional specialty merchant services for loaded major BN mods
 mod_integrations.register_merchant_services()
 

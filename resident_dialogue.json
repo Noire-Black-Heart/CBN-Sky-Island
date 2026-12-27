@@ -42,6 +42,16 @@
           ]
         },
         "topic": "TALK_SKYISLAND_MAID_NIGHT_ENTRY"
+      },
+      {
+        "text": "[Mutation Specialty] Let's check on your special harvest today.",
+        "condition": {
+          "and": [
+            { "npc_has_var": "active", "type": "skyisland", "context": "res", "value": "yes" },
+            { "npc_has_var": "has_species", "type": "skyisland", "context": "res", "value": "yes" }
+          ]
+        },
+        "topic": "TALK_SKYISLAND_SPECIES_CHAT"
       }
     ]
   },
@@ -531,6 +541,65 @@
     "dynamic_line": "Golden cloud-sea sunlight filters into the room to find you still sandwiched snugly between two warm, sleepy attendants. With simultaneous morning kisses on both cheeks and freshly packed Hearty Sanctuary Bentos waiting in the Maid Pantry, you feel completely unstoppable today!",
     "responses": [
       { "text": "Give them both a morning hug before getting up.", "topic": "TALK_DONE" }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_SPECIES_CHAT",
+    "type": "talk_topic",
+    "dynamic_line": {
+      "npc_has_var": "species",
+      "type": "skyisland",
+      "context": "res",
+      "value": "bee",
+      "yes": "*flutters her translucent wings with a warm, sweet buzz, holding out a tiny golden spoon gleaming with fresh amber nectar. \"The cloud blossoms up here make my honey taste ten times sweeter than down in the wasteland~ Go on, Master, open up and taste a drop! The rest of the honeycombs and royal jelly are safely sealed in the Specialty Vault for you.\"",
+      "no": {
+        "npc_has_var": "species",
+        "type": "skyisland",
+        "context": "res",
+        "value": "cow",
+        "yes": "*blushes crimson up to the tips of her horns, her tail swishing bashfully behind her as she hugs a chilled glass carafe against her chest. \"M-Master, don't stare so intently…! It's fresh from this morning's milking, still rich and warm! I've stored all the milk, butter, and cheese in the Specialty Vault—p-please drink plenty, okay?\"",
+        "no": {
+          "npc_has_var": "species",
+          "type": "skyisland",
+          "context": "res",
+          "value": "spider",
+          "yes": "*giggles softly, spooling a shimmering silver strand of silk gracefully between her fingertips. \"My silk is lighter than cotton and stronger than steel wire~ I've been weaving thread, cordage, and reinforced fabric into the Specialty Vault whenever I have a spare moment. Say the word if you'd like me to wrap *you* up next, fufu.\"",
+          "no": {
+            "npc_has_var": "species",
+            "type": "skyisland",
+            "context": "res",
+            "value": "slime",
+            "yes": "*bounces playfully with a soft, translucent wobble, poking your cheek with a cool, glossy fingertip. \"Boing~ Being up in this pure sky air keeps my gel super clear and bouncy! I already distilled fresh slime gel and rare mutagenic essence into the Specialty Vault—want a squishy hug as a bonus?\"",
+            "no": {
+              "npc_has_var": "species",
+              "type": "skyisland",
+              "context": "res",
+              "value": "dryad",
+              "yes": "*smiles gently as tiny blossoms sway in her hair, filling the air with crisp orchard fragrance. \"The sunlight above the clouds agrees wonderfully with me. I've gathered fresh berries and soothing herbs straight into the Specialty Vault for you.\"",
+              "no": "*fluffs her soft feathers proudly with a bright smile. \"Nothing beats stretching my wings above the cloud sea! I've tucked fresh eggs and pristine feathers into the Specialty Vault for you—come grab them whenever you need!\""
+            }
+          }
+        }
+      }
+    },
+    "responses": [
+      {
+        "text": "[Claim Specialty Vault] Hand over all stored mutation specialty goods!",
+        "condition": { "npc_has_var": "has_specialty_bin", "type": "skyisland", "context": "res", "value": "yes" },
+        "topic": "TALK_SKYISLAND_SPECIES_CLAIM"
+      },
+      {
+        "text": "Pat her head gently and thank her for the hard work.",
+        "topic": "TALK_FRIEND"
+      }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_SPECIES_CLAIM",
+    "type": "talk_topic",
+    "dynamic_line": "Here you go—every jar, bottle, and bundle fresh from the Mutation Specialty Vault! Let me know when you want more~",
+    "responses": [
+      { "text": "Thanks, you're a treasure.", "topic": "TALK_FRIEND" }
     ]
   }
 ]

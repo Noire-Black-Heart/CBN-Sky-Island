@@ -83,7 +83,191 @@ local STORAGE_BINS = {
     short = function() return locale.gettext("Dispatcher Expedition Vault") end,
     empty_desc = function() return locale.gettext("Stores off-screen scavenging hauls, bio-lab CBMs, and warp rift spoils recovered by your Background Dispatchers.\n\nCurrently empty.") end,
   },
+  {
+    key = "specialty",
+    name = function() return locale.gettext("Mutation Specialty Vault (Honey, Milk, Silk & Gel)") end,
+    short = function() return locale.gettext("Specialty Vault") end,
+    empty_desc = function() return locale.gettext("Stores unique biological harvests produced by mutated and monster-girl residents (honey, royal jelly, fresh milk, cheese, spider silk, slime gel, berries, and eggs).\n\nCurrently empty.") end,
+  },
 }
+
+-- Species & mutation specialty definitions (compatible with both vanilla BN and Monster Girls Mutations mod)
+local SPECIES_DEFS = {
+  {
+    id = "bee",
+    badge = function() return locale.gettext("Bee-Girl") end,
+    harvest_desc = function() return locale.gettext("Honey, Honeycombs, Wax & rare Royal Jelly") end,
+    traits = { "BEE", "WINGS_INSECT", "THRESH_INSECT" },
+    default_role = "gardener",
+    outputs = {
+      { id = "honey_bottled", base = 2 },
+      { id = "honeycomb", base = 2 },
+      { id = "wax", base = 2, chance = 70 },
+    },
+    rare_trust = 10,
+    rare_output = { id = "royal_jelly", qty = 1, chance = 45 },
+  },
+  {
+    id = "cow",
+    badge = function() return locale.gettext("Cow-Girl") end,
+    harvest_desc = function() return locale.gettext("Fresh Raw Milk, Butter & Cheese") end,
+    traits = { "THRESH_COWGIRL", "THRESH_CATTLE", "TAIL_CATTLE", "HORNS", "HORNS_CURLED", "HORNS_POINTED", "BOVINE_BULK" },
+    default_role = "maid",
+    outputs = {
+      { id = "milk_raw", base = 3 },
+      { id = "butter", base = 2, chance = 75 },
+      { id = "cheese", base = 2, chance = 70 },
+    },
+    rare_trust = 10,
+    rare_output = { id = "milk_raw", qty = 3, chance = 100 },
+  },
+  {
+    id = "spider",
+    badge = function() return locale.gettext("Spider-Girl") end,
+    harvest_desc = function() return locale.gettext("Silk Thread, Cordage, Cloth & rare Kevlar Silk") end,
+    traits = { "THRESH_SPIDERGIRL", "THRESH_SPIDER", "WEB_WEAVER", "WEB_SPINNER", "WEB_ROPE" },
+    default_role = "technician",
+    outputs = {
+      { id = "thread", base = 40 },
+      { id = "string_36", base = 2 },
+      { id = "rag", base = 4, chance = 80 },
+    },
+    rare_trust = 10,
+    rare_output = { id = "kevlar_plate", qty = 1, chance = 40 },
+  },
+  {
+    id = "slime",
+    badge = function() return locale.gettext("Slime-Girl") end,
+    harvest_desc = function() return locale.gettext("Pure Slime Gel & rare Mutagen") end,
+    traits = { "THRESH_SLIMEGIRL", "THRESH_SLIME", "SLIME_HANDS", "SLIMESPAWNER" },
+    default_role = "technician",
+    outputs = {
+      { id = "slime_scrap", base = 4 },
+    },
+    rare_trust = 10,
+    rare_output = { id = "mutagen", qty = 1, chance = 40 },
+  },
+  {
+    id = "dryad",
+    badge = function() return locale.gettext("Dryad") end,
+    harvest_desc = function() return locale.gettext("Fresh Berries & Aromatic Herbs") end,
+    traits = { "THRESH_DRYAD", "THRESH_PLANT", "LEAVES", "FLOWERS" },
+    default_role = "gardener",
+    outputs = {
+      { id = "strawberries", base = 3 },
+      { id = "blueberries", base = 3 },
+      { id = "wild_herbs", base = 3, chance = 80 },
+    },
+  },
+  {
+    id = "harpy",
+    badge = function() return locale.gettext("Harpy") end,
+    harvest_desc = function() return locale.gettext("Fresh Eggs & Pristine Feathers") end,
+    traits = { "THRESH_HARPY", "THRESH_BIRD", "WINGS_BIRD", "FEATHERS" },
+    default_role = "dispatcher",
+    outputs = {
+      { id = "egg_bird", base = 3 },
+      { id = "feather", base = 10 },
+    },
+  },
+}
+
+local SPECIES_BY_ID = {}
+for _, sp in ipairs(SPECIES_DEFS) do
+  SPECIES_BY_ID[sp.id] = sp
+end
+
+local function npc_has_mutation_str(npc, mut_id)
+  if not npc or not mut_id or mut_id == "" then return false end
+  local ok_id, mid = pcall(function() return MutationBranchId.new(mut_id) end)
+  if not ok_id or not mid then return false end
+  if type(mid.is_valid) == "function" then
+    local ok_v, valid = pcall(function() return mid:is_valid() end)
+    if not ok_v or not valid then return false end
+  end
+  if type(npc.has_trait) == "function" then
+    local ok_h, has = pcall(function() return npc:has_trait(mid) end)
+    if ok_h and has then return true end
+  end
+  return false
+end
+
+local function detect_npc_species_list(npc)
+  local matched = {}
+  local seen = {}
+  if not npc then return matched end
+
+  -- 1. Check explicit species tag (if assigned on spawn or preservation)
+  if type(npc.get_value) == "function" then
+    local explicit = npc:get_value("skyisland_species_tag")
+    if explicit and explicit ~= "" and SPECIES_BY_ID[explicit] and not seen[explicit] then
+      seen[explicit] = true
+      table.insert(matched, SPECIES_BY_ID[explicit])
+    end
+  end
+
+  -- 2. Inspect actual BN mutations (supports both vanilla BN and Monster Girls Mutations)
+  local mut_set = {}
+  if type(npc.get_mutations) == "function" then
+    local ok_m, muts = pcall(function() return npc:get_mutations(false) end)
+    if ok_m and type(muts) == "table" then
+      for _, m in ipairs(muts) do
+        local ms = (type(m.str) == "function" and m:str()) or tostring(m)
+        if ms and ms ~= "" then
+          mut_set[ms] = true
+        end
+      end
+    end
+  end
+
+  for _, sp in ipairs(SPECIES_DEFS) do
+    if not seen[sp.id] then
+      for _, tid in ipairs(sp.traits) do
+        if mut_set[tid] or npc_has_mutation_str(npc, tid) then
+          seen[sp.id] = true
+          table.insert(matched, sp)
+          break
+        end
+      end
+    end
+  end
+
+  return matched
+end
+
+local function format_species_badges(npc)
+  local list = detect_npc_species_list(npc)
+  if #list == 0 then return "" end
+  local names = {}
+  for _, sp in ipairs(list) do
+    table.insert(names, sp.badge())
+  end
+  return "[" .. table.concat(names, "/") .. "]"
+end
+
+local function format_species_harvest_summary(npc)
+  local list = detect_npc_species_list(npc)
+  if #list == 0 then return "" end
+  local parts = {}
+  for _, sp in ipairs(list) do
+    table.insert(parts, string.format("%s: %s", sp.badge(), sp.harvest_desc()))
+  end
+  return table.concat(parts, "; ")
+end
+
+local function apply_mutation_safe(npc, mut_id)
+  if not npc or not mut_id or mut_id == "" or type(npc.set_mutation) ~= "function" then
+    return false
+  end
+  local ok_id, mid = pcall(function() return MutationBranchId.new(mut_id) end)
+  if not ok_id or not mid then return false end
+  if type(mid.is_valid) == "function" then
+    local ok_v, valid = pcall(function() return mid:is_valid() end)
+    if not ok_v or not valid then return false end
+  end
+  local ok_set = pcall(function() npc:set_mutation(mid) end)
+  return ok_set
+end
 
 local BIN_BY_KEY = {}
 for _, b in ipairs(STORAGE_BINS) do
@@ -1012,6 +1196,40 @@ function residents.process_settlement(storage, reason)
     end
   end
 
+  -- 4.5 Mutation & Monster-Girl Specialty Harvest (stored separately in Specialty Vault)
+  local specialty_harvests = 0
+  for _, entry in ipairs(entries) do
+    local sp_list = detect_npc_species_list(entry.npc)
+    if #sp_list > 0 then
+      local _, _, trust_mult = get_trust_tier(entry.profile.trust)
+      local mult = trust_mult * pop_mult
+      for _, sp in ipairs(sp_list) do
+        for _, out in ipairs(sp.outputs) do
+          local pass = (not out.chance) or (gapi.rng(1, 100) <= out.chance)
+          if pass then
+            local qty = math.max(1, math.floor(out.base * mult + 0.5))
+            add_to_bin(storage, "specialty", out.id, qty)
+            produced_stacks = produced_stacks + 1
+            specialty_harvests = specialty_harvests + 1
+          end
+        end
+        if sp.rare_output and (entry.profile.trust or 0) >= (sp.rare_trust or 10) then
+          if gapi.rng(1, 100) <= (sp.rare_output.chance or 50) then
+            add_to_bin(storage, "specialty", sp.rare_output.id, sp.rare_output.qty or 1)
+            produced_stacks = produced_stacks + 1
+            specialty_harvests = specialty_harvests + 1
+          end
+        end
+      end
+    end
+  end
+  if specialty_harvests > 0 then
+    gapi.add_msg(string.format(
+      locale.gettext("[Mutation Specialty Harvest] Your mutated residents produced %d fresh specialty batch(es) in the Specialty Vault!"),
+      specialty_harvests
+    ))
+  end
+
   -- 5. High-Trust Devoted / Sworn Bond extra keepsake gifts on expedition return
   if reason == "expedition" then
     for _, entry in ipairs(entries) do
@@ -1239,13 +1457,14 @@ local function show_storage_bins_menu(player, storage)
     local _, gard_u = count_bin_entries(storage, "gardener")
     local _, tech_u = count_bin_entries(storage, "technician")
     local _, disp_u = count_bin_entries(storage, "dispatcher")
+    local _, spec_u = count_bin_entries(storage, "specialty")
 
     local ui = UiList.new()
     ui:title(string.format(locale.gettext("Categorized Resident Storage (%d Total Items)"), total_units))
     ui:desc_enabled(true)
     ui:text(string.format(
-      locale.gettext("Each workstation role stores its output in a separate bin so you can claim supplies right where you organize them.\nMaid: %d | Gardener: %d | Technician: %d | Dispatcher: %d"),
-      maid_u, gard_u, tech_u, disp_u
+      locale.gettext("Each workstation role and mutation specialty stores its output in a separate bin so you can claim supplies right where you organize them.\nMaid: %d | Gardener: %d | Technician: %d | Dispatcher: %d | Specialty: %d"),
+      maid_u, gard_u, tech_u, disp_u, spec_u
     ))
 
     for idx, b in ipairs(STORAGE_BINS) do
@@ -1257,8 +1476,8 @@ local function show_storage_bins_menu(player, storage)
     local ALL_IDX = #STORAGE_BINS + 1
     ui:add_w_desc(
       ALL_IDX,
-      string.format(locale.gettext("Claim All 4 Bins at Once (%d stacks / %d items)"), total_stacks, total_units),
-      locale.gettext("Withdraws every pending item from all four workstation storage bins into your inventory at once.")
+      string.format(locale.gettext("Claim All 5 Bins at Once (%d stacks / %d items)"), total_stacks, total_units),
+      locale.gettext("Withdraws every pending item from all five storage bins (including Mutation Specialties) into your inventory at once.")
     )
     ui:add(ALL_IDX + 1, locale.gettext("Back"))
 
@@ -1442,10 +1661,17 @@ local function show_roster_menu(storage)
         end
       end
 
-      local label = string.format("%s — %s | %s (%d)%s", prof.name, role_str, trust_name, prof.trust or 0, follow_tag)
+      local sp_badge = format_species_badges(entry.npc)
+      local sp_prefix = (sp_badge ~= "") and (" " .. sp_badge) or ""
+      local sp_harvest = format_species_harvest_summary(entry.npc)
+      local sp_line = (sp_harvest ~= "")
+        and ("\n" .. string.format(locale.gettext("Mutation Specialty: %s"), sp_harvest))
+        or ""
+
+      local label = string.format("%s%s — %s | %s (%d)%s", prof.name, sp_prefix, role_str, trust_name, prof.trust or 0, follow_tag)
       local desc = string.format(
-        locale.gettext("Aptitudes: %s\nCompleted Shifts: %d | Trust: %d (%s)\nSelect to reassign workstation role."),
-        format_aptitude_summary(entry.npc), prof.shifts or 0, prof.trust or 0, trust_name
+        locale.gettext("Aptitudes: %s%s\nCompleted Shifts: %d | Trust: %d (%s)\nSelect to reassign workstation role."),
+        format_aptitude_summary(entry.npc), sp_line, prof.shifts or 0, prof.trust or 0, trust_name
       )
       ui:add_w_desc(idx, label, desc)
     end
@@ -1587,9 +1813,10 @@ function residents.show_manager_menu(player, storage)
     local _, gard_u = count_bin_entries(storage, "gardener")
     local _, tech_u = count_bin_entries(storage, "technician")
     local _, disp_u = count_bin_entries(storage, "dispatcher")
+    local _, spec_u = count_bin_entries(storage, "specialty")
 
     local header = string.format(
-      locale.gettext("Residents: %d | Prosperity Output: +%d%% | Extraction Tokens: +%d%%\nWorkstations — Maid/Butler: %d | Gardener: %d (Greenhouse Lv.%d) | Technician: %d | Dispatcher: %d (Active: %d)\nStorage Bins — Maid: %d | Gardener: %d | Technician: %d | Dispatcher: %d (Total: %d items / %d stacks)"),
+      locale.gettext("Residents: %d | Prosperity Output: +%d%% | Extraction Tokens: +%d%%\nWorkstations — Maid/Butler: %d | Gardener: %d (Greenhouse Lv.%d) | Technician: %d | Dispatcher: %d (Active: %d)\nStorage Bins — Maid: %d | Gardener: %d | Technician: %d | Dispatcher: %d | Specialty: %d (Total: %d items / %d stacks)"),
       info.pop,
       info.output_bonus_pct,
       math.floor((info.return_token_mult - 1.0) * 100 + 0.5),
@@ -1603,6 +1830,7 @@ function residents.show_manager_menu(player, storage)
       gard_u,
       tech_u,
       disp_u,
+      spec_u,
       total_units,
       stacks
     )
@@ -1706,6 +1934,10 @@ local function sync_npc_talk_vars(npc, storage)
     local pv = npc:get_value("skyisland_resident_persona")
     if pv and pv ~= "" then persona = pv end
   end
+  local sp_list = detect_npc_species_list(npc)
+  local primary_species = (#sp_list > 0) and sp_list[1].id or "none"
+  local _, spec_units = count_bin_entries(storage, "specialty")
+
   npc:set_value("npctalk_var_skyisland_res_active", "yes")
   npc:set_value("npctalk_var_skyisland_res_role", prof.role or "unassigned")
   npc:set_value("npctalk_var_skyisland_res_has_bin", has_bin and "yes" or "no")
@@ -1716,6 +1948,9 @@ local function sync_npc_talk_vars(npc, storage)
   npc:set_value("npctalk_var_skyisland_res_has_dispatch", (prof.dispatch ~= nil) and "yes" or "no")
   npc:set_value("npctalk_var_skyisland_res_auto_repeat", prof.auto_repeat_dispatch and "yes" or "no")
   npc:set_value("npctalk_var_skyisland_res_persona", persona)
+  npc:set_value("npctalk_var_skyisland_res_has_species", (#sp_list > 0) and "yes" or "no")
+  npc:set_value("npctalk_var_skyisland_res_species", primary_species)
+  npc:set_value("npctalk_var_skyisland_res_has_specialty_bin", spec_units > 0 and "yes" or "no")
   return prof
 end
 
@@ -1958,6 +2193,19 @@ function residents.on_dialogue_option(params, storage)
     settle_pillow_service(player, npc, prof, storage, false)
   elseif topic == "TALK_SKYISLAND_MAID_DUAL_MORNING" then
     settle_pillow_service(player, npc, prof, storage, true)
+  elseif topic == "TALK_SKYISLAND_SPECIES_CHAT" then
+    local today = get_current_day()
+    if prof.last_species_chat_day ~= today then
+      prof.last_species_chat_day = today
+      prof.trust = (prof.trust or 0) + 2
+      sync_npc_talk_vars(npc, storage)
+      gapi.add_msg(string.format(locale.gettext("You chat warmly with %s about her special harvest. (Trust +2)"), prof.name))
+    end
+  elseif topic == "TALK_SKYISLAND_SPECIES_CLAIM" then
+    if player then
+      residents.claim_bin(player, storage, "specialty")
+      sync_npc_talk_vars(npc, storage)
+    end
   end
 
   return nil
@@ -2084,6 +2332,60 @@ local function snapshot_npc_skills(npc)
   return snap
 end
 
+local function snapshot_npc_mutations(npc)
+  local list = {}
+  if not npc or type(npc.get_mutations) ~= "function" then return list end
+  local ok, muts = pcall(function() return npc:get_mutations(false) end)
+  if ok and type(muts) == "table" then
+    for _, m in ipairs(muts) do
+      local ms = (type(m.str) == "function" and m:str()) or tostring(m)
+      if ms and ms ~= "" then
+        table.insert(list, ms)
+      end
+    end
+  end
+  return list
+end
+
+local function get_item_type_str(it)
+  if not it then return "" end
+  if type(it.get_type) == "function" then
+    local ok, tid = pcall(function() return it:get_type():str() end)
+    if ok and type(tid) == "string" then return tid end
+  end
+  return ""
+end
+
+local function snapshot_npc_worn(npc)
+  local list = {}
+  if not npc or type(npc.get_worn_items) ~= "function" then return list end
+  local ok, worn = pcall(function() return npc:get_worn_items() end)
+  if ok and type(worn) == "table" then
+    for _, it in ipairs(worn) do
+      local tid = get_item_type_str(it)
+      if tid ~= "" then
+        table.insert(list, tid)
+      end
+    end
+  end
+  return list
+end
+
+local function is_npc_incapacitated(npc)
+  if not npc then return false end
+  if type(npc.in_sleep_state) == "function" then
+    local ok_s, sleeping = pcall(function() return npc:in_sleep_state() end)
+    if ok_s and sleeping then return true end
+  end
+  if type(npc.has_effect) == "function" then
+    for _, eid in ipairs({ "skyisland_sedated", "sleep", "lying_down", "stunned", "downed", "unconscious" }) do
+      local ok_e, has = pcall(function() return npc:has_effect(EffectTypeId.new(eid)) end)
+      if ok_e and has then return true end
+    end
+  end
+  return false
+end
+
 local function extract_old_npc_to_sky(npc)
   if not npc then return end
   if type(gapi.remove_npc_follower) == "function" then
@@ -2118,6 +2420,145 @@ local function pick_next_fulton_recruit(storage)
   return FULTON_GENERIC_RECRUITS[idx]
 end
 
+local function finalize_loyal_resident(new_npc, captive, storage, role_to_assign, persona, base_trust)
+  if type(new_npc.set_faction_id) == "function" then
+    pcall(function() new_npc:set_faction_id(FactionId.new("your_followers")) end)
+  end
+  if type(new_npc.set_attitude) == "function" then
+    pcall(function() new_npc:set_attitude(NpcAttitude.NPCATT_NULL) end)
+  end
+  if new_npc.op_of_u then
+    pcall(function()
+      new_npc.op_of_u.trust = math.max(10, new_npc.op_of_u.trust or 0)
+      new_npc.op_of_u.value = math.max(10, new_npc.op_of_u.value or 0)
+      new_npc.op_of_u.anger = 0
+      new_npc.op_of_u.fear = 0
+    end)
+  end
+
+  if type(captive.skills) == "table" and type(new_npc.set_skill_level) == "function" then
+    for sk, lvl in pairs(captive.skills) do
+      if type(lvl) == "number" and lvl > get_skill(new_npc, sk) then
+        pcall(function() new_npc:set_skill_level(SkillId.new(sk), math.min(10, lvl)) end)
+      end
+    end
+  end
+
+  -- Carry over mutations & species tags so specialty harvests always work seamlessly
+  if type(captive.mutations) == "table" then
+    for _, mid in ipairs(captive.mutations) do
+      apply_mutation_safe(new_npc, mid)
+    end
+  end
+  if type(new_npc.set_value) == "function" then
+    if captive.species_tag and captive.species_tag ~= "" then
+      new_npc:set_value("skyisland_species_tag", captive.species_tag)
+    end
+    new_npc:set_value("skyisland_resident_persona", persona or "gentle")
+  end
+
+  local prof = ensure_npc_profile(new_npc, storage)
+  set_resident_role(new_npc, prof, role_to_assign)
+  local target_trust = math.max(base_trust or 0, captive.preserve_trust or 0)
+  if target_trust > (prof.trust or 0) then
+    prof.trust = target_trust
+  end
+  sync_npc_talk_vars(new_npc, storage)
+  return prof
+end
+
+-- Spawn 1:1 preserved body (either friendly transfer or tranquilized-and-conditioned maid)
+local function spawn_preserved_body(storage, captive, player)
+  local game_map = gapi.get_map()
+  if not game_map or not player or type(game_map.place_npc) ~= "function" then
+    return false
+  end
+
+  local ppos = player:get_pos_ms()
+  local dest = find_nearby_safe_tile(ppos, 5)
+  if not dest then
+    return false
+  end
+
+  local new_npc = game_map:place_npc(dest, "skyisland_fulton_body_shell")
+  if not new_npc then
+    return false
+  end
+
+  if captive.old_name and captive.old_name ~= "" then
+    pcall(function() new_npc.name = captive.old_name end)
+  end
+  if captive.male ~= nil then
+    pcall(function() new_npc.male = captive.male end)
+  end
+
+  -- Re-equip original worn clothing/gear (or maid uniform if conditioned without clothes)
+  local worn_count = 0
+  if type(captive.worn_items) == "table" and type(new_npc.wear_detached) == "function" then
+    for _, item_id in ipairs(captive.worn_items) do
+      local ok_tid, tid = pcall(function() return ItypeId.new(item_id) end)
+      if ok_tid and tid then
+        local ok_sp, detached = pcall(function() return gapi.create_item(tid, -1) end)
+        if ok_sp and detached then
+          pcall(function() new_npc:wear_detached(detached, false) end)
+          worn_count = worn_count + 1
+        end
+      end
+    end
+  end
+  if captive.mode == "preserve_corrupt" and worn_count == 0 and type(new_npc.wear_detached) == "function" then
+    for _, item_id in ipairs({ "maid_hat", "dress", "stockings", "dress_shoes" }) do
+      local ok_sp, detached = pcall(function() return gapi.create_item(ItypeId.new(item_id), -1) end)
+      if ok_sp and detached then
+        pcall(function() new_npc:wear_detached(detached, false) end)
+      end
+    end
+  end
+
+  local is_corrupt = (captive.mode == "preserve_corrupt")
+  local sp_def = captive.species_tag and SPECIES_BY_ID[captive.species_tag] or nil
+  local role_to_assign = (captive.preserve_role and ROLES[captive.preserve_role] and captive.preserve_role ~= "unassigned")
+    and captive.preserve_role
+    or (is_corrupt and "maid" or (sp_def and sp_def.default_role or "unassigned"))
+  local persona = captive.persona or (is_corrupt and "tsundere" or "gentle")
+  local base_trust = is_corrupt and 6 or 4
+
+  if type(new_npc.set_value) == "function" then
+    new_npc:set_value("skyisland_fulton_remodeled", is_corrupt and "yes" or "preserved")
+  end
+
+  finalize_loyal_resident(new_npc, captive, storage, role_to_assign, persona, base_trust)
+
+  local new_name = (type(new_npc.get_name) == "function" and new_npc:get_name()) or captive.old_name or locale.gettext("Resident")
+  local badge = format_species_badges(new_npc)
+  local badge_str = (badge ~= "") and (" " .. badge) or ""
+
+  if type(new_npc.say) == "function" then
+    if is_corrupt then
+      pcall(function()
+        new_npc:say(locale.gettext("Nngh… my head feels so hazy and warm… Wait—why does serving you up here feel so irresistible?! F-fine… from now on, I'm your devoted Sky Island maid, Master…"))
+      end)
+    else
+      pcall(function()
+        new_npc:say(locale.gettext("Whoa, that sky-warp ride was unbelievable! So this is your floating sanctuary? Count me in—just assign me a workstation whenever you're ready!"))
+      end)
+    end
+  end
+
+  if is_corrupt then
+    gapi.add_msg(string.format(
+      locale.gettext("[Fulton Maid Conditioning] Sedated captive %s%s arrived with their original body & mutations intact—and swore absolute devotion as your Sky Island Maid! (Assigned: %s)"),
+      new_name, badge_str, ROLES[role_to_assign].name()
+    ))
+  else
+    gapi.add_msg(string.format(
+      locale.gettext("[Fulton Body Transfer] %s%s arrived safely on your Sky Island with their original body, gear, skills, and mutations intact! (Assigned: %s)"),
+      new_name, badge_str, ROLES[role_to_assign].name()
+    ))
+  end
+  return true
+end
+
 local function spawn_remodeled_beauty(storage, captive, player)
   local game_map = gapi.get_map()
   if not game_map or not player or type(game_map.place_npc) ~= "function" then
@@ -2136,54 +2577,26 @@ local function spawn_remodeled_beauty(storage, captive, player)
     return false
   end
 
-  -- Guarantee absolute loyalty, guarding stance (won't accidentally follow on raids), and friendly opinion
-  if type(new_npc.set_faction_id) == "function" then
-    pcall(function() new_npc:set_faction_id(FactionId.new("your_followers")) end)
-  end
-  if type(new_npc.set_attitude) == "function" then
-    pcall(function() new_npc:set_attitude(NpcAttitude.NPCATT_NULL) end)
-  end
-  if new_npc.op_of_u then
-    pcall(function()
-      new_npc.op_of_u.trust = math.max(10, new_npc.op_of_u.trust or 0)
-      new_npc.op_of_u.value = math.max(10, new_npc.op_of_u.value or 0)
-      new_npc.op_of_u.anger = 0
-      new_npc.op_of_u.fear = 0
-    end)
-  end
-
-  -- Inherit any superior skills from the captured wasteland NPC
-  if type(captive.skills) == "table" and type(new_npc.set_skill_level) == "function" then
-    for sk, lvl in pairs(captive.skills) do
-      if type(lvl) == "number" and lvl > get_skill(new_npc, sk) then
-        pcall(function() new_npc:set_skill_level(SkillId.new(sk), math.min(10, lvl)) end)
-      end
-    end
-  end
-
   if type(new_npc.set_value) == "function" then
     new_npc:set_value("skyisland_fulton_remodeled", "yes")
-    new_npc:set_value("skyisland_resident_persona", spec.persona or "gentle")
   end
 
-  local prof = ensure_npc_profile(new_npc, storage)
   local role_to_assign = (captive.preserve_role and ROLES[captive.preserve_role] and captive.preserve_role ~= "unassigned")
     and captive.preserve_role
     or spec.default_role
-  set_resident_role(new_npc, prof, role_to_assign)
-  if type(captive.preserve_trust) == "number" and captive.preserve_trust > (prof.trust or 0) then
-    prof.trust = captive.preserve_trust
-  end
-  sync_npc_talk_vars(new_npc, storage)
+  finalize_loyal_resident(new_npc, captive, storage, role_to_assign, spec.persona or "gentle", 4)
 
   local new_name = (type(new_npc.get_name) == "function" and new_npc:get_name()) or locale.gettext("Sky Island Beauty")
+  local badge = format_species_badges(new_npc)
+  local badge_str = (badge ~= "") and (" " .. badge) or ""
   if type(new_npc.say) == "function" and spec.greeting then
     pcall(function() new_npc:say(spec.greeting()) end)
   end
   gapi.add_msg(string.format(
-    locale.gettext("[Fulton Astral Remodeling] Captive \"%s\" passed through the sky veil and arrived as loyal Sky Island resident %s! (Auto-assigned: %s)"),
+    locale.gettext("[Fulton Astral Remodeling] Captive \"%s\" passed through the sky veil and arrived as loyal Sky Island resident %s%s! (Auto-assigned: %s)"),
     captive.old_name or locale.gettext("Stranger"),
     new_name,
+    badge_str,
     ROLES[role_to_assign].name()
   ))
   return true
@@ -2202,7 +2615,13 @@ function residents.deliver_fulton_recruits(storage)
   local delivered = 0
   local remaining = {}
   for _, captive in ipairs(queue) do
-    if spawn_remodeled_beauty(storage, captive, player) then
+    local ok
+    if captive.mode == "preserve_corrupt" or captive.mode == "preserve_friendly" then
+      ok = spawn_preserved_body(storage, captive, player)
+    else
+      ok = spawn_remodeled_beauty(storage, captive, player)
+    end
+    if ok then
       delivered = delivered + 1
     else
       table.insert(remaining, captive)
@@ -2216,7 +2635,9 @@ function residents.deliver_fulton_recruits(storage)
   return delivered
 end
 
--- Use item action: Deploy Warp Fulton Extractor (works on raiders/strangers earthside & wasteland allies at home)
+-- Use item action: Dual-mode Warp Fulton Extractor
+-- * Hostile NPCs must first be sedated/sleeping (use the Sky Island Tranquilizer Pistol!), then conditioned as maids (keep original body+mutations OR astral remodel).
+-- * Friendly/Neutral NPCs can be directly transferred with their original body+mutations intact, OR astral remodeled.
 function residents.use_fulton_extractor(who, item, pos, storage)
   local player = gapi.get_avatar()
   if not player or not storage then return 0 end
@@ -2263,24 +2684,32 @@ function residents.use_fulton_extractor(who, item, pos, storage)
 
   local ui = UiList.new()
   ui:title(storage.is_away_from_home
-    and locale.gettext("Warp Fulton Extractor — Lock On Surface Target")
+    and locale.gettext("Warp Fulton Extractor — Select Surface Target")
     or locale.gettext("Warp Fulton Extractor — Astral Remodel Island NPC"))
   ui:text(storage.is_away_from_home
-    and locale.gettext("Select any nearby NPC (hostile raiders included!) to Fulton-extract them into the clouds. Upon returning home, they will arrive remodeled as a loyal Sky Island beauty!")
-    or locale.gettext("Select a wasteland NPC on your island to immediately remodel them into a loyal Sky Island beauty (preserving their best skills and trust)!"))
+    and locale.gettext("Hostile targets must be tranquilized/asleep (Zzz) before Fulton extraction! Friendly or neutral targets can be transferred straight to the Sky Island with their original body and mutations intact.")
+    or locale.gettext("Select a wasteland NPC on your island to immediately remodel them into a loyal Sky Island beauty (preserving their best skills, mutations, and trust)!"))
 
   for idx, c in ipairs(candidates) do
     local npc = c.npc
     local name = (type(npc.get_name) == "function" and npc:get_name()) or locale.gettext("Stranger")
+    local badge = format_species_badges(npc)
+    local badge_str = (badge ~= "") and (" " .. badge) or ""
+    local is_hostile = type(npc.is_enemy) == "function" and npc:is_enemy()
+    local is_sedated = is_npc_incapacitated(npc)
     local stance
     if type(npc.is_player_ally) == "function" and npc:is_player_ally() then
       stance = locale.gettext("Ally")
-    elseif type(npc.is_enemy) == "function" and npc:is_enemy() then
-      stance = locale.gettext("Hostile")
+    elseif is_hostile then
+      stance = is_sedated
+        and locale.gettext("Hostile - SEDATED Zzz! [READY]")
+        or locale.gettext("Hostile - AWAKE [Tranq First!]")
     else
-      stance = locale.gettext("Neutral")
+      stance = is_sedated
+        and locale.gettext("Neutral - Sleeping")
+        or locale.gettext("Neutral / Friendly [Direct Transfer]")
     end
-    ui:add(idx, string.format(locale.gettext("[%d tiles] %s (%s)"), c.dist, name, stance))
+    ui:add(idx, string.format(locale.gettext("[%d tiles] %s%s (%s)"), c.dist, name, badge_str, stance))
   end
   ui:add(#candidates + 1, locale.gettext("Cancel"))
 
@@ -2293,12 +2722,31 @@ function residents.use_fulton_extractor(who, item, pos, storage)
 
   local target = picked.npc
   local old_name = (type(target.get_name) == "function" and target:get_name()) or locale.gettext("Stranger")
+  local is_hostile = type(target.is_enemy) == "function" and target:is_enemy()
+  local is_sedated = is_npc_incapacitated(target)
+
+  -- MGS5 rule: awake hostile targets actively resist Fulton lock-on until tranquilized!
+  if storage.is_away_from_home and is_hostile and not is_sedated then
+    gapi.add_msg(string.format(
+      locale.gettext("[Fulton Blocked] %s is hostile and actively resisting! Knock them out with the Warp Tranquilizer Pistol (Zzz) first!"),
+      old_name
+    ))
+    return 0
+  end
+
+  local sp_list = detect_npc_species_list(target)
+  local primary_sp = (#sp_list > 0) and sp_list[1].id or ""
   local captive = {
     old_name = old_name,
+    male = (target.male == true),
     skills = snapshot_npc_skills(target),
+    mutations = snapshot_npc_mutations(target),
+    worn_items = snapshot_npc_worn(target),
+    species_tag = primary_sp,
+    mode = "remodel_beauty",
   }
 
-  -- If remodeling an existing island resident in place, carry over their trust and role
+  -- On Sky Island home: immediate Astral Remodel in place (preserving mutations, skills, trust, role)
   if not storage.is_away_from_home then
     local old_rid = type(target.get_value) == "function" and target:get_value("skyisland_resident_id") or ""
     if old_rid ~= "" and storage.resident_profiles[old_rid] then
@@ -2318,16 +2766,276 @@ function residents.use_fulton_extractor(who, item, pos, storage)
     end
   end
 
-  -- Expedition capture: Fulton balloon launches captive skyward for remodeling on return!
+  -- Expedition surface: choose extraction protocol!
+  local mode_ui = UiList.new()
+  mode_ui:desc_enabled(true)
+  local sp_info = format_species_harvest_summary(target)
+  local sp_note = (sp_info ~= "")
+    and ("\n" .. string.format(locale.gettext("Detected Mutation Specialty: %s"), sp_info))
+    or ""
+
+  if is_hostile then
+    mode_ui:title(string.format(locale.gettext("Fulton Protocol — Sedated Hostile: %s"), old_name))
+    mode_ui:text(locale.gettext("Target is fast asleep (Zzz) and defenseless! Choose how the sky veil will process this captive:") .. sp_note)
+    mode_ui:add_w_desc(
+      1,
+      locale.gettext("[Maid Conditioning] Keep Original Body & Mutations -> Devoted Maid"),
+      locale.gettext("Preserves their exact name, appearance, clothing, skills, and every mutation (ideal for Bee-Girls, Cow-Girls, Spider-Girls, Slime-Girls, and unique NPCs), while erasing hostility and conditioning them into a devoted Sky Island Maid!")
+    )
+    mode_ui:add_w_desc(
+      2,
+      locale.gettext("[Astral Remodeling] Remodel into Sky Island Beauty Maid (Inherits Skills & Mutations)"),
+      locale.gettext("Reshapes a generic wasteland raider into a brand-new, loyal Sky Island beauty while still inheriting their best skills and any mutations they had!")
+    )
+    mode_ui:add(3, locale.gettext("Cancel"))
+    local mc = mode_ui:query()
+    if mc == 1 then
+      captive.mode = "preserve_corrupt"
+    elseif mc == 2 then
+      captive.mode = "remodel_beauty"
+    else
+      gapi.add_msg(locale.gettext("Fulton extraction cancelled."))
+      return 0
+    end
+  else
+    mode_ui:title(string.format(locale.gettext("Fulton Protocol — Friendly/Neutral: %s"), old_name))
+    mode_ui:text(locale.gettext("Choose how to bring this target up to your Sky Island sanctuary:") .. sp_note)
+    mode_ui:add_w_desc(
+      1,
+      locale.gettext("[Direct Body Transfer] Keep Original Body, Gear, Skills & Mutations"),
+      locale.gettext("Invites them directly to your Sky Island with their exact name, appearance, outfit, skills, and every mutation preserved—joining your island workstation and specialty harvest system!")
+    )
+    mode_ui:add_w_desc(
+      2,
+      locale.gettext("[Astral Remodeling] Remodel into Sky Island Beauty (Inherits Skills & Mutations)"),
+      locale.gettext("Passes them through the Astral Remodeling veil to arrive as a Sky Island beauty while preserving their best skills and mutations.")
+    )
+    mode_ui:add(3, locale.gettext("Cancel"))
+    local mc = mode_ui:query()
+    if mc == 1 then
+      captive.mode = "preserve_friendly"
+    elseif mc == 2 then
+      captive.mode = "remodel_beauty"
+    else
+      gapi.add_msg(locale.gettext("Fulton extraction cancelled."))
+      return 0
+    end
+  end
+
   storage.fulton_captives = storage.fulton_captives or {}
   table.insert(storage.fulton_captives, captive)
   extract_old_npc_to_sky(target)
 
-  gapi.add_msg(string.format(
-    locale.gettext("WHOOSH! A violet warp balloon unfurls and yanks %s skyward into the clouds! (Captives queued for Astral Remodeling: %d)"),
-    old_name, #storage.fulton_captives
-  ))
+  if captive.mode == "preserve_corrupt" then
+    gapi.add_msg(string.format(
+      locale.gettext("WHOOSH! A crimson-violet Fulton balloon yanks the sedated %s into the clouds for Maid Conditioning! (Queued: %d)"),
+      old_name, #storage.fulton_captives
+    ))
+  elseif captive.mode == "preserve_friendly" then
+    gapi.add_msg(string.format(
+      locale.gettext("WHOOSH! A gentle sky-blue warp balloon lifts %s safely toward your Sky Island sanctuary! (Queued: %d)"),
+      old_name, #storage.fulton_captives
+    ))
+  else
+    gapi.add_msg(string.format(
+      locale.gettext("WHOOSH! A violet warp balloon unfurls and yanks %s skyward for Astral Remodeling! (Queued: %d)"),
+      old_name, #storage.fulton_captives
+    ))
+  end
   return 1
+end
+
+-- ==================== TRANQUILIZER PISTOL HOOK ====================
+local function is_wielding_tranq_pistol(char)
+  if not char or type(char.wielded_items) ~= "function" then return false end
+  local ok, items = pcall(function() return char:wielded_items() end)
+  if not ok or type(items) ~= "table" then return false end
+  for _, it in ipairs(items) do
+    if get_item_type_str(it) == "skyisland_tranq_pistol" then
+      return true
+    end
+  end
+  return false
+end
+
+function residents.on_creature_attacked_by_character(params, storage)
+  if not params or not params.char or not params.target then return nil end
+  if params.success == false then return nil end
+  if not is_wielding_tranq_pistol(params.char) then return nil end
+
+  local target = params.target
+  local is_npc = type(target.is_npc) == "function" and target:is_npc()
+  if not is_npc then
+    -- Still apply mild drowsiness to monsters hit by tranquilizer darts
+    if type(target.add_effect) == "function" then
+      pcall(function()
+        target:add_effect(EffectTypeId.new("skyisland_tranq_buildup"), TimeDuration.from_minutes(2))
+      end)
+    end
+    return nil
+  end
+
+  local npc = target:as_npc()
+  if not npc or (type(npc.is_dead) == "function" and npc:is_dead()) then return nil end
+
+  local name = (type(npc.get_name) == "function" and npc:get_name()) or locale.gettext("Target")
+  local buildup_id = EffectTypeId.new("skyisland_tranq_buildup")
+  local sedated_id = EffectTypeId.new("skyisland_sedated")
+
+  -- Keep tranquilizer darts strictly non-lethal by gently mending minor dart sting
+  if type(npc.healall) == "function" then
+    pcall(function() npc:healall(2) end)
+  end
+
+  -- Check close-range precision shot (<= 4 tiles) or already drowsy (2nd dart knock-out!)
+  local dist = 99
+  if type(params.char.get_pos_ms) == "function" and type(npc.get_pos_ms) == "function" then
+    local p1 = params.char:get_pos_ms()
+    local p2 = npc:get_pos_ms()
+    if p1 and p2 then
+      dist = math.max(math.abs(p1.x - p2.x), math.abs(p1.y - p2.y))
+    end
+  end
+
+  local already_buildup = type(npc.has_effect) == "function" and npc:has_effect(buildup_id)
+  if already_buildup or dist <= 4 then
+    if type(npc.remove_effect) == "function" then
+      pcall(function() npc:remove_effect(buildup_id) end)
+    end
+    if type(npc.add_effect) == "function" then
+      pcall(function() npc:add_effect(sedated_id, TimeDuration.from_minutes(30)) end)
+    end
+    if type(npc.fall_asleep) == "function" then
+      pcall(function() npc:fall_asleep(TimeDuration.from_minutes(30)) end)
+    end
+    gapi.add_msg(string.format(
+      locale.gettext("[Tranquilizer] %s sways dizzily and collapses into a deep sleep! (Zzz… Ready for Fulton extraction!)"),
+      name
+    ))
+  else
+    if type(npc.add_effect) == "function" then
+      pcall(function() npc:add_effect(buildup_id, TimeDuration.from_minutes(5)) end)
+    end
+    gapi.add_msg(string.format(
+      locale.gettext("[Tranquilizer] A warp dart hits %s! Their eyelids grow heavy and steps stumble… (Sedation 1/2 — 1 more dart to knock out!)"),
+      name
+    ))
+  end
+
+  return nil
+end
+
+-- ==================== WILD MONSTER-GIRL LANDMARK SPAWNER ====================
+local LANDMARK_SPAWNERS = {
+  {
+    species = "bee",
+    patterns = { "hive", "beehive" },
+    template_id = "skyisland_wild_bee_girl",
+    optional_mg_traits = {},
+  },
+  {
+    species = "cow",
+    patterns = { "farm_dairy", "dairy_farm" },
+    template_id = "skyisland_wild_cow_girl",
+    optional_mg_traits = { "THRESH_COWGIRL" },
+  },
+  {
+    species = "spider",
+    patterns = { "spider_pit" },
+    template_id = "skyisland_wild_spider_girl",
+    optional_mg_traits = { "THRESH_SPIDERGIRL" },
+  },
+  {
+    species = "slime",
+    patterns = { "slimepit" },
+    template_id = "skyisland_wild_slime_girl",
+    optional_mg_traits = { "THRESH_SLIMEGIRL" },
+  },
+}
+
+local function find_safe_omt_tile(mg_map)
+  if not mg_map or type(mg_map.get_ter_at) ~= "function" then
+    return PointOmtMs.new(12, 12)
+  end
+  for r = 0, 9 do
+    for dx = -r, r do
+      for dy = -r, r do
+        if math.abs(dx) == r or math.abs(dy) == r then
+          local x = 12 + dx
+          local y = 12 + dy
+          if x >= 2 and x <= 21 and y >= 2 and y <= 21 then
+            local pt = PointOmtMs.new(x, y)
+            local ok_t, tid = pcall(function() return mg_map:get_ter_at(pt) end)
+            if ok_t and tid then
+              local ok_o, tobj = pcall(function() return tid:obj() end)
+              if ok_o and tobj and tobj:get_movecost() > 0
+                and (not tobj:has_flag("DEEP_WATER"))
+                and (not tobj:has_flag("NO_FLOOR")) then
+                local ok_f, fid = pcall(function() return mg_map:get_furn_at(pt) end)
+                local fobj = ok_f and fid and fid:obj() or nil
+                if not fobj or fobj:get_movecost() >= 0 then
+                  return pt
+                end
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+  return PointOmtMs.new(12, 12)
+end
+
+function residents.on_mapgen_postprocess(params, storage)
+  if not params or not params.map or not params.omt or not storage then return nil end
+  if not storage.is_away_from_home then return nil end
+  if not overmapbuffer or type(overmapbuffer.ter) ~= "function" then return nil end
+
+  local ok_ter, oter = pcall(function() return overmapbuffer.ter(params.omt) end)
+  if not ok_ter or not oter then return nil end
+  local ok_s, oter_str = pcall(function() return oter:str() end)
+  if not ok_s or type(oter_str) ~= "string" or oter_str == "" then return nil end
+  local lower_id = oter_str:lower()
+
+  local matched_rule = nil
+  for _, rule in ipairs(LANDMARK_SPAWNERS) do
+    for _, pat in ipairs(rule.patterns) do
+      if lower_id:find(pat, 1, true) then
+        matched_rule = rule
+        break
+      end
+    end
+    if matched_rule then break end
+  end
+  if not matched_rule then return nil end
+
+  -- Limit to 1 rare monster-girl spawn per species per raid dimension to prevent OMT-cluster flooding
+  local dim_key = tostring(storage.current_raid_dimension_id or storage.raid_dimension_serial or "expedition")
+  storage.wild_monstergirl_spawned = storage.wild_monstergirl_spawned or {}
+  storage.wild_monstergirl_spawned[dim_key] = storage.wild_monstergirl_spawned[dim_key] or {}
+  if storage.wild_monstergirl_spawned[dim_key][matched_rule.species] then
+    return nil
+  end
+
+  if type(params.map.place_npc) ~= "function" then return nil end
+  local pt = find_safe_omt_tile(params.map)
+  local ok_p, spawned = pcall(function() return params.map:place_npc(pt, matched_rule.template_id) end)
+  if ok_p and spawned then
+    storage.wild_monstergirl_spawned[dim_key][matched_rule.species] = true
+    if type(spawned.set_value) == "function" then
+      pcall(function() spawned:set_value("skyisland_species_tag", matched_rule.species) end)
+    end
+    -- Soft-compat: automatically grant Monster Girls Mutations mod thresholds if loaded!
+    for _, mg_trait in ipairs(matched_rule.optional_mg_traits) do
+      apply_mutation_safe(spawned, mg_trait)
+    end
+    util.debug_log(string.format(
+      "Spawned rare %s monster-girl (%s) at landmark OMT %s",
+      matched_rule.species, matched_rule.template_id, oter_str
+    ))
+  end
+
+  return nil
 end
 
 return residents
