@@ -386,10 +386,65 @@ local function get_item_display_name(item_id, qty)
   return item_id
 end
 
+local LIQUID_PHASE_CACHE = nil
+local function is_liquid_itype(tid)
+  if not tid then return false end
+  if LIQUID_PHASE_CACHE == nil then
+    local ok_w, wraw = pcall(function() return ItypeId.new("water_clean"):obj() end)
+    LIQUID_PHASE_CACHE = (ok_w and wraw and wraw.phase) or 2
+  end
+  local ok_r, raw = pcall(function() return tid:obj() end)
+  return ok_r and raw ~= nil and raw.phase == LIQUID_PHASE_CACHE
+end
+
+local function resolve_liquid_container_id(tid)
+  local ok_r, raw = pcall(function() return tid:obj() end)
+  if ok_r and raw and raw.default_container then
+    local dc = raw.default_container
+    local ok_v, valid = pcall(function()
+      return (type(dc.is_null) ~= "function" or not dc:is_null())
+        and (type(dc.is_valid) ~= "function" or dc:is_valid())
+    end)
+    if ok_v and valid then
+      return dc
+    end
+  end
+  return ItypeId.new("bottle_plastic")
+end
+
 local function grant_items(player, item_id, qty)
   if not player or not item_id or qty <= 0 then return false end
   local tid = ItypeId.new(item_id)
   if not tid then return false end
+
+  -- Automatically package liquid items (honey, milk, clean water, mutagen, disinfectant, etc.)
+  -- inside their default watertight containers so they never spill onto the ground!
+  if is_liquid_itype(tid) then
+    local cont_id = resolve_liquid_container_id(tid)
+    local remaining = math.max(1, math.floor(qty + 0.0001))
+    local granted_any = false
+    local guard = 0
+    while remaining > 0 and guard < 64 do
+      guard = guard + 1
+      local cont = player:create_item(cont_id, -1)
+      if not cont then break end
+      local cap = remaining
+      if type(cont.remaining_capacity_for_id) == "function" then
+        local ok_c, cval = pcall(function() return cont:remaining_capacity_for_id(tid, false) end)
+        if ok_c and type(cval) == "number" and cval > 0 then
+          cap = cval
+        end
+      end
+      local fill = math.min(remaining, math.max(1, cap))
+      if type(cont.add_item_with_id) == "function" then
+        pcall(function() cont:add_item_with_id(tid, fill) end)
+      end
+      remaining = remaining - fill
+      granted_any = true
+    end
+    return granted_any
+  end
+
   local first = player:create_item(tid, -1)
   if not first then return false end
   if first:is_stackable() then
