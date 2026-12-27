@@ -1647,6 +1647,9 @@ function teleport.resurrect_at_home(storage, missions, warp_sickness)
   -- Apply resurrection sickness
   warp_sickness.apply_resurrection_sickness()
 
+  -- Any Fulton balloons already launched into the sky before death still arrive safely at home!
+  island_residents.deliver_fulton_recruits(storage)
+
   gapi.add_msg(locale.gettext("You respawn at home, naked and wounded!"))
   util.debug_log(string.format("Resurrected at home abs_ms: %d, %d, %d", home_abs_ms.x, home_abs_ms.y, home_abs_ms.z))
   util.debug_log(string.format("local pos: %d, %d, %d", local_pos.x, local_pos.y, local_pos.z))

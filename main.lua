@@ -475,6 +475,10 @@ mod.use_imprint_cvd_panel = function(who, item, pos)
   return iuse.imprint_cvd_panel(who, item, pos)
 end
 
+mod.use_fulton_extractor = function(who, item, pos)
+  return island_residents.use_fulton_extractor(who, item, pos, storage)
+end
+
 -- Game started hook - initialize for new games only
 mod.on_game_started = function()
   -- Reset to defaults for new game
@@ -513,6 +517,7 @@ mod.on_game_load = function()
   teleport.migrate_legacy_storage(storage)
   teleport.restore_pending_animals(storage)
   teleport.retry_staged_room_items(storage)
+  island_residents.deliver_fulton_recruits(storage)
 
   if storage.is_away_from_home then
     gapi.add_msg(locale.gettext("Resuming expedition..."))

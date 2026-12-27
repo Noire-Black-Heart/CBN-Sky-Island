@@ -237,31 +237,59 @@
     "id": "TALK_SKYISLAND_RES_CHAT",
     "type": "talk_topic",
     "dynamic_line": {
-      "npc_has_var": "role",
+      "npc_has_var": "persona",
       "type": "skyisland",
       "context": "res",
-      "value": "maid",
+      "value": "tsundere",
       "yes": {
         "npc_has_var": "devoted",
         "type": "skyisland",
         "context": "res",
         "value": "yes",
-        "yes": {
-          "npc_male": "Serving at your side in this sanctuary above the clouds has become my greatest pride. Whenever you grow weary, lean on me as much as you wish.",
-          "no": "Honestly? Waiting for you to come home safe is the happiest part of my day… S-so don't you dare get reckless down there, okay?"
-        },
-        "no": {
-          "npc_male": "The quarters are aired out and fresh tea is steeping. Please let me know whenever you require refreshment.",
-          "no": "The sheets are sun-dried and supper is simmering! Up here, I almost forget how scary the surface used to be."
-        }
+        "yes": "H-hmph! Don't get the wrong idea—I only worry when you take too long on expeditions because I'd hate to waste all this hot food! …S-stay safe down there, idiot.",
+        "no": "Hmph, checking in on me again? Everything on my workstation is spotless—quit grinning like that and go earn us more warp shards!"
       },
       "no": {
-        "npc_has_var": "devoted",
+        "npc_has_var": "persona",
         "type": "skyisland",
         "context": "res",
-        "value": "yes",
-        "yes": "This floating island truly feels like home now. Having a warm roof, good company, and someone worth trusting—I wouldn't trade it for anything.",
-        "no": "Clean air, quiet nights, and no undead clawing at the windows… bringing me up to this sanctuary saved my life. Just tell me where I can help."
+        "value": "shy",
+        "yes": {
+          "npc_has_var": "devoted",
+          "type": "skyisland",
+          "context": "res",
+          "value": "yes",
+          "yes": "Ehehe… whenever you come over to talk to me, my chest feels all warm and fluttery~ Can I stay by your side on this floating island forever?",
+          "no": "Um, living up here above the clouds feels like a fairy tale! I'm still a little shy, b-but I'll work super hard for you!"
+        },
+        "no": {
+          "npc_has_var": "role",
+          "type": "skyisland",
+          "context": "res",
+          "value": "maid",
+          "yes": {
+            "npc_has_var": "devoted",
+            "type": "skyisland",
+            "context": "res",
+            "value": "yes",
+            "yes": {
+              "npc_male": "Serving at your side in this sanctuary above the clouds has become my greatest pride. Whenever you grow weary, lean on me as much as you wish.",
+              "no": "Honestly? Waiting for you to come home safe is the happiest part of my day… S-so don't you dare get reckless down there, okay?"
+            },
+            "no": {
+              "npc_male": "The quarters are aired out and fresh tea is steeping. Please let me know whenever you require refreshment.",
+              "no": "The sheets are sun-dried and supper is simmering! Up here, I almost forget how scary the surface used to be."
+            }
+          },
+          "no": {
+            "npc_has_var": "devoted",
+            "type": "skyisland",
+            "context": "res",
+            "value": "yes",
+            "yes": "This floating island truly feels like home now. Having a warm roof, good company, and someone worth trusting—I wouldn't trade it for anything.",
+            "no": "Clean air, quiet nights, and no undead clawing at the windows… bringing me up to this sanctuary saved my life. Just tell me where I can help."
+          }
+        }
       }
     },
     "responses": [

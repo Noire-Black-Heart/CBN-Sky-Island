@@ -1102,6 +1102,9 @@ function residents.on_expedition_return(storage)
   storage.resident_daily_backlog = 0
   storage.resident_last_day = get_current_day()
 
+  -- Deliver any MGS5 Fulton captives extracted during the raid first, so remodeled beauties count immediately!
+  residents.deliver_fulton_recruits(storage)
+
   local player = gapi.get_avatar()
   local info = residents.get_prosperity_info(storage)
   if not info.unlocked then return end
@@ -1698,6 +1701,11 @@ local function sync_npc_talk_vars(npc, storage)
   end
 
   local trust = prof.trust or 0
+  local persona = "none"
+  if type(npc.get_value) == "function" then
+    local pv = npc:get_value("skyisland_resident_persona")
+    if pv and pv ~= "" then persona = pv end
+  end
   npc:set_value("npctalk_var_skyisland_res_active", "yes")
   npc:set_value("npctalk_var_skyisland_res_role", prof.role or "unassigned")
   npc:set_value("npctalk_var_skyisland_res_has_bin", has_bin and "yes" or "no")
@@ -1707,6 +1715,7 @@ local function sync_npc_talk_vars(npc, storage)
   npc:set_value("npctalk_var_skyisland_res_adv_dispatch", info.advanced_dispatch and "yes" or "no")
   npc:set_value("npctalk_var_skyisland_res_has_dispatch", (prof.dispatch ~= nil) and "yes" or "no")
   npc:set_value("npctalk_var_skyisland_res_auto_repeat", prof.auto_repeat_dispatch and "yes" or "no")
+  npc:set_value("npctalk_var_skyisland_res_persona", persona)
   return prof
 end
 
@@ -1960,6 +1969,365 @@ function residents.on_dialogue_end(params, storage)
     sync_npc_talk_vars(params.npc, storage)
   end
   return nil
+end
+
+-- ==================== MGS5-STYLE WARP FULTON EXTRACTOR & ASTRAL REMODELING ====================
+local FULTON_RANGE = 15
+local FULTON_SKILL_KEYS = {
+  "cooking", "tailor", "firstaid", "speech", "survival",
+  "fabrication", "mechanics", "electronics",
+  "melee", "gun", "rifle", "archery", "bashing", "cutting", "stabbing", "unarmed", "dodge",
+}
+
+local FULTON_UNIQUE_RECRUITS = {
+  {
+    id = "noelle",
+    template_id = "skyisland_recruit_noelle",
+    default_role = "maid",
+    persona = "gentle",
+    title = function() return locale.gettext("Noelle (Head Maid)") end,
+    greeting = function() return locale.gettext("Oh my… what a wondrous sky sanctuary! From today on, please leave your meals, quarters, and care to me, Master.") end,
+  },
+  {
+    id = "reina",
+    template_id = "skyisland_recruit_reina",
+    default_role = "maid",
+    persona = "tsundere",
+    title = function() return locale.gettext("Reina (Tsundere Maid)") end,
+    greeting = function() return locale.gettext("H-hey! Kidnapping people up into the clouds with a glowing balloon?! …F-fine, since this place is actually super cozy, I'll serve as your maid—just don't get cocky!") end,
+  },
+  {
+    id = "lilia",
+    template_id = "skyisland_recruit_lilia",
+    default_role = "maid",
+    persona = "shy",
+    title = function() return locale.gettext("Lilia (Attendant Maid)") end,
+    greeting = function() return locale.gettext("Eek… I'm floating above the clouds! And these maid clothes are so soft… I'll do my very best to look after you!") end,
+  },
+  {
+    id = "flora",
+    template_id = "skyisland_recruit_flora",
+    default_role = "gardener",
+    persona = "shy",
+    title = function() return locale.gettext("Flora (Cloud Gardener)") end,
+    greeting = function() return locale.gettext("The sunlight up here is so gentle and pure! Let me tend the greenhouse—I'll grow the sweetest fruits and herbs for you!") end,
+  },
+  {
+    id = "iris",
+    template_id = "skyisland_recruit_iris",
+    default_role = "gardener",
+    persona = "gentle",
+    title = function() return locale.gettext("Iris (Starlight Herbalist)") end,
+    greeting = function() return locale.gettext("What extraordinary soil and crisp air. Your sanctuary greenhouse will flourish in no time under my care.") end,
+  },
+  {
+    id = "mira",
+    template_id = "skyisland_recruit_mira",
+    default_role = "technician",
+    persona = "tsundere",
+    title = function() return locale.gettext("Mira (Workshop Prodigy)") end,
+    greeting = function() return locale.gettext("Whoa, that dimensional Fulton rig was wild tech! Hmph, don't expect me to praise you—just point me to the workshop so I can build something even cooler!") end,
+  },
+  {
+    id = "claire",
+    template_id = "skyisland_recruit_claire",
+    default_role = "technician",
+    persona = "gentle",
+    title = function() return locale.gettext("Claire (Cyber Artificer)") end,
+    greeting = function() return locale.gettext("Warp-field remodeling… fascinating! Leave the ammunition, batteries, and shard research to me—you won't be disappointed.") end,
+  },
+  {
+    id = "sera",
+    template_id = "skyisland_recruit_sera",
+    default_role = "dispatcher",
+    persona = "tsundere",
+    title = function() return locale.gettext("Sera (Rift Huntress)") end,
+    greeting = function() return locale.gettext("Tch, caught off guard by a sky balloon… Alright, you win. Point me at a dispatch sector and I'll clear it cleaner than anyone down there.") end,
+  },
+}
+
+local FULTON_GENERIC_RECRUITS = {
+  {
+    template_id = "skyisland_recruit_generic_maid",
+    default_role = "maid",
+    persona = "shy",
+    greeting = function() return locale.gettext("Reporting for sanctuary maid duty! Everything up here feels like a dream!") end,
+  },
+  {
+    template_id = "skyisland_recruit_generic_gardener",
+    default_role = "gardener",
+    persona = "gentle",
+    greeting = function() return locale.gettext("Such a peaceful sky garden… I'd love to help tend the crops for you!") end,
+  },
+  {
+    template_id = "skyisland_recruit_generic_tech",
+    default_role = "technician",
+    persona = "tsundere",
+    greeting = function() return locale.gettext("Not bad for a floating hideout! Let me at the workbench—I'll keep your ammo bins overflowing!") end,
+  },
+  {
+    template_id = "skyisland_recruit_generic_scout",
+    default_role = "dispatcher",
+    persona = "gentle",
+    greeting = function() return locale.gettext("Ready for background dispatch whenever you say the word, Commander!") end,
+  },
+}
+
+local function snapshot_npc_skills(npc)
+  local snap = {}
+  for _, sk in ipairs(FULTON_SKILL_KEYS) do
+    local lvl = get_skill(npc, sk)
+    if lvl > 0 then
+      snap[sk] = lvl
+    end
+  end
+  return snap
+end
+
+local function extract_old_npc_to_sky(npc)
+  if not npc then return end
+  if type(gapi.remove_npc_follower) == "function" then
+    pcall(function() gapi.remove_npc_follower(npc) end)
+  end
+  if type(npc.set_attitude) == "function" then
+    pcall(function() npc:set_attitude(NpcAttitude.NPCATT_NULL) end)
+  end
+  if type(npc.set_faction_id) == "function" then
+    pcall(function() npc:set_faction_id(FactionId.new("no_faction")) end)
+  end
+  if type(npc.get_pos_ms) == "function" and type(npc.set_pos_ms) == "function" then
+    local npos = npc:get_pos_ms()
+    if npos then
+      local dx = math.min(50000, math.max(-50000, npos.x + 500))
+      local dy = math.min(50000, math.max(-50000, npos.y + 500))
+      pcall(function() npc:set_pos_ms(TripointBubMs.new(dx, dy, npos.z)) end)
+    end
+  end
+end
+
+local function pick_next_fulton_recruit(storage)
+  storage.fulton_recruited_unique = storage.fulton_recruited_unique or {}
+  for _, spec in ipairs(FULTON_UNIQUE_RECRUITS) do
+    if not storage.fulton_recruited_unique[spec.id] then
+      storage.fulton_recruited_unique[spec.id] = true
+      return spec
+    end
+  end
+  storage.fulton_generic_serial = (storage.fulton_generic_serial or 0) + 1
+  local idx = ((storage.fulton_generic_serial - 1) % #FULTON_GENERIC_RECRUITS) + 1
+  return FULTON_GENERIC_RECRUITS[idx]
+end
+
+local function spawn_remodeled_beauty(storage, captive, player)
+  local game_map = gapi.get_map()
+  if not game_map or not player or type(game_map.place_npc) ~= "function" then
+    return false
+  end
+
+  local ppos = player:get_pos_ms()
+  local dest = find_nearby_safe_tile(ppos, 5)
+  if not dest then
+    return false
+  end
+
+  local spec = pick_next_fulton_recruit(storage)
+  local new_npc = game_map:place_npc(dest, spec.template_id)
+  if not new_npc then
+    return false
+  end
+
+  -- Guarantee absolute loyalty, guarding stance (won't accidentally follow on raids), and friendly opinion
+  if type(new_npc.set_faction_id) == "function" then
+    pcall(function() new_npc:set_faction_id(FactionId.new("your_followers")) end)
+  end
+  if type(new_npc.set_attitude) == "function" then
+    pcall(function() new_npc:set_attitude(NpcAttitude.NPCATT_NULL) end)
+  end
+  if new_npc.op_of_u then
+    pcall(function()
+      new_npc.op_of_u.trust = math.max(10, new_npc.op_of_u.trust or 0)
+      new_npc.op_of_u.value = math.max(10, new_npc.op_of_u.value or 0)
+      new_npc.op_of_u.anger = 0
+      new_npc.op_of_u.fear = 0
+    end)
+  end
+
+  -- Inherit any superior skills from the captured wasteland NPC
+  if type(captive.skills) == "table" and type(new_npc.set_skill_level) == "function" then
+    for sk, lvl in pairs(captive.skills) do
+      if type(lvl) == "number" and lvl > get_skill(new_npc, sk) then
+        pcall(function() new_npc:set_skill_level(SkillId.new(sk), math.min(10, lvl)) end)
+      end
+    end
+  end
+
+  if type(new_npc.set_value) == "function" then
+    new_npc:set_value("skyisland_fulton_remodeled", "yes")
+    new_npc:set_value("skyisland_resident_persona", spec.persona or "gentle")
+  end
+
+  local prof = ensure_npc_profile(new_npc, storage)
+  local role_to_assign = (captive.preserve_role and ROLES[captive.preserve_role] and captive.preserve_role ~= "unassigned")
+    and captive.preserve_role
+    or spec.default_role
+  set_resident_role(new_npc, prof, role_to_assign)
+  if type(captive.preserve_trust) == "number" and captive.preserve_trust > (prof.trust or 0) then
+    prof.trust = captive.preserve_trust
+  end
+  sync_npc_talk_vars(new_npc, storage)
+
+  local new_name = (type(new_npc.get_name) == "function" and new_npc:get_name()) or locale.gettext("Sky Island Beauty")
+  if type(new_npc.say) == "function" and spec.greeting then
+    pcall(function() new_npc:say(spec.greeting()) end)
+  end
+  gapi.add_msg(string.format(
+    locale.gettext("[Fulton Astral Remodeling] Captive \"%s\" passed through the sky veil and arrived as loyal Sky Island resident %s! (Auto-assigned: %s)"),
+    captive.old_name or locale.gettext("Stranger"),
+    new_name,
+    ROLES[role_to_assign].name()
+  ))
+  return true
+end
+
+-- Deliver all Fulton-extracted captives queued during expeditions once back on the Sky Island
+function residents.deliver_fulton_recruits(storage)
+  if not storage or storage.is_away_from_home then return 0 end
+  ensure_state(storage)
+  local queue = storage.fulton_captives
+  if type(queue) ~= "table" or #queue == 0 then return 0 end
+
+  local player = gapi.get_avatar()
+  if not player then return 0 end
+
+  local delivered = 0
+  local remaining = {}
+  for _, captive in ipairs(queue) do
+    if spawn_remodeled_beauty(storage, captive, player) then
+      delivered = delivered + 1
+    else
+      table.insert(remaining, captive)
+    end
+  end
+  storage.fulton_captives = remaining
+
+  if delivered > 0 then
+    residents.get_resident_entries(storage)
+  end
+  return delivered
+end
+
+-- Use item action: Deploy Warp Fulton Extractor (works on raiders/strangers earthside & wasteland allies at home)
+function residents.use_fulton_extractor(who, item, pos, storage)
+  local player = gapi.get_avatar()
+  if not player or not storage then return 0 end
+  ensure_state(storage)
+
+  if not storage.home_location then
+    gapi.add_msg(locale.gettext("You need to establish your Sky Island home first before deploying the Fulton extractor."))
+    return 0
+  end
+
+  local ppos = player:get_pos_ms()
+  if not ppos then return 0 end
+
+  local candidates = {}
+  if type(gapi.get_all_npcs) == "function" then
+    for _, npc in ipairs(gapi.get_all_npcs()) do
+      if npc and not is_skyisland_merchant(npc) then
+        local dead = type(npc.is_dead) == "function" and npc:is_dead()
+        local already_remodeled = (not storage.is_away_from_home)
+          and (type(npc.get_value) == "function" and npc:get_value("skyisland_fulton_remodeled") == "yes")
+        if not dead and not already_remodeled then
+          local npos = type(npc.get_pos_ms) == "function" and npc:get_pos_ms() or nil
+          if npos and npos.z == ppos.z then
+            local dist = math.max(math.abs(npos.x - ppos.x), math.abs(npos.y - ppos.y))
+            if dist <= FULTON_RANGE then
+              table.insert(candidates, { npc = npc, dist = dist })
+            end
+          end
+        end
+      end
+    end
+  end
+
+  if #candidates == 0 then
+    if storage.is_away_from_home then
+      gapi.add_msg(string.format(locale.gettext("No extractable NPCs found within %d tiles."), FULTON_RANGE))
+    else
+      gapi.add_msg(string.format(locale.gettext("No unremodeled NPCs found within %d tiles on the Sky Island."), FULTON_RANGE))
+    end
+    return 0
+  end
+
+  table.sort(candidates, function(a, b) return a.dist < b.dist end)
+
+  local ui = UiList.new()
+  ui:title(storage.is_away_from_home
+    and locale.gettext("Warp Fulton Extractor — Lock On Surface Target")
+    or locale.gettext("Warp Fulton Extractor — Astral Remodel Island NPC"))
+  ui:text(storage.is_away_from_home
+    and locale.gettext("Select any nearby NPC (hostile raiders included!) to Fulton-extract them into the clouds. Upon returning home, they will arrive remodeled as a loyal Sky Island beauty!")
+    or locale.gettext("Select a wasteland NPC on your island to immediately remodel them into a loyal Sky Island beauty (preserving their best skills and trust)!"))
+
+  for idx, c in ipairs(candidates) do
+    local npc = c.npc
+    local name = (type(npc.get_name) == "function" and npc:get_name()) or locale.gettext("Stranger")
+    local stance
+    if type(npc.is_player_ally) == "function" and npc:is_player_ally() then
+      stance = locale.gettext("Ally")
+    elseif type(npc.is_enemy) == "function" and npc:is_enemy() then
+      stance = locale.gettext("Hostile")
+    else
+      stance = locale.gettext("Neutral")
+    end
+    ui:add(idx, string.format(locale.gettext("[%d tiles] %s (%s)"), c.dist, name, stance))
+  end
+  ui:add(#candidates + 1, locale.gettext("Cancel"))
+
+  local choice = ui:query()
+  local picked = candidates[choice]
+  if not picked then
+    gapi.add_msg(locale.gettext("Fulton extraction cancelled."))
+    return 0
+  end
+
+  local target = picked.npc
+  local old_name = (type(target.get_name) == "function" and target:get_name()) or locale.gettext("Stranger")
+  local captive = {
+    old_name = old_name,
+    skills = snapshot_npc_skills(target),
+  }
+
+  -- If remodeling an existing island resident in place, carry over their trust and role
+  if not storage.is_away_from_home then
+    local old_rid = type(target.get_value) == "function" and target:get_value("skyisland_resident_id") or ""
+    if old_rid ~= "" and storage.resident_profiles[old_rid] then
+      captive.preserve_trust = storage.resident_profiles[old_rid].trust or 0
+      captive.preserve_role = storage.resident_profiles[old_rid].role
+      storage.resident_profiles[old_rid] = nil
+    end
+    extract_old_npc_to_sky(target)
+    if spawn_remodeled_beauty(storage, captive, player) then
+      residents.get_resident_entries(storage)
+      return 1
+    else
+      gapi.add_msg(locale.gettext("Not enough open space nearby to complete Astral Remodeling! Queued for next arrival."))
+      storage.fulton_captives = storage.fulton_captives or {}
+      table.insert(storage.fulton_captives, captive)
+      return 1
+    end
+  end
+
+  -- Expedition capture: Fulton balloon launches captive skyward for remodeling on return!
+  storage.fulton_captives = storage.fulton_captives or {}
+  table.insert(storage.fulton_captives, captive)
+  extract_old_npc_to_sky(target)
+
+  gapi.add_msg(string.format(
+    locale.gettext("WHOOSH! A violet warp balloon unfurls and yanks %s skyward into the clouds! (Captives queued for Astral Remodeling: %d)"),
+    old_name, #storage.fulton_captives
+  ))
+  return 1
 end
 
 return residents

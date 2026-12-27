@@ -193,5 +193,10 @@
     "type": "item_action",
     "id": "SKYISLAND_IMPRINT_CVD_PANEL",
     "name": { "str": "Imprint on CVD Control Panel" }
+  },
+  {
+    "type": "item_action",
+    "id": "SKYISLAND_FULTON_EXTRACTOR",
+    "name": { "str": "Deploy Warp Fulton Extractor" }
   }
 ]
