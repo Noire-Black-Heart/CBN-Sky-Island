@@ -7,6 +7,8 @@
 
 local residents = {}
 local util = require("util")
+local commissions = require("resident_commissions")
+commissions.bind_residents(residents)
 
 local ROLES = {
   unassigned = {
@@ -89,6 +91,7 @@ local STORAGE_BINS = {
 local EXT_ROSTER_PROVIDERS = {}
 local EXT_SETTLEMENT_HOOKS = {}
 local EXT_ARRIVAL_HOOKS = {}
+local EXT_LANDED_HOOKS = {}
 local EXT_TALK_VAR_PROVIDERS = {}
 local EXT_DIALOGUE_HANDLERS = {}
 
@@ -128,6 +131,14 @@ end
 function residents.register_arrival_hook(fn)
   if type(fn) == "function" then
     table.insert(EXT_ARRIVAL_HOOKS, fn)
+    return true
+  end
+  return false
+end
+
+function residents.register_landed_hook(fn)
+  if type(fn) == "function" then
+    table.insert(EXT_LANDED_HOOKS, fn)
     return true
   end
   return false
@@ -1213,21 +1224,23 @@ end
 -- Hook: after landing in the expedition dimension
 function residents.on_expedition_landed(storage)
   local info = residents.get_prosperity_info(storage)
-  if not info.parting_blessing then return end
-
   local player = gapi.get_avatar()
-  if not player or type(player.add_effect) ~= "function" then return end
+  if info.parting_blessing and player and type(player.add_effect) == "function" then
+    pcall(function()
+      player:add_effect(
+        EffectTypeId.new("skyisland_parting_blessing"),
+        TimeDuration.from_minutes(60)
+      )
+    end)
+    gapi.add_msg(string.format(
+      locale.gettext("[Prosperity 8+ Milestone] Your %d sanctuary residents send you off with a Sanctuary Parting Blessing (+1 STR/DEX/PER, +10 Speed for 60m)!"),
+      info.pop
+    ))
+  end
 
-  pcall(function()
-    player:add_effect(
-      EffectTypeId.new("skyisland_parting_blessing"),
-      TimeDuration.from_minutes(60)
-    )
-  end)
-  gapi.add_msg(string.format(
-    locale.gettext("[Prosperity 8+ Milestone] Your %d sanctuary residents send you off with a Sanctuary Parting Blessing (+1 STR/DEX/PER, +10 Speed for 60m)!"),
-    info.pop
-  ))
+  for _, fn in ipairs(EXT_LANDED_HOOKS) do
+    pcall(fn, player, storage, info)
+  end
 end
 
 -- Hook: upon returning home safely from an expedition
@@ -1238,6 +1251,9 @@ function residents.on_expedition_return(storage)
 
   -- Run arrival hooks registered by optional add-ons first so newly delivered residents count immediately
   residents.on_island_arrival(storage)
+
+  -- Advance any expedition-type resident commissions
+  commissions.on_expedition_return(storage)
 
   local player = gapi.get_avatar()
   local info = residents.get_prosperity_info(storage)
@@ -1757,31 +1773,42 @@ function residents.show_manager_menu(player, storage)
       stacks
     )
 
+    local active_comm, ready_comm = commissions.count_active_and_ready(storage, player)
+    local comm_label
+    if ready_comm > 0 then
+      comm_label = string.format(locale.gettext("Resident Commission Board [READY: %d | Active: %d]"), ready_comm, active_comm)
+    else
+      comm_label = string.format(locale.gettext("Resident Commission Board (Active: %d)"), active_comm)
+    end
+
     local ui = UiList.new()
     ui:title(locale.gettext("Sky Island Resident Manager"))
     ui:text(header)
 
     ui:add(1, string.format(locale.gettext("Open Categorized Resident Storage (%d pending items)"), total_units))
-    ui:add(2, string.format(locale.gettext("Assign Resident Workstations & View Aptitudes (%d residents)"), #entries))
-    ui:add(3, string.format(locale.gettext("Background Dispatch Control Board (%d active / %d dispatchers)"), active_dispatches, role_counts.dispatcher))
+    ui:add(2, comm_label)
+    ui:add(3, string.format(locale.gettext("Assign Resident Workstations & View Aptitudes (%d residents)"), #entries))
+    ui:add(4, string.format(locale.gettext("Background Dispatch Control Board (%d active / %d dispatchers)"), active_dispatches, role_counts.dispatcher))
     if role_counts.maid >= 2 then
-      ui:add(4, locale.gettext("Enjoy Maid Corps Grand Hospitality (Banquet + Masterwork Gear Service)"))
+      ui:add(5, locale.gettext("Enjoy Maid Corps Grand Hospitality (Banquet + Masterwork Gear Service)"))
     else
-      ui:add(4, locale.gettext("Request Maid / Butler Hospitality (Hot Meal + Wash & Mend Gear)"))
+      ui:add(5, locale.gettext("Request Maid / Butler Hospitality (Hot Meal + Wash & Mend Gear)"))
     end
-    ui:add(5, locale.gettext("View Prosperity Milestones & Pending Storage Details"))
-    ui:add(6, locale.gettext("Back"))
+    ui:add(6, locale.gettext("View Prosperity Milestones & Pending Storage Details"))
+    ui:add(7, locale.gettext("Back"))
 
     local choice = ui:query()
     if choice == 1 then
       show_storage_bins_menu(player, storage)
     elseif choice == 2 then
-      show_roster_menu(storage)
+      commissions.show_board_menu(player, storage)
     elseif choice == 3 then
-      show_dispatch_board_menu(storage)
+      show_roster_menu(storage)
     elseif choice == 4 then
-      residents.perform_maid_care(player, storage, false)
+      show_dispatch_board_menu(storage)
     elseif choice == 5 then
+      residents.perform_maid_care(player, storage, false)
+    elseif choice == 6 then
       show_prosperity_details_menu(storage)
     else
       return
@@ -1866,6 +1893,8 @@ local function sync_npc_talk_vars(npc, storage)
   npc:set_value("npctalk_var_skyisland_res_has_dispatch", (prof.dispatch ~= nil) and "yes" or "no")
   npc:set_value("npctalk_var_skyisland_res_auto_repeat", prof.auto_repeat_dispatch and "yes" or "no")
   npc:set_value("npctalk_var_skyisland_res_persona", persona)
+
+  commissions.sync_npc_talk_vars(npc, prof, storage)
 
   for _, provider in ipairs(EXT_TALK_VAR_PROVIDERS) do
     pcall(provider, npc, prof, storage, entries, info)
@@ -1994,6 +2023,8 @@ function residents.on_dialogue_option(params, storage)
       residents.perform_maid_care(player, storage, false)
       sync_npc_talk_vars(npc, storage)
     end
+  elseif topic:sub(1, 19) == "TALK_SKYISLAND_COMM" then
+    commissions.handle_dialogue_topic(topic, player, npc, prof, storage)
   elseif EXT_DIALOGUE_HANDLERS[topic] then
     pcall(EXT_DIALOGUE_HANDLERS[topic], player, npc, prof, storage)
   end

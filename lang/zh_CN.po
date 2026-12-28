@@ -6779,3 +6779,425 @@ msgstr "一次性将全部居民储藏箱的待领物资全部提取至背包。
 
 msgid "Residents: %d | Prosperity Output: +%d%% | Extraction Tokens: +%d%%\nWorkstations — Maid/Butler: %d | Gardener: %d (Greenhouse Lv.%d) | Technician: %d | Dispatcher: %d (Active: %d)\nStorage Bins — %s (Total: %d items / %d stacks)"
 msgstr "空岛居民：%d | 繁荣度产出加成：+%d%% | 远征撤离代币加成：+%d%%\n岗位分布 — 女仆/管家：%d | 园丁：%d（温室 Lv.%d）| 技师：%d | 派遣员：%d（执行中：%d）\n分类储藏 — %s（总计：%d 件 / %d 叠）"
+
+# Resident Commissions System (Phase 5E)
+
+msgid "Complete objective"
+msgstr "完成目标"
+
+msgid "Trust +%d"
+msgstr "信赖 +%d"
+
+msgid "[Bond Quest %d/%d] %s"
+msgstr "【羁绊委托 %d/%d】%s"
+
+msgid "Objectives:"
+msgstr "委托目标："
+
+msgid "Rewards: %s"
+msgstr "委托报酬：%s"
+
+msgid "Kitchen Pantry Restock"
+msgstr "厨房精选食材补货"
+
+msgid "Bring back baking and seasoning staples so the sanctuary dining table stays warm and fragrant."
+msgstr "从下界带回烘焙与调味基础食材，让空岛餐桌始终热气腾腾、香气四溢。"
+
+msgid "Flour / Sugar / Salt / Cooking Oil (combined)"
+msgstr "面粉 / 糖 / 盐 / 食用油（累计）"
+
+msgid "Sanctuary Linen & Mending Supplies"
+msgstr "起居清洁与缝补物资"
+
+msgid "Gather soap, detergent, or fresh rags and thread to keep quarters spotless and expedition armor mended."
+msgstr "收集肥皂或洗洁精，以及干净碎布或棉线，保持住所一尘不染并随时修补你的远征护甲。"
+
+msgid "Soap or Detergent"
+msgstr "肥皂或洗洁精"
+
+msgid "Rags or Thread"
+msgstr "碎布或棉线"
+
+msgid "Afternoon Tea & Coffee Service"
+msgstr "云端午后茶歇原料"
+
+msgid "Scavenge raw coffee powder or dried tea leaves from the surface for relaxing cloud-side tea breaks."
+msgstr "从地表搜集咖啡粉或茶叶，为归来后的云端午后备好提神茶歇。"
+
+msgid "Coffee Powder / Tea Leaves / Brewed Tea"
+msgstr "咖啡粉 / 茶叶 / 泡好的茶"
+
+msgid "[Trusted] Grand Homecoming Banquet Prep"
+msgstr "【信赖进阶】凯旋庆功宴备料"
+
+msgid "Collect hearty preserved proteins and clean water for a celebratory feast worthy of our growing island."
+msgstr "收集丰盛耐储存的肉类罐头或肉干与洁净水，筹备配得上空岛繁荣气象的庆功大餐。"
+
+msgid "Canned Meat / Tuna / Beans / Jerky"
+msgstr "肉罐头 / 金枪鱼罐头 / 豆罐头 / 肉干"
+
+msgid "Clean Water"
+msgstr "洁净水"
+
+msgid "Heirloom Seed Collection"
+msgstr "稀缺农作物种子采集"
+
+msgid "Bring back viable crop seeds from surface farms or homes to diversify the South Greenhouse beds."
+msgstr "从地表农场或民居搜寻可播种的农作物种子，丰富南侧大温室的种植品种。"
+
+msgid "Any Crop Seeds (combined)"
+msgstr "任意农作物种子（累计）"
+
+msgid "Greenhouse Soil Enrichment"
+msgstr "温室土壤肥力补给"
+
+msgid "Recover commercial fertilizer so the sky soil yields lush, fast-growing harvests."
+msgstr "回收商用化肥，让高空温室的肥沃土壤持续结出丰硕饱满的果实。"
+
+msgid "Commercial Fertilizer"
+msgstr "商用化肥"
+
+msgid "Glassware for Preserves & Seedlings"
+msgstr "育苗与蜜饯玻璃器皿"
+
+msgid "Collect intact glass jars or glass bottles for canning berries and propagating delicate herbs."
+msgstr "收集完好的密封玻璃罐或玻璃瓶，用来腌制浆果蜜饯和培育娇嫩的草药幼苗。"
+
+msgid "Glass Jars or Glass Bottles"
+msgstr "密封玻璃罐或玻璃瓶"
+
+msgid "[Trusted] Clear Surface Blight Threats"
+msgstr "【信赖进阶】肃清地表枯萎威胁"
+
+msgid "Cull undead and fungal/plant monstrosities during your next expedition to stop blighted spores from spreading."
+msgstr "在下次远征中清剿丧尸及真菌/植物怪物，遏制枯萎孢子蔓延。"
+
+msgid "Defeat Surface Threats (Fungal/Plant x2, Zombies x1)"
+msgstr "清除地表威胁（真菌/植物怪计2点，丧尸计1点）"
+
+msgid "Precision Electronics Salvage"
+msgstr "精密电子元件回收"
+
+msgid "Bring back electronic scrap, RAM, processors, or power supplies for workshop upgrades."
+msgstr "带回电子废料、内存条、处理器或电源模块，用于升级空岛工坊设备。"
+
+msgid "Electronic Scrap / RAM / Processor / Power Supply"
+msgstr "电子废料 / 内存 / 处理器 / 电源"
+
+msgid "Ordnance & Reloading Stock"
+msgstr "军工弹药复装原料"
+
+msgid "Recover gunpowder or common ammunition so the workshop can calibrate fresh ballistic loads."
+msgstr "搜集火药或常用弹药，协助工坊校准复装生产线。"
+
+msgid "Gunpowder / 9mm / 5.56 / 00 Buckshot (combined)"
+msgstr "火药 / 9mm / 5.56 / 00号霰弹（累计）"
+
+msgid "Workbench Maintenance Supplies"
+msgstr "工作台维护耗材"
+
+msgid "Gather duct tape, solder wire, or scrap metal to keep our fabrication rigs running smoothly."
+msgstr "收集强力胶带、焊锡丝或废金属，维持工坊设备的高效运转。"
+
+msgid "Duct Tape / Solder Wire / Scrap Metal (combined)"
+msgstr "强力胶带 / 焊锡丝 / 废金属（累计）"
+
+msgid "[Trusted] Field Trauma & Sterile Kit Assembly"
+msgstr "【信赖进阶】野战无菌急救包配装"
+
+msgid "Secure antiseptic and bandages from surface clinics so the workshop can assemble sterile expedition kits."
+msgstr "从地表诊所获取消毒液与绷带，由工坊统一装配成无菌远征急救包。"
+
+msgid "Disinfectant or Ethanol"
+msgstr "消毒液或乙醇"
+
+msgid "Bandages or First Aid Kits"
+msgstr "绷带或急救包"
+
+msgid "Forward Perimeter Sweep"
+msgstr "前沿通道清剿演练"
+
+msgid "Eliminate undead threats during an expedition to keep our warp insertion corridors clear."
+msgstr "在远征期间肃清丧尸威胁，确保我们的扭曲着陆与撤离走廊畅通无阻。"
+
+msgid "Eliminate Zombies on Expedition"
+msgstr "在远征中击杀丧尸"
+
+msgid "Field Med-Pouch Replenishment"
+msgstr "派遣队急救袋补给"
+
+msgid "Bring back painkillers, antibiotics, or bandages for our background dispatch teams."
+msgstr "为后台派遣小队补充止痛药、抗生素、绷带或急救包。"
+
+msgid "Aspirin / Antibiotics / Bandages / First Aid Kits"
+msgstr "阿司匹林 / 抗生素 / 绷带 / 急救包"
+
+msgid "Safe Surface Recon & Extraction"
+msgstr "地表安全勘测与撤离"
+
+msgid "Complete a successful surface expedition and extract safely back to the Sky Island with fresh recon telemetry."
+msgstr "完成一次地表远征并安全撤离回空岛，带回最新的维度勘测情报。"
+
+msgid "Complete Safe Expedition Extraction"
+msgstr "安全完成一次远征撤离"
+
+msgid "[Trusted] High-Intensity Combat Sweep"
+msgstr "【信赖进阶】高烈度前线清扫"
+
+msgid "Cut down 20 hostile creatures on surface raids to chart safer high-tier rift routes."
+msgstr "在地表远征中击溃 20 只敌对生物，为后台高危裂隙派遣开辟安全路线。"
+
+msgid "Defeat Any Hostile Creatures on Expedition"
+msgstr "在远征中击杀任意敌对生物"
+
+msgid "Settling-In Rations"
+msgstr "安顿日常口粮"
+
+msgid "Help a newly arrived island resident settle in with some clean drinking water or simple rations."
+msgstr "为刚上岛的居民带点洁净饮水或便捷口粮，帮他们安顿下来。"
+
+msgid "Clean Water / Jerky / Canned Beans / Oatmeal"
+msgstr "洁净水 / 肉干 / 豆罐头 / 燕麦"
+
+msgid "Cozy Quarters Comfort"
+msgstr "温馨起居小物"
+
+msgid "Bring a blanket, candle, or warm tea so the island quarters feel truly like home."
+msgstr "带一条毛毯、蜡烛或茶叶回来，让空岛上的起居室更有家的温馨气息。"
+
+msgid "Blanket / Candle / Tea"
+msgstr "毛毯 / 蜡烛 / 茶叶"
+
+msgid "Tales From Beyond the Clouds"
+msgstr "云海之外的见闻"
+
+msgid "Return safely from an expedition so we can celebrate your homecoming together."
+msgstr "平安完成一次下界远征并回到空岛，大家一起庆祝你的凯旋。"
+
+msgid "Return Safely From an Expedition"
+msgstr "平安完成一次远征返回空岛"
+
+msgid "[Commission Accepted] %s — \"%s\""
+msgstr "【已接取委托】%s ——「%s」"
+
+msgid "[Commission Abandoned] Cancelled %s's commission \"%s\"."
+msgstr "【已放弃委托】已取消 %s 的委托「%s」。"
+
+msgid "[Commission Incomplete] You haven't met all objectives for %s's commission \"%s\" yet."
+msgstr "【委托未完成】你尚未达成 %s 的委托「%s」的全部目标。"
+
+msgid "[Commission] Could not consume all required items. Make sure they are not worn or locked."
+msgstr "【委托】无法完整扣除所需物品，请确认它们未被穿戴或锁定。"
+
+msgid "[Commission Completed!] %s — \"%s\"! Received: %s"
+msgstr "【委托完成！】%s ——「%s」！获得报酬：%s"
+
+msgid "[Commission Ready!] %s's \"%s\" hunting goal is complete (%d/%d)! Turn it in back on the Sky Island!"
+msgstr "【委托可交付！】%s 的「%s」狩猎目标已达成（%d/%d）！回空岛后即可交付领奖！"
+
+msgid "[Commission Progress] %s — %s (%d/%d, Done!)"
+msgstr "【委托进度】%s —— %s（%d/%d，已完成！）"
+
+msgid "[Commission Progress] %s — %s (%d/%d)"
+msgstr "【委托进度】%s —— %s（%d/%d）"
+
+msgid "[Commission Ready!] %s's \"%s\" is ready to turn in!"
+msgstr "【委托可交付！】%s 的委托「%s」已满足全部条件，可以交付了！"
+
+msgid "Comm:%d READY!"
+msgstr "委托:%d可交!"
+
+msgid "Comm:%d/%d Ready"
+msgstr "委托:%d/%d可交"
+
+msgid "Comm:%d Active"
+msgstr "委托:%d进行中"
+
+msgid "=== Commission Offered by %s ==="
+msgstr "=== %s 发布的专属委托 ==="
+
+msgid "=== Active Commission from %s ==="
+msgstr "=== %s 的进行中委托 ==="
+
+msgid "[Bond Quest Locked] %s's next personal story quest \"%s\" unlocks at Trust %d (Current Trust: %d)."
+msgstr "【羁绊委托未解锁】%s 的下一章专属剧情「%s」需信赖度达到 %d 解锁（当前信赖：%d）。"
+
+msgid "[Commissions] You already completed %s's commission for this cycle. Return from a new expedition or wait until tomorrow for a new request!"
+msgstr "【居民委托】本周期你已经完成过 %s 的委托啦。平安结束下次远征或等到明天，就会刷新新的委托！"
+
+msgid "=== New Commission Offered by %s ==="
+msgstr "=== %s 更换的新委托 ==="
+
+msgid "Commission — %s (Trust: %d | Completed: %d)"
+msgstr "居民委托 —— %s（信赖：%d | 已完成：%d）"
+
+msgid "All objectives met! Ready to turn in now."
+msgstr "全部目标均已达成！现在即可交付领取报酬。"
+
+msgid "[TURN IN] Complete Commission & Claim Rewards"
+msgstr "【交付委托】完成任务并领取报酬"
+
+msgid "Hands over any required items and collects your rewards and Trust gain immediately."
+msgstr "立即交出所需物资并领取全部报酬与信赖度提升。"
+
+msgid "Abandon Current Commission"
+msgstr "放弃当前委托"
+
+msgid "Cancels this active commission so you can take a different request later."
+msgstr "取消这个进行中的委托，稍后可重新接取其他任务。"
+
+msgid "[ACCEPT] Take On This Commission"
+msgstr "【接取委托】承接此项委托"
+
+msgid "Accepts this resident's commission and begins tracking objectives immediately."
+msgstr "接下该居民的委托，并立即开始实时追踪任务进度。"
+
+msgid "Ask for a Different Request (Reroll)"
+msgstr "换一个委托（刷新任务）"
+
+msgid "Politely asks this resident if they have another task on their workstation list."
+msgstr "礼貌地询问对方岗位清单上是否还有其他可以帮忙的事。"
+
+msgid "Next Personal Bond Quest: \"%s\"\nUnlocks at Trust %d (Current Trust: %d).\nKeep completing shifts, chatting, or interacting to deepen your bond!"
+msgstr "下一章专属羁绊委托：「%s」\n解锁条件：信赖度达到 %d（当前信赖：%d）。\n继续一起工作、闲聊或日常互动来加深彼此羁绊吧！"
+
+msgid "You have already completed a commission for this resident in the current cycle.\nReturn safely from an expedition or wait until tomorrow to unlock a new request!"
+msgstr "你在本周期已经完成过该居民的委托。\n安全完成一次远征归来，或者等到次日，即可刷新新的委托！"
+
+msgid "Resident Commission Board (Active: %d | Ready: %d | Total Done: %d)"
+msgstr "空岛居民委托任务板（进行中：%d | 可交付：%d | 累计完成：%d）"
+
+msgid "No allied residents are currently living on your Sky Island.\nBring allies up to your sanctuary to receive personal commissions, extra tokens, Warp Shards, and Trust!"
+msgstr "当前空岛上还没有常驻盟友居民。\n在远征中招募或带回同伴上岛，即可开启专属委托任务，赚取额外代币、扭曲碎片与信赖度！"
+
+msgid "Take on personal commissions from your island residents! Cooldowns refresh every new day or whenever you extract safely from an expedition."
+msgstr "承接来自空岛居民们的专属委托！每次进入新的一天或安全远征撤离回岛后，冷却会自动刷新。"
+
+msgid "[CLAIM ALL READY] Turn In %d Completed Commission(s)"
+msgstr "【一键交付】结算全部 %d 个已完成委托"
+
+msgid "Immediately turns in every commission whose objectives are currently fulfilled."
+msgstr "一次性交付所有已满足条件的委托并领取全部报酬。"
+
+msgid "[READY!]"
+msgstr "【可交付！】"
+
+msgid "[IN PROGRESS]"
+msgstr "【进行中】"
+
+msgid "[BOND %d/%d]"
+msgstr "【羁绊 %d/%d】"
+
+msgid "[AVAILABLE]"
+msgstr "【可接取】"
+
+msgid "[LOCKED: Trust %d]"
+msgstr "【需信赖 %d】"
+
+msgid "Personal Bond Quest unlocks at Trust %d (Current: %d)."
+msgstr "专属羁绊剧情任务于信赖 %d 解锁（当前信赖：%d）。"
+
+msgid "[RESTING]"
+msgstr "【已休整】"
+
+msgid "Next commission after expedition or tomorrow"
+msgstr "下次远征归来或次日刷新委托"
+
+msgid "You already completed this resident's commission for the current cycle."
+msgstr "本周期你已经完成过该居民的委托。"
+
+msgid "No ready commissions could be turned in."
+msgstr "没有可立即交付的已完成委托。"
+
+msgid "Resident Commission Board [READY: %d | Active: %d]"
+msgstr "居民委托任务板【可交付：%d | 进行中：%d】"
+
+msgid "Resident Commission Board (Active: %d)"
+msgstr "居民委托任务板（进行中：%d）"
+
+msgid "[Sky Island Commission] Got any personal requests or supply runs I can help with?"
+msgstr "【空岛委托】最近岛上有什么需要我下界帮忙带回或处理的委托吗？"
+
+msgid "[Commission Ready!] I've finished your request—let's wrap it up!"
+msgstr "【委托可交付！】你交代的事我已经办妥了，来验收吧！"
+
+msgid "W-wait, you actually finished everything I asked for already?! Hmph… I guess you're not completely hopeless after all! Hand it over and take your reward—and don't grin like that!"
+msgstr "等、等等，我拜托你的事这么快就全都搞定了？！哼……看来你也还不算无可救药嘛！快拿来换你的谢礼——还有，不许笑得那么得意！"
+
+msgid "Oh! You really completed my request?! Thank you so, so much! I tucked away some extra supplies and tokens just to say thank you!"
+msgstr "呀！你真的把我的委托全部完成了？！太、太感谢你了！我特意藏了些额外补给和代币要送给你当谢礼呢！"
+
+msgid "You pulled it off! Check the message log for the details—hand it over whenever you're ready and I'll pass along your reward right away!"
+msgstr "真有你的，全都搞定了！具体清单在消息日志里——随时交给我，我立刻把准备好的报酬给你！"
+
+msgid "Still working on my request, huh? Check the log if you forgot what I asked for—and don't push yourself too hard down on the surface, idiot!"
+msgstr "还在忙我交代的那件事对吧？忘了清单就看消息日志——下界的时候别太逞强了，笨蛋！"
+
+msgid "No rush at all! I wrote down the current progress in your log—just come back whenever it's convenient and stay safe out there!"
+msgstr "完全不用着急哦！我把最新进度记在你的消息日志里了——顺路完成就好，在外面一定要注意安全！"
+
+msgid "My request is still active—I've posted the latest objective progress in your message log. Take your time and stay safe on the surface."
+msgstr "我的委托还在进行中，最新进度已经发到你的消息日志里了。不用急，下界行动安全第一。"
+
+msgid "Hmph, since you asked so nicely, I DO have one job you could handle on your next trip! Check the log for the list—I'll make it worth your while with tokens and shards, okay?"
+msgstr "哼，既然你这么殷勤地开口问了，下次下界确实有件事可以交给你办！具体清单看日志——放心，代币和碎片绝不会亏待你的！"
+
+msgid "U-um, if it isn't too much trouble on your next expedition, could you help me with something? I listed the details and thank-you gifts in your log!"
+msgstr "那、那个，如果下次远征顺路不麻烦的话，能帮我一个忙吗？我把要求和谢礼都写在你的日志里啦！"
+
+msgid "Actually, yes! I have a workstation commission that would really help out around the island. Check your message log for the exact objectives and reward—care to take it?"
+msgstr "正好有件事想拜托你！这是跟岛上岗位息息相关的委托，具体目标和报酬我都列在消息日志里了——要接下吗？"
+
+msgid "You've already helped me plenty for now! Come ask again tomorrow—or right after you return safely from your next expedition—and I'll have a fresh task ready."
+msgstr "你刚刚才帮了我大忙呢！明天再来问我——或者等你下次平安远征回来，我再给你安排新委托吧。"
+
+msgid "[Turn In Commission] Hand everything over and claim the reward!"
+msgstr "【交付委托】交出物资并领取报酬！"
+
+msgid "[Accept Commission] Leave it to me—I'll get it done!"
+msgstr "【接取委托】包在我身上，我来搞定！"
+
+msgid "[Different Request] Do you have a different task I could take instead?"
+msgstr "【更换委托】还有其他需要帮忙的事吗？换一个吧。"
+
+msgid "[Abandon Commission] Sorry, I need to cancel this commission for now."
+msgstr "【放弃委托】抱歉，这个委托我暂时先取消吧。"
+
+msgid "Got it—let's talk about something else."
+msgstr "明白了，咱们聊点别的吧。"
+
+msgid "I knew I could count on you! Please watch your back out there—coming home safe matters way more to me than any supplies."
+msgstr "我就知道你最靠得住了！下界千万小心——比起任何物资，你平安回到空岛才是最重要的。"
+
+msgid "Awesome, it's all yours! You can track or turn it in right here or from the Resident Commission Board at the Heart of the Island."
+msgstr "太好了，那就拜托你啦！随时可以直接找我或在岛屿之心的「居民委托任务板」追踪和交付。"
+
+msgid "I'll be back with good news."
+msgstr "等我带着好消息回来吧。"
+
+msgid "Sure thing! Let me check my notes… here's a different request I could use a hand with—check the message log for the new details!"
+msgstr "没问题！让我翻翻备忘录……对了，换这件怎么样？新委托的详情已经发到你的消息日志里了！"
+
+msgid "[Accept Commission] Sounds good, I'll take this one!"
+msgstr "【接取委托】听起来不错，我接下这个！"
+
+msgid "[Different Request] Let's see another option."
+msgstr "【更换委托】再看看别的委托吧。"
+
+msgid "Maybe later. Let's talk about something else."
+msgstr "回头再说吧，先聊点别的。"
+
+msgid "Thank you so much! Every time you come through for me like this, I feel even luckier to share this sanctuary above the clouds with you."
+msgstr "真的太感谢你了！每次看你这么靠谱地帮我解决问题，我都觉得能和你一起住在这座云端圣地实在是太幸运了。"
+
+msgid "Much appreciated! Here's everything I set aside for your trouble—let me know after your next run if you want another job."
+msgstr "帮大忙了！这是我特意为你留好的谢礼——下次远征回来如果想再接活，随时来找我。"
+
+msgid "Happy to help!"
+msgstr "举手之劳！"
+
+msgid "No worries at all—I'll cross that off the board for now. Just ask whenever you're ready for a fresh request."
+msgstr "完全没关系，我先把它从板子上划掉。什么时候想接新委托了再来找我就是。"
+
+msgid "Thanks for understanding."
+msgstr "谢谢体谅。"

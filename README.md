@@ -118,13 +118,30 @@ This is an active port. Most core features from CDDA Sky Islands are implemented
 
 ### Files
 - `main.lua` - Entry point, hooks, item activations
-- `teleport.lua` - Warp obelisk, return logic, resurrection
+- `teleport.lua` - Warp obelisk, pocket/raid dimensions, return logic, resurrection
 - `missions.lua` - Mission creation and rewards
 - `warp_sickness.lua` - Warp pulse timing and effects
 - `heart.lua` - Heart of the Island menus
 - `upgrades.lua` - Upgrade definitions and activation
+- `island_construction.lua` / `island_blueprints.lua` - Non-destructive 3x3 OMT sanctuary builder
+- `island_environment.lua` - Climate control, weather shield, radiation scrubber
+- `island_residents.lua` - Sanctuary staff roles, prosperity system, and resident plugin API
+- `resident_commissions.lua` - Role-specific resident commissions, commission board, and bond quest plugin API
+- `merchants.lua` - Resident merchants and extensible NPC service registry
+- `npc_companions.lua` - Cross-dimension NPC follower support
+- `challenge_mode.lua` - High-risk mutated expedition dimensions
+- `secure_container.lua` - Death-persistent secure containers (Alpha–Kappa)
+- `landing_abilities.lua` - Warpcloak arrival abilities
+- `mod_integrations.lua` - Cross-mod integrations (Aftershock, Arcana, Cata++, MagicalNights, etc.)
+- `sidebar_widget.lua` - Expedition countdown sidebar widget
 - `util.lua` - Shared utilities (debug logging)
 - `preload.lua` - Hook and iuse registration
+
+## Companion Sub-Mods
+
+Optional add-ons that depend on `CBN_Sky_Island` (see `TODO.md` for full project status):
+- **`CBN_Sky_Island_Sanctuary_Plus`** (`CBN-Sky-Island-Sanctuary-Plus`) — Warp Tranquilizer Pistol, Dual-Mode Warp Fulton Extractor, unique sanctuary recruits, night service dialogue, 10 monster-girl landmark guardians with 3-stage Bond Quest chains & permanent Mastery Stars, and a 5th Mutation Specialty Vault.
+- **`CBN_Sky_Island_Warp_Vehicles`** (`CBN-Sky-Island-Warp-Vehicles`) — 4-tier Warp Vehicle Engineering progression with 19 space-compressed, fully foldable functional vehicle parts (power, propulsion, workshops, cargo, fluid tank, armored off-road wheel, omnicam, tactical hub, turret fire control, turret autoloader, and armor/roof/ram) designed to pair with vanilla foldable carbon frames and turrets.
 
 ## Credits
 

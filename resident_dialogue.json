@@ -34,6 +34,64 @@
         "topic": "TALK_SKYISLAND_RES_CLAIM_ROLE_BIN"
       },
       {
+        "text": "[Sky Island Commission] Got any personal requests or supply runs I can help with?",
+        "condition": {
+          "and": [
+            {
+              "npc_has_var": "active",
+              "type": "skyisland",
+              "context": "res",
+              "value": "yes"
+            },
+            {
+              "not": {
+                "npc_has_var": "comm_special",
+                "type": "skyisland",
+                "context": "res",
+                "value": "yes"
+              }
+            },
+            {
+              "not": {
+                "npc_has_var": "comm_state",
+                "type": "skyisland",
+                "context": "res",
+                "value": "ready"
+              }
+            }
+          ]
+        },
+        "topic": "TALK_SKYISLAND_COMM_ENTRY"
+      },
+      {
+        "text": "[Commission Ready!] I've finished your request—let's wrap it up!",
+        "condition": {
+          "and": [
+            {
+              "npc_has_var": "active",
+              "type": "skyisland",
+              "context": "res",
+              "value": "yes"
+            },
+            {
+              "not": {
+                "npc_has_var": "comm_special",
+                "type": "skyisland",
+                "context": "res",
+                "value": "yes"
+              }
+            },
+            {
+              "npc_has_var": "comm_state",
+              "type": "skyisland",
+              "context": "res",
+              "value": "ready"
+            }
+          ]
+        },
+        "topic": "TALK_SKYISLAND_COMM_ENTRY"
+      },
+      {
         "text": "[Sky Island] How are you settling in up here above the clouds?",
         "condition": {
           "npc_has_var": "active",
@@ -392,6 +450,196 @@
     "responses": [
       {
         "text": "That hit the spot. Thank you!",
+        "topic": "TALK_FRIEND"
+      }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_COMM_ENTRY",
+    "type": "talk_topic",
+    "dynamic_line": {
+      "npc_has_var": "comm_state",
+      "type": "skyisland",
+      "context": "res",
+      "value": "ready",
+      "yes": {
+        "npc_has_var": "persona",
+        "type": "skyisland",
+        "context": "res",
+        "value": "tsundere",
+        "yes": "W-wait, you actually finished everything I asked for already?! Hmph… I guess you're not completely hopeless after all! Hand it over and take your reward—and don't grin like that!",
+        "no": {
+          "npc_has_var": "persona",
+          "type": "skyisland",
+          "context": "res",
+          "value": "shy",
+          "yes": "Oh! You really completed my request?! Thank you so, so much! I tucked away some extra supplies and tokens just to say thank you!",
+          "no": "You pulled it off! Check the message log for the details—hand it over whenever you're ready and I'll pass along your reward right away!"
+        }
+      },
+      "no": {
+        "npc_has_var": "comm_state",
+        "type": "skyisland",
+        "context": "res",
+        "value": "active",
+        "yes": {
+          "npc_has_var": "persona",
+          "type": "skyisland",
+          "context": "res",
+          "value": "tsundere",
+          "yes": "Still working on my request, huh? Check the log if you forgot what I asked for—and don't push yourself too hard down on the surface, idiot!",
+          "no": {
+            "npc_has_var": "persona",
+            "type": "skyisland",
+            "context": "res",
+            "value": "shy",
+            "yes": "No rush at all! I wrote down the current progress in your log—just come back whenever it's convenient and stay safe out there!",
+            "no": "My request is still active—I've posted the latest objective progress in your message log. Take your time and stay safe on the surface."
+          }
+        },
+        "no": {
+          "npc_has_var": "comm_state",
+          "type": "skyisland",
+          "context": "res",
+          "value": "offer",
+          "yes": {
+            "npc_has_var": "persona",
+            "type": "skyisland",
+            "context": "res",
+            "value": "tsundere",
+            "yes": "Hmph, since you asked so nicely, I DO have one job you could handle on your next trip! Check the log for the list—I'll make it worth your while with tokens and shards, okay?",
+            "no": {
+              "npc_has_var": "persona",
+              "type": "skyisland",
+              "context": "res",
+              "value": "shy",
+              "yes": "U-um, if it isn't too much trouble on your next expedition, could you help me with something? I listed the details and thank-you gifts in your log!",
+              "no": "Actually, yes! I have a workstation commission that would really help out around the island. Check your message log for the exact objectives and reward—care to take it?"
+            }
+          },
+          "no": "You've already helped me plenty for now! Come ask again tomorrow—or right after you return safely from your next expedition—and I'll have a fresh task ready."
+        }
+      }
+    },
+    "responses": [
+      {
+        "text": "[Turn In Commission] Hand everything over and claim the reward!",
+        "condition": {
+          "npc_has_var": "comm_state",
+          "type": "skyisland",
+          "context": "res",
+          "value": "ready"
+        },
+        "topic": "TALK_SKYISLAND_COMM_TURNIN"
+      },
+      {
+        "text": "[Accept Commission] Leave it to me—I'll get it done!",
+        "condition": {
+          "npc_has_var": "comm_state",
+          "type": "skyisland",
+          "context": "res",
+          "value": "offer"
+        },
+        "topic": "TALK_SKYISLAND_COMM_ACCEPT"
+      },
+      {
+        "text": "[Different Request] Do you have a different task I could take instead?",
+        "condition": {
+          "npc_has_var": "comm_state",
+          "type": "skyisland",
+          "context": "res",
+          "value": "offer"
+        },
+        "topic": "TALK_SKYISLAND_COMM_REROLL"
+      },
+      {
+        "text": "[Abandon Commission] Sorry, I need to cancel this commission for now.",
+        "condition": {
+          "or": [
+            {
+              "npc_has_var": "comm_state",
+              "type": "skyisland",
+              "context": "res",
+              "value": "active"
+            },
+            {
+              "npc_has_var": "comm_state",
+              "type": "skyisland",
+              "context": "res",
+              "value": "ready"
+            }
+          ]
+        },
+        "topic": "TALK_SKYISLAND_COMM_ABANDON"
+      },
+      {
+        "text": "Got it—let's talk about something else.",
+        "topic": "TALK_FRIEND"
+      }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_COMM_ACCEPT",
+    "type": "talk_topic",
+    "dynamic_line": {
+      "npc_has_var": "devoted",
+      "type": "skyisland",
+      "context": "res",
+      "value": "yes",
+      "yes": "I knew I could count on you! Please watch your back out there—coming home safe matters way more to me than any supplies.",
+      "no": "Awesome, it's all yours! You can track or turn it in right here or from the Resident Commission Board at the Heart of the Island."
+    },
+    "responses": [
+      {
+        "text": "I'll be back with good news.",
+        "topic": "TALK_FRIEND"
+      }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_COMM_REROLL",
+    "type": "talk_topic",
+    "dynamic_line": "Sure thing! Let me check my notes… here's a different request I could use a hand with—check the message log for the new details!",
+    "responses": [
+      {
+        "text": "[Accept Commission] Sounds good, I'll take this one!",
+        "topic": "TALK_SKYISLAND_COMM_ACCEPT"
+      },
+      {
+        "text": "[Different Request] Let's see another option.",
+        "topic": "TALK_SKYISLAND_COMM_REROLL"
+      },
+      {
+        "text": "Maybe later. Let's talk about something else.",
+        "topic": "TALK_FRIEND"
+      }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_COMM_TURNIN",
+    "type": "talk_topic",
+    "dynamic_line": {
+      "npc_has_var": "devoted",
+      "type": "skyisland",
+      "context": "res",
+      "value": "yes",
+      "yes": "Thank you so much! Every time you come through for me like this, I feel even luckier to share this sanctuary above the clouds with you.",
+      "no": "Much appreciated! Here's everything I set aside for your trouble—let me know after your next run if you want another job."
+    },
+    "responses": [
+      {
+        "text": "Happy to help!",
+        "topic": "TALK_FRIEND"
+      }
+    ]
+  },
+  {
+    "id": "TALK_SKYISLAND_COMM_ABANDON",
+    "type": "talk_topic",
+    "dynamic_line": "No worries at all—I'll cross that off the board for now. Just ask whenever you're ready for a fresh request.",
+    "responses": [
+      {
+        "text": "Thanks for understanding.",
         "topic": "TALK_FRIEND"
       }
     ]

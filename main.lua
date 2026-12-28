@@ -20,6 +20,7 @@ local challenge_mode = require("challenge_mode")
 local merchants = require("merchants")
 local mod_integrations = require("mod_integrations")
 local island_residents = require("island_residents")
+local resident_commissions = require("resident_commissions")
 
 -- Initialize storage defaults (only for new games)
 -- These will be overwritten by saved data on load
@@ -697,8 +698,13 @@ mod.on_dialogue_end = function(params)
   return island_residents.on_dialogue_end(params, storage)
 end
 
+mod.on_mon_death = function(params)
+  return resident_commissions.on_mon_death(params, storage)
+end
+
 -- Expose clean extension APIs for optional companion add-on mods
 mod.residents = island_residents
+mod.commissions = resident_commissions
 mod.get_storage = function()
   return storage
 end
@@ -709,6 +715,7 @@ mod_integrations.register_merchant_services()
 -- Register sidebar expedition timer widget & extra status snippets
 sidebar_widget.register_extra_provider("challenge", challenge_mode.get_sidebar_snippet)
 sidebar_widget.register_extra_provider("secure_container", secure_container.get_sidebar_snippet)
+sidebar_widget.register_extra_provider("commissions", resident_commissions.get_sidebar_snippet)
 sidebar_widget.register(storage, warp_sickness)
 
 util.debug_log("Sky Islands PoC main.lua loaded")

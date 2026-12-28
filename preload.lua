@@ -274,6 +274,10 @@ game.add_hook("on_dialogue_end", function(...)
   return mod.on_dialogue_end(...)
 end)
 
+game.add_hook("on_mon_death", function(...)
+  return mod.on_mon_death(...)
+end)
+
 -- Register Action Menu entry for quick Secure Container access
 if type(gapi.register_action_menu_entry) == "function" then
   gapi.register_action_menu_entry({
